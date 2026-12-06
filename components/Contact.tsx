@@ -1,26 +1,24 @@
 "use client";
 
-import { Mail } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Mail, ArrowUpRight } from "lucide-react";
 
 const contact = {
   email: "main.ahroneambasan@gmail.com",
+  location: "Davao City, Philippines",
+  github: "github.com/rin-n-bot",
 };
 
-
 const gmailSubject = "Project Inquiry";
-
 const gmailBody = "";
-
 
 const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
   contact.email
 )}&su=${encodeURIComponent(gmailSubject)}&body=${encodeURIComponent(gmailBody)}`;
 
-
 const mailtoUrl = `mailto:${encodeURIComponent(contact.email)}?subject=${encodeURIComponent(
   gmailSubject
 )}&body=${encodeURIComponent(gmailBody)}`;
-
 
 function isMobileDevice() {
   if (typeof navigator === "undefined") return false;
@@ -38,23 +36,415 @@ function openGmailCompose(e: React.MouseEvent) {
   window.open(gmailComposeUrl, "_blank", "noopener,noreferrer");
 }
 
-export default function Contact() {
+function MonogramMark({ className }: { className?: string }) {
   return (
-    <>
-      <div className="flex flex-col items-start gap-6">
-        <h2 className="max-w-xl font-geist text-md font-normal tracking-normal text-zinc-700 dark:text-zinc-300">
-          Willing to learn, adapt and contribute, whether it&apos;s a quick or long term. If you&apos;re building something, <br/><br/>hit me on this{" "}
-          <a
-            href={gmailComposeUrl}
-            onClick={openGmailCompose}
-            className="align-middle inline-flex items-center gap-1.5 rounded-sm bg-zinc-100 px-2 py-0.5 text-[13px] font-medium tracking-normal text-blue-500 transition-colors hover:text-[#FF5F1F] dark:bg-zinc-800/50 dark:text-blue-500"
-          >
-            <Mail className="h-3 w-3" />
-            Mail
-          </a>
+    <svg
+      viewBox="0 0 36 28"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        d="M3 24L11 4H15L23 24M6.5 16.5H19.5"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M14 24L22 4H26L34 24M17.5 16.5H30.5"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity="0.55"
+      />
+    </svg>
+  );
+}
+
+export default function Contact() {
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const [repel, setRepel] = useState({
+    rotateX: 0,
+    rotateY: 0,
+    translateX: 0,
+    translateY: 0,
+  });
+  const [light, setLight] = useState({ x: 30, y: 20, angle: 135 });
+  const [isHovering, setIsHovering] = useState(false);
+  const [isFlipped, setIsFlipped] = useState(false);
+
+  // Touch gesture tracking for mobile press-and-drag tilt vs. quick tap flip
+  const touchStateRef = useRef<{
+    startX: number;
+    startY: number;
+    moved: boolean;
+    longPressed: boolean;
+    timer: ReturnType<typeof setTimeout> | null;
+  }>({
+    startX: 0,
+    startY: 0,
+    moved: false,
+    longPressed: false,
+    timer: null,
+  });
+
+  useEffect(() => {
+    return () => {
+      if (touchStateRef.current.timer) {
+        clearTimeout(touchStateRef.current.timer);
+      }
+    };
+  }, []);
+
+  const applyPointerTilt = (clientX: number, clientY: number) => {
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const nx = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+    const ny = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
+    const x = nx - 0.5;
+    const y = ny - 0.5;
+
+    const angle = Math.atan2(y, x) * (180 / Math.PI) + 90;
+
+    setRepel({
+      rotateX: -y * 14,
+      rotateY: x * 14,
+      translateX: -x * 14,
+      translateY: -y * 14,
+    });
+
+    setLight({
+      x: nx * 100,
+      y: ny * 100,
+      angle,
+    });
+  };
+
+  const resetTilt = () => {
+    setIsHovering(false);
+    setRepel({ rotateX: 0, rotateY: 0, translateX: 0, translateY: 0 });
+    setLight({ x: 30, y: 20, angle: 135 });
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    applyPointerTilt(e.clientX, e.clientY);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    // Ignore touches starting on the Mail link
+    if ((e.target as HTMLElement).closest("a")) return;
+
+    const touch = e.touches[0];
+    if (!touch) return;
+
+    if (touchStateRef.current.timer) {
+      clearTimeout(touchStateRef.current.timer);
+    }
+
+    touchStateRef.current = {
+      startX: touch.clientX,
+      startY: touch.clientY,
+      moved: false,
+      longPressed: false,
+      timer: setTimeout(() => {
+        touchStateRef.current.longPressed = true;
+        setIsHovering(true);
+        applyPointerTilt(touch.clientX, touch.clientY);
+      }, 180),
+    };
+  };
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    const touch = e.touches[0];
+    if (!touch) return;
+
+    const dx = Math.abs(touch.clientX - touchStateRef.current.startX);
+    const dy = Math.abs(touch.clientY - touchStateRef.current.startY);
+
+    if (dx > 6 || dy > 6) {
+      touchStateRef.current.moved = true;
+      if (touchStateRef.current.timer) {
+        clearTimeout(touchStateRef.current.timer);
+        touchStateRef.current.timer = null;
+      }
+      setIsHovering(true);
+    }
+
+    if (touchStateRef.current.moved || touchStateRef.current.longPressed) {
+      applyPointerTilt(touch.clientX, touch.clientY);
+    }
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest("a")) return;
+
+    if (touchStateRef.current.timer) {
+      clearTimeout(touchStateRef.current.timer);
+      touchStateRef.current.timer = null;
+    }
+
+    const wasDragOrHold =
+      touchStateRef.current.moved || touchStateRef.current.longPressed;
+
+    resetTilt();
+
+    // Prevent synthetic mouse click after touch so we control flip cleanly
+    e.preventDefault();
+
+    if (!wasDragOrHold) {
+      setIsFlipped((prev) => !prev);
+    }
+  };
+
+  const handleTouchCancel = () => {
+    if (touchStateRef.current.timer) {
+      clearTimeout(touchStateRef.current.timer);
+      touchStateRef.current.timer = null;
+    }
+    resetTilt();
+  };
+
+  // Dynamic directional rim-light & corner-bevel highlight
+  const edgeHighlightStyle: React.CSSProperties = {
+    background: `conic-gradient(from ${light.angle}deg at 50% 50%, rgba(255,255,255,${
+      isHovering ? 0.34 : 0.12
+    }) 0deg, rgba(255,255,255,0.03) 75deg, rgba(255,255,255,0.01) 180deg, rgba(255,255,255,${
+      isHovering ? 0.14 : 0.05
+    }) 285deg, rgba(255,255,255,${isHovering ? 0.34 : 0.12}) 360deg)`,
+    WebkitMask:
+      "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+    WebkitMaskComposite: "xor",
+    maskComposite: "exclude",
+    padding: "1.25px",
+  };
+
+  // Dynamic specular surface sheen + subtle corner catchlight
+  const surfaceLightStyle: React.CSSProperties = {
+    background: `radial-gradient(340px circle at ${light.x}% ${light.y}%, rgba(255,255,255,${
+      isHovering ? 0.13 : 0.045
+    }), transparent 68%)`,
+  };
+
+  // Dynamic directional drop-shadow that shifts opposite the light source
+  const dynamicShadow = isHovering
+    ? `${Math.round((50 - light.x) * 0.35)}px ${Math.round(
+        (50 - light.y) * 0.35 + 18
+      )}px 38px -12px rgba(0,0,0,0.58)`
+    : "0 20px 38px -14px rgba(0,0,0,0.42)";
+
+  return (
+    <div className="w-full text-left">
+      <section className="flex flex-col items-start">
+        {/* 1. Heading */}
+        <h2 className="text-lg font-medium tracking-normal text-zinc-900 dark:text-zinc-100 mb-3">
+          Contact
         </h2>
 
-      </div>
-    </>
+        {/* 2. Description */}
+        <p className="max-w-3xl text-[16px] leading-relaxed text-zinc-500 dark:text-zinc-400 mb-10">
+          Willing to learn, adapt and contribute, whether it&apos;s a quick or long term. If you&apos;re building something, hit me on this card.
+        </p>
+
+        {/* 3. Centered Matte-Charcoal Minimalist Business Card (3D Repel Tilt + Dynamic Lighting + Flip) */}
+        <div
+          className="mx-auto w-full max-w-lg py-2"
+          style={{ perspective: "1100px" }}
+        >
+          <div
+            ref={cardRef}
+            role="button"
+            tabIndex={0}
+            aria-label="Collab with me business card — tap or click to flip, hold and drag to tilt"
+            onClick={() => setIsFlipped((prev) => !prev)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setIsFlipped((prev) => !prev);
+              }
+            }}
+            onMouseEnter={() => setIsHovering(true)}
+            onMouseMove={handleMouseMove}
+            onMouseLeave={resetTilt}
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+            onTouchCancel={handleTouchCancel}
+            style={{
+              transform: `translate3d(${repel.translateX}px, ${repel.translateY}px, 0px) rotateX(${repel.rotateX}deg) rotateY(${repel.rotateY}deg)`,
+              transition: isHovering
+                ? "transform 120ms ease-out"
+                : "transform 450ms cubic-bezier(0.22, 1, 0.36, 1)",
+              transformStyle: "preserve-3d",
+              touchAction: "none",
+            }}
+            className="group relative aspect-[1.72/1] w-full cursor-pointer select-none focus:outline-none"
+          >
+            {/* Inner 180deg Flip Wrapper */}
+            <div
+              style={{
+                transform: `rotateY(${isFlipped ? 180 : 0}deg)`,
+                transition: "transform 550ms cubic-bezier(0.22, 1, 0.36, 1)",
+                transformStyle: "preserve-3d",
+              }}
+              className="relative h-full w-full"
+            >
+              {/* FRONT FACE */}
+              <div
+                style={{
+                  backfaceVisibility: "hidden",
+                  boxShadow: dynamicShadow,
+                }}
+                className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl bg-linear-to-br from-[#232326] via-[#1c1c1f] to-[#141416] p-6 sm:p-8 transition-shadow duration-200"
+              >
+                {/* Dynamic Bevel / Corner Rim Light (rotates around edges & rounded corners) */}
+                <div
+                  aria-hidden="true"
+                  style={edgeHighlightStyle}
+                  className="pointer-events-none absolute inset-0 z-20 rounded-2xl transition-opacity duration-200"
+                />
+
+                {/* Dynamic Specular Surface Light (tracks cursor across matte face & corners) */}
+                <div
+                  aria-hidden="true"
+                  style={surfaceLightStyle}
+                  className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-200"
+                />
+
+                {/* Inner recessed bevel catchlight */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-px rounded-[15px] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),inset_0_-1px_0_rgba(0,0,0,0.6)]"
+                />
+
+                {/* Fine matte cardstock grain */}
+                <svg
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.045]"
+                >
+                  <filter id="cardstock-grain">
+                    <feTurbulence
+                      type="fractalNoise"
+                      baseFrequency="0.9"
+                      numOctaves="3"
+                      stitchTiles="stitch"
+                    />
+                  </filter>
+                  <rect width="100%" height="100%" filter="url(#cardstock-grain)" />
+                </svg>
+
+                {/* Oversized outline double-AA watermark spanning the full right side */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 210 180"
+                  preserveAspectRatio="xMaxYMid slice"
+                  fill="none"
+                  className="pointer-events-none absolute inset-y-0 -right-6 h-full w-[68%] text-white/6"
+                >
+                  <path
+                    d="M12 178 L78 2 H108 L174 178 M42 114 H144"
+                    stroke="currentColor"
+                    strokeWidth="1.35"
+                  />
+                  <path
+                    d="M84 178 L150 2 H180 L236 150 M114 114 H206"
+                    stroke="currentColor"
+                    strokeWidth="1.35"
+                  />
+                </svg>
+
+                {/* Top Row: Geometric Monogram + Name & Role */}
+                <div className="relative z-20 flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <MonogramMark className="h-7 w-9 shrink-0 text-zinc-100" />
+                    <div className="flex flex-col">
+                      <span className="text-[11px] sm:text-xs font-semibold tracking-[0.14em] text-zinc-100 uppercase">
+                        AHRONE AMBASAN
+                      </span>
+                      <div className="mt-0.5 flex items-center gap-2 text-[9px] sm:text-[10px] tracking-[0.22em] text-zinc-400 uppercase">
+                        <span className="tracking-normal normal-case text-zinc-400">
+                          Software Dev &amp; UX Designer
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <span className="font-mono text-[12px] tracking-widest text-zinc-200">
+                    0 9 8 · 1 4 3
+                  </span>
+                </div>
+
+                {/* Bottom Row: Clean muted contact lines + Animated Mail CTA */}
+                <div className="relative z-20 flex items-end justify-between gap-4">
+                  <div className="flex flex-col gap-1 text-[11px] sm:text-xs text-zinc-400/90">
+                    <span>
+                      <span className="text-zinc-500"></span> {contact.location}
+                    </span>
+                    <span>
+                      <span className="text-zinc-500"></span> {contact.email}
+                    </span>
+                  </div>
+
+                  <a
+                    href={gmailComposeUrl}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openGmailCompose(e);
+                    }}
+                    className="group/mail inline-flex items-center gap-1.5 rounded-lg bg-zinc-800/85 px-3.5 py-1.5 text-[11px] font-medium text-zinc-200 shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-zinc-700/90 hover:text-white hover:shadow-[0_8px_18px_-6px_rgba(0,0,0,0.65)] active:translate-y-0"
+                  >
+                    <Mail className="h-3 w-3 transition-transform duration-200 ease-out group-hover/mail:scale-110" />
+                    Mail
+                    <ArrowUpRight className="h-3 w-3 text-zinc-400 transition-transform duration-200 ease-out group-hover/mail:translate-x-0.5 group-hover/mail:-translate-y-0.5 group-hover/mail:text-white" />
+                  </a>
+                </div>
+              </div>
+
+              {/* BACK FACE (Revealed when clicked) */}
+              <div
+                style={{
+                  backfaceVisibility: "hidden",
+                  transform: "rotateY(180deg)",
+                  boxShadow: dynamicShadow,
+                }}
+                className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-2xl bg-linear-to-br from-[#1f1f22] via-[#18181b] to-[#121214] p-6 sm:p-8 text-center transition-shadow duration-200"
+              >
+                {/* Dynamic Bevel / Corner Rim Light on Back Face */}
+                <div
+                  aria-hidden="true"
+                  style={edgeHighlightStyle}
+                  className="pointer-events-none absolute inset-0 z-20 rounded-2xl transition-opacity duration-200"
+                />
+
+                {/* Dynamic Specular Surface Light on Back Face */}
+                <div
+                  aria-hidden="true"
+                  style={surfaceLightStyle}
+                  className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-200"
+                />
+
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-px rounded-[15px] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),inset_0_-1px_0_rgba(0,0,0,0.6)]"
+                />
+
+                <MonogramMark className="relative z-20 h-8 w-10 text-zinc-200 mb-3" />
+                <p className="relative z-20 text-sm sm:text-base font-medium tracking-[0.14em] text-zinc-100">
+                  collab with me pls
+                </p>
+                <p className="relative z-20 mt-1.5 max-w-xs text-xs leading-relaxed text-zinc-400">
+                  I need coffee
+                </p>
+                <span className="relative z-20 mt-4 font-mono text-[12px] tracking-[0.2em] text-zinc-500">
+                  NO. 0 9 8 · 5 4 3
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

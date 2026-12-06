@@ -1,119 +1,165 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import Image from "next/image";
 
-const techStacks = [
-  "Next.js",
-  "TypeScript",
-  "React",
-  "React Native",
-  "Expo",
-  "Electron",
-  "Firebase",
-  "Supabase",
-  "Tailwind",
-  "Vercel",
-  "Node.js",
-  "Docker",
-  "Vite",
-  "n8n",
+interface StackItem {
+  name: string;
+  /** Default / light-mode SVG path in public/ */
+  lightIcon: string;
+  /** Optional dark-mode SVG path when separate light & dark variants exist */
+  darkIcon?: string;
+}
+
+interface StackCategory {
+  title: string;
+  items: StackItem[];
+}
+
+const stackCategories: StackCategory[] = [
+  {
+    title: "Build",
+    items: [
+      {
+        name: "React",
+        lightIcon: "/React_light.svg",
+        darkIcon: "/React_dark.svg",
+      },
+      {
+        name: "TailwindCSS",
+        lightIcon: "/tailwindcss.svg",
+      },
+      {
+        name: "Next.js",
+        lightIcon: "/nextjs_icon_dark.svg",
+      },
+      {
+        name: "TypeScript",
+        lightIcon: "/typescript.svg",
+      },
+      {
+        name: "JavaScript",
+        lightIcon: "/javascript.svg",
+      },
+    ],
+  },
+  {
+    title: "Design",
+    items: [
+      {
+        name: "Figma",
+        lightIcon: "/figma (1).svg",
+      },
+      {
+        name: "Paper",
+        lightIcon: "/paper.svg",
+      },
+    ],
+  },
+  {
+    title: "Ship",
+    items: [
+      {
+        name: "Vercel",
+        lightIcon: "/Vercel_light.svg",
+        darkIcon: "/vercel_dark.svg",
+      },
+      {
+        name: "Supabase",
+        lightIcon: "/supabase.svg",
+      },
+      {
+        name: "Polar",
+        lightIcon: "/Polar_light.svg",
+        darkIcon: "/Polar_dark.svg",
+      },
+    ],
+  },
+  {
+    title: "AI",
+    items: [
+      {
+        name: "Gemini",
+        lightIcon: "/gemini.svg",
+      },
+      {
+        name: "Codex",
+        lightIcon: "/Codex_light.svg",
+        darkIcon: "/codex_dark.svg",
+      },
+      {
+        name: "Deepseek",
+        lightIcon: "/deepseek (1).svg",
+      },
+    ],
+  },
 ];
 
-const SCROLL_SPEED = 30; // px per second
-
-export default function TechStacks() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const offsetRef = useRef(0);
-  const isDraggingRef = useRef(false);
-  const lastXRef = useRef(0);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    let frameId = 0;
-    let lastTime = performance.now();
-
-    // Wrap the offset into [0, halfWidth) so the duplicated content loops seamlessly.
-    const normalizeOffset = () => {
-      const halfWidth = track.scrollWidth / 2;
-      if (halfWidth <= 0) return;
-      const wrapped = ((offsetRef.current % halfWidth) + halfWidth) % halfWidth;
-      offsetRef.current = wrapped;
-      track.style.transform = `translateX(${-wrapped}px)`;
-    };
-
-    const tick = (now: number) => {
-      const delta = (now - lastTime) / 1000;
-      lastTime = now;
-
-      if (!isDraggingRef.current && !prefersReducedMotion) {
-        offsetRef.current += SCROLL_SPEED * delta;
-        normalizeOffset();
-      }
-
-      frameId = requestAnimationFrame(tick);
-    };
-
-    frameId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frameId);
-  }, []);
-
-  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    isDraggingRef.current = true;
-    lastXRef.current = event.clientX;
-    event.currentTarget.setPointerCapture(event.pointerId);
-  };
-
-  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDraggingRef.current) return;
-    const track = trackRef.current;
-    if (!track) return;
-
-    offsetRef.current -= event.clientX - lastXRef.current;
-    lastXRef.current = event.clientX;
-
-    const halfWidth = track.scrollWidth / 2;
-    if (halfWidth > 0) {
-      const wrapped = ((offsetRef.current % halfWidth) + halfWidth) % halfWidth;
-      track.style.transform = `translateX(${-wrapped}px)`;
-    }
-  };
-
-  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
-    isDraggingRef.current = false;
-    event.currentTarget.releasePointerCapture(event.pointerId);
-  };
+function StackLogo({ item }: { item: StackItem }) {
+  if (item.darkIcon) {
+    return (
+      <>
+        <Image
+          src={item.lightIcon}
+          alt={`${item.name} logo`}
+          width={16}
+          height={16}
+          className="h-4 w-4 shrink-0 object-contain dark:hidden"
+        />
+        <Image
+          src={item.darkIcon}
+          alt={`${item.name} logo`}
+          width={16}
+          height={16}
+          className="hidden h-4 w-4 shrink-0 object-contain dark:block"
+        />
+      </>
+    );
+  }
 
   return (
-    <>
-      <h1 className="font-geist text-md font-normal text-zinc-700 dark:text-zinc-300 tracking-normal mb-6 max-w-3xl text-left">
-        Technologies I use to build products across mobile, web, and desktop apps with room to evolve when the project calls for something else.
-      </h1>
+    <Image
+      src={item.lightIcon}
+      alt={`${item.name} logo`}
+      width={16}
+      height={16}
+      className="h-5 w-5 shrink-0 object-contain"
+    />
+  );
+}
 
-      <div className="relative w-full overflow-hidden mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-        <div
-          ref={trackRef}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-          className="flex w-max cursor-grab touch-pan-y select-none gap-2.5 active:cursor-grabbing"
-        >
-          {[...techStacks, ...techStacks].map((tech, index) => (
-            <span
-              key={`${tech}-${index}`}
-              className="shrink-0 rounded-sm border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-3 py-1 text-[13px] font-geist font-medium tracking-normal text-black dark:text-white"
-            >
-              {tech}
-            </span>
+export default function TechStacks() {
+  return (
+    <div className="w-full text-left">
+      <section>
+        <h2 className="text-lg font-medium tracking-normal text-zinc-900 dark:text-zinc-100 mb-3">
+          Tech Stack
+        </h2>
+        <p className="text-[16px] leading-relaxed text-zinc-500 dark:text-zinc-400 max-w-3xl">
+          Technologies I use to build products across mobile, web, and desktop apps with room to evolve when the project calls for something else.
+        </p>
+
+        {/* Vertical Stack of Categories */}
+        <div className="mt-14 flex flex-col gap-5">
+          {stackCategories.map((category) => (
+            <div key={category.title}>
+              <h3 className="text-lg font-medium text-zinc-900 dark:text-zinc-100">
+                {category.title}
+              </h3>
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+                {category.items.map((item) => (
+                  <span
+                    key={item.name}
+                    className="inline-flex items-center gap-1.5 text-[16px] text-zinc-500 dark:text-zinc-400"
+                  >
+                    <StackLogo item={item} />
+                    <span>{item.name}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
-      </div>
-    </>
+      </section>
+    </div>
   );
 }
