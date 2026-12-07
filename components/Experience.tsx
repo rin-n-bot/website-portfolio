@@ -184,14 +184,14 @@ export default function Experience() {
             Visited tech companies like{" "}
             <span className="font-medium text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
               <JairoSoftLogo className="inline-block h-5 w-5 align-[-4px] mr-1.5" />
-              <span className="underline-offset-4 hover:underline">JairoSoft</span>
+              <span className="underline-offset-4 hover:underline">Jairosoft</span>
             </span>{" "}
             and{" "}
             <span className="font-medium text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
               <PldtLogo className="inline-block h-5 w-5 align-[-4px] mr-1.5" />
               <span className="underline-offset-4 hover:underline">PLDT</span>
             </span>{" "}
-            in Davao City to see how software development teams, enterprise network infrastructure, and production operations run day to day.
+            in Davao City to see how software<br/> development teams, enterprise network infrastructure, and production operations run day to day.
           </p>
 
           {/* Zero-Dependency 3D Coverflow Gallery — Each Picture in Its Own Card Container */}

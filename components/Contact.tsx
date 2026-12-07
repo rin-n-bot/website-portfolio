@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Mail, ArrowUpRight } from "lucide-react";
 
 const contact = {
-  email: "main.ahroneambasan@gmail.com",
+  email: "Collaboration Card",
   location: "Davao City, Philippines",
   github: "github.com/rin-n-bot",
 };
@@ -378,7 +378,7 @@ export default function Contact() {
 
                 {/* Bottom Row: Clean muted contact lines + Animated Mail CTA */}
                 <div className="relative z-20 flex items-end justify-between gap-4">
-                  <div className="flex flex-col gap-1 text-[11px] sm:text-xs text-zinc-400/90">
+                  <div className="flex flex-col gap-1 text-[11px] sm:text-xs text-zinc-400">
                     <span>
                       <span className="text-zinc-500"></span> {contact.location}
                     </span>

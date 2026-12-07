@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Smartphone, Globe, Laptop } from "lucide-react";
+import GithubContributions from "@/components/GithubContributions";
 
 export default function About() {
   return (
@@ -39,7 +40,7 @@ export default function About() {
           Services I Offer
         </h2>
         <div className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-lg bg-zinc-100/80 dark:bg-zinc-800/40 p-4">
+          <div className="rounded-2xl bg-zinc-100/80 dark:bg-zinc-800/40 p-4">
             <h3 className="flex items-center gap-2 text-[14px] font-medium text-zinc-900 dark:text-zinc-100">
               <Smartphone className="h-4 w-4 shrink-0 text-zinc-700 dark:text-zinc-300" strokeWidth={1.8} />
               <span>Mobile Apps</span>
@@ -49,7 +50,8 @@ export default function About() {
             </p>
           </div>
 
-          <div className="rounded-lg bg-zinc-100/80 dark:bg-zinc-800/40 p-4">
+
+          <div className="rounded-2xl bg-zinc-100/80 dark:bg-zinc-800/40 p-4">
             <h3 className="flex items-center gap-2 text-[14px] font-medium text-zinc-900 dark:text-zinc-100">
               <Globe className="h-4 w-4 shrink-0 text-zinc-700 dark:text-zinc-300" strokeWidth={1.8} />
               <span>Websites</span>
@@ -59,7 +61,7 @@ export default function About() {
             </p>
           </div>
 
-          <div className="rounded-lg bg-zinc-100/80 dark:bg-zinc-800/40 p-4">
+          <div className="rounded-2xl bg-zinc-100/80 dark:bg-zinc-800/40 p-4">
             <h3 className="flex items-center gap-2 text-[14px] font-medium text-zinc-900 dark:text-zinc-100">
               <Laptop className="h-4 w-4 shrink-0 text-zinc-700 dark:text-zinc-300" strokeWidth={1.8} />
               <span>Softwares</span>
@@ -80,12 +82,22 @@ export default function About() {
         </h2>
         <div className="space-y-3 text-[16px] leading-relaxed text-zinc-500 dark:text-zinc-400">
           <p>
-            Outside of coursework and client builds, I spend a lot of time sketching custom SVG emblems, experimenting with lightweight desktop UI concepts, and refining small interactions until they feel effortless.
+            Outside of school and building projects, I spend time looking for new modern tools, studying apps, websites, system, UX principles, and exploring different ideas to see what makes interfaces feel natural.
           </p>
           <p>
-            I prefer self-contained, zero-bloat tools that work reliably without unnecessary dependencies—whether that&apos;s an offline mobile utility or a clean web app.
+            I like keeping things simple, clean layouts, fast load times, and lightweight apps that work without unnecessary bloat.
           </p>
         </div>
+      </section>
+
+      <div className="border-t border-zinc-200/70 dark:border-zinc-800/70" />
+
+      {/* Contributions Section */}
+      <section>
+        <h2 className="text-lg font-medium tracking-normal text-zinc-900 dark:text-zinc-100 mb-3">
+          Github Contributions
+        </h2>
+        <GithubContributions />
       </section>
     </div>
   );

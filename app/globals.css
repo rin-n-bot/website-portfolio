@@ -56,13 +56,23 @@ body {
 
 
 ::selection {
-  background-color: #ff5f1f; /* brand orange */
+  background-color: #2563eb; /* light mode dither blue */
   color: #ffffff;            /* white */
 }
 
 ::-moz-selection {
-  background-color: #ff5f1f; /* brand orange */
+  background-color: #2563eb; /* light mode dither blue */
   color: #ffffff;            /* white */
+}
+
+.dark ::selection {
+  background-color: #00b2ff; /* dark mode dither blue */
+  color: #000000;            /* black */
+}
+
+.dark ::-moz-selection {
+  background-color: #00b2ff; /* dark mode dither blue */
+  color: #000000;            /* black */
 }
 
 html {
@@ -203,5 +213,3 @@ html.lenis body {
 .animate-blink {
   animation: blink 1s step-end infinite;
 }
-
-
