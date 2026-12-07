@@ -13,7 +13,7 @@ function resolveDark(mode: ThemeMode): boolean {
 }
 
 export default function ThemeToggle() {
-  const [mode, setMode] = useState<ThemeMode>("light");
+  const [mode, setMode] = useState<ThemeMode>("system");
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
@@ -25,14 +25,15 @@ export default function ThemeToggle() {
       const initialMode: ThemeMode =
         saved === "dark" || saved === "light" || saved === "system"
           ? saved
-          : "light";
+          : "system";
       setMode(initialMode);
       setIsDark(resolveDark(initialMode));
     });
 
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const handleMediaChange = (e: MediaQueryListEvent) => {
-      const current = localStorage.getItem("theme") as ThemeMode | null;
+      const current =
+        (localStorage.getItem("theme") as ThemeMode | null) ?? "system";
       if (current === "system") {
         document.documentElement.classList.toggle("dark", e.matches);
         setIsDark(e.matches);

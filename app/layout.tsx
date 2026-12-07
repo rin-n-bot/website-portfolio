@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             __html: `
               (function() {
                 try {
-                  var theme = localStorage.getItem("theme");
+                  var theme = localStorage.getItem("theme") || "system";
                   var isDark =
                     theme === "dark" ||
                     (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
