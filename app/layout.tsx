@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Onest } from "next/font/google";
+import { Geist_Pixel, Onest } from "next/font/google";
 import ScrollProgress from "@/components/ScrollProgress";
 import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
+
+const geistPixel = Geist_Pixel({
+  variable: "--font-geist-pixel",
+  subsets: ["latin"],
+});
 
 const onest = Onest({
   variable: "--font-onest",
@@ -24,7 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${onest.variable} h-full antialiased`}
+      className={`${geistPixel.variable} ${onest.variable} h-full antialiased`}
     >
       <head>
         <script
