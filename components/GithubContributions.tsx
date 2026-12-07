@@ -11,7 +11,10 @@ type ContributionDay = {
 type ApiResponse = {
   total: { lastYear: number };
   contributions: ContributionDay[];
+  fallback?: boolean;
 };
+
+const CACHE_KEY = "github_contributions_fallback_v1";
 
 const LEVEL_STYLES: Record<number, string> = {
   0: "bg-zinc-200/80 dark:bg-zinc-900",
@@ -23,14 +26,53 @@ const LEVEL_STYLES: Record<number, string> = {
 
 export default function GithubContributions() {
   const [data, setData] = useState<ApiResponse | null>(null);
+  const [isLive, setIsLive] = useState(false);
 
   useEffect(() => {
+    let active = true;
+
+    // Load cached fallback asynchronously to avoid hydration mismatch and synchronous setState
+    Promise.resolve().then(() => {
+      if (!active) return;
+      try {
+        const cached = localStorage.getItem(CACHE_KEY);
+        if (cached) {
+          const parsed = JSON.parse(cached) as ApiResponse;
+          if (parsed?.contributions?.length) {
+            setData((prev) => prev ?? parsed);
+          }
+        }
+      } catch {
+        // Ignore storage read errors
+      }
+    });
+
     fetch("/api/contributions")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((json) => {
-        if (json?.contributions) setData(json);
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error("API error"))))
+      .then((json: ApiResponse) => {
+        if (!active) return;
+        if (json?.contributions?.length) {
+          setData(json);
+          const live = !json.fallback;
+          setIsLive(live);
+          if (live) {
+            try {
+              localStorage.setItem(CACHE_KEY, JSON.stringify(json));
+            } catch {
+              // Ignore storage quota errors
+            }
+          }
+        } else {
+          setIsLive(false);
+        }
       })
-      .catch(() => {});
+      .catch(() => {
+        if (active) setIsLive(false);
+      });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   const weeks: (ContributionDay | null)[][] = [];
@@ -49,7 +91,9 @@ export default function GithubContributions() {
     <div className="bg-transparent">
       <div className="flex items-center justify-between mb-3">
         <span className="text-[14px] font-medium text-zinc-900 dark:text-zinc-100">
-          {data ? `${data.total.lastYear} contributions in the last year` : "GitHub Contributions"}
+          {isLive && data
+            ? `${data.total.lastYear} contributions in the last year`
+            : "GitHub Contributions"}
         </span>
         <a
           href="https://github.com/rin-n-bot"
