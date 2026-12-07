@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import Reveal from "@/components/Reveal";
 
 const tourPhotos = [
   { src: "/10724.jpg", alt: "Industry visit at JairoSoft and PLDT 1" },
@@ -130,7 +131,7 @@ export default function Experience() {
     };
   }, []);
 
-  // Keyboard navigation for lightbox (same as Projects.tsx)
+  // Keyboard navigation for lightbox
   useEffect(() => {
     if (!lightboxOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -196,145 +197,150 @@ export default function Experience() {
     <>
       <div className="w-full text-left">
         <section>
-          <div className="flex items-baseline justify-between gap-4 mb-3">
-            <h2 className="text-lg font-medium tracking-normal text-zinc-900 dark:text-zinc-100">
-              Educational / Industry Tour
-            </h2>
-            <span className="shrink-0 text-sm text-zinc-400 dark:text-zinc-500">
-              2026
-            </span>
-          </div>
+          {/* Section Header & Description */}
+          <Reveal delay={0}>
+            <div className="flex items-baseline justify-between gap-4 mb-3">
+              <h2 className="text-lg font-medium tracking-normal text-zinc-900 dark:text-zinc-100">
+                Educational Tour
+              </h2>
+              <span className="shrink-0 text-sm text-zinc-400 dark:text-zinc-500">
+                2026
+              </span>
+            </div>
 
-          <p className="text-[16px] leading-relaxed text-zinc-500 dark:text-zinc-400 max-w-3xl mb-6">
-            Visited tech companies like{" "}
-            <span className="font-medium text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
-              <JairoSoftLogo className="inline-block h-5 w-5 align-[-4px] mr-1.5" />
-              <span className="underline-offset-4 hover:underline">Jairosoft</span>
-            </span>{" "}
-            and{" "}
-            <span className="font-medium text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
-              <PldtLogo className="inline-block h-5 w-5 align-[-4px] mr-1.5" />
-              <span className="underline-offset-4 hover:underline">PLDT</span>
-            </span>{" "}
-            in Davao City to see how software
-            <br /> development teams, enterprise network infrastructure, and
-            production operations run day to day.
-          </p>
+            <p className="text-[16px] leading-relaxed text-zinc-500 dark:text-zinc-400 max-w-3xl mb-6">
+              Visited tech companies like{" "}
+              <span className="font-medium text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
+                <JairoSoftLogo className="inline-block h-5 w-5 align-[-4px] mr-1.5" />
+                <span className="underline-offset-4 hover:underline">Jairosoft</span>
+              </span>{" "}
+              and{" "}
+              <span className="font-medium text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
+                <PldtLogo className="inline-block h-5 w-5 align-[-4px] mr-1.5" />
+                <span className="underline-offset-4 hover:underline">PLDT</span>
+              </span>{" "}
+              in Davao City to see how software
+              <br /> development teams, enterprise network infrastructure, and
+              production operations run day to day.
+            </p>
+          </Reveal>
 
           {/* Zero-Dependency 3D Coverflow Gallery — Each Picture in Its Own Card Container */}
-          <div
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={() => {
-              dragStartXRef.current = null;
-            }}
-            className="relative mx-auto flex h-62.5 sm:h-76.25 w-full select-none items-center justify-center overflow-hidden touch-pan-y cursor-grab active:cursor-grabbing"
-            style={{ perspective: "1100px" }}
-          >
-            {tourPhotos.map((photo, index) => {
-              const offset = getRelativeOffset(index);
-              const absOffset = Math.abs(offset);
-              const isCenter = offset === 0;
-              const delay = absOffset * 40;
+          <Reveal delay={180}>
+            <div
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={() => {
+                dragStartXRef.current = null;
+              }}
+              className="relative mx-auto flex h-62.5 sm:h-76.25 w-full select-none items-center justify-center overflow-hidden touch-pan-y cursor-grab active:cursor-grabbing"
+              style={{ perspective: "1100px" }}
+            >
+              {tourPhotos.map((photo, index) => {
+                const offset = getRelativeOffset(index);
+                const absOffset = Math.abs(offset);
+                const isCenter = offset === 0;
+                const delay = absOffset * 40;
 
-              const translateX = offset * 105;
-              const scale = isCenter ? 1 : absOffset === 1 ? 0.84 : 0.7;
-              const rotateY = offset * -14;
-              const rotateZ = offset * 4;
-              const blurPx = isCenter ? 0 : absOffset === 1 ? 2 : 4;
-              const zIndex = 20 - absOffset;
+                const translateX = offset * 105;
+                const scale = isCenter ? 1 : absOffset === 1 ? 0.84 : 0.7;
+                const rotateY = offset * -14;
+                const rotateZ = offset * 4;
+                const blurPx = isCenter ? 0 : absOffset === 1 ? 2 : 4;
+                const zIndex = 20 - absOffset;
 
-              const activeTransform = `translateX(${translateX}px) translateY(0px) scale(${scale}) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg)`;
-              const initialTransform = `translateX(${translateX * 0.6}px) translateY(32px) scale(${scale * 0.78}) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg)`;
+                const activeTransform = `translateX(${translateX}px) translateY(0px) scale(${scale}) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg)`;
+                const initialTransform = `translateX(${translateX * 0.6}px) translateY(32px) scale(${scale * 0.78}) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg)`;
 
-              return (
-                <button
-                  key={photo.src}
-                  type="button"
-                  aria-label={
-                    isCenter ? `Expand ${photo.alt}` : `View ${photo.alt}`
-                  }
-                  onClick={() => {
-                    if (draggedRef.current) return;
-                    if (isCenter) {
-                      openLightbox(index);
-                    } else {
-                      selectSlide(index);
+                return (
+                  <button
+                    key={photo.src}
+                    type="button"
+                    aria-label={
+                      isCenter ? `Expand ${photo.alt}` : `View ${photo.alt}`
                     }
-                  }}
-                  style={{
-                    transform: hasEntered ? activeTransform : initialTransform,
-                    opacity: hasEntered ? 1 : 0,
-                    filter: `blur(${blurPx}px)`,
-                    zIndex,
-                    transition: introDone
-                      ? "transform 450ms cubic-bezier(0.22, 1, 0.36, 1) 0ms, filter 350ms ease 0ms"
-                      : `transform 360ms cubic-bezier(0.34, 1.25, 0.64, 1) ${delay}ms, opacity 280ms ease-out ${delay}ms, filter 280ms ease ${delay}ms`,
-                  }}
-                  className={`group absolute aspect-square w-48.75 sm:w-61.25 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/80 bg-zinc-50 dark:bg-zinc-900/90 p-1.5 shadow-[0_14px_22px_-10px_rgba(0,0,0,0.22)] dark:shadow-[0_14px_22px_-10px_rgba(0,0,0,0.65)] focus:outline-none ${
-                    isCenter ? "cursor-zoom-in" : "cursor-pointer"
-                  }`}
-                >
-                  <div className="relative h-full w-full overflow-hidden rounded-xl">
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      sizes="(max-width: 640px) 195px, 245px"
-                      draggable={false}
-                      className="object-cover pointer-events-none"
-                    />
-                    {!isCenter && (
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-black/15 transition-opacity duration-300 group-hover:bg-black/5"
+                    onClick={() => {
+                      if (draggedRef.current) return;
+                      if (isCenter) {
+                        openLightbox(index);
+                      } else {
+                        selectSlide(index);
+                      }
+                    }}
+                    style={{
+                      transform: hasEntered ? activeTransform : initialTransform,
+                      opacity: hasEntered ? 1 : 0,
+                      filter: `blur(${blurPx}px)`,
+                      zIndex,
+                      transition: introDone
+                        ? "transform 450ms cubic-bezier(0.22, 1, 0.36, 1) 0ms, filter 350ms ease 0ms"
+                        : `transform 360ms cubic-bezier(0.34, 1.25, 0.64, 1) ${delay}ms, opacity 280ms ease-out ${delay}ms, filter 280ms ease ${delay}ms`,
+                    }}
+                    className={`group absolute aspect-square w-48.75 sm:w-61.25 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/80 bg-zinc-50 dark:bg-zinc-900/90 p-1.5 shadow-[0_14px_22px_-10px_rgba(0,0,0,0.22)] dark:shadow-[0_14px_22px_-10px_rgba(0,0,0,0.65)] focus:outline-none ${
+                      isCenter ? "cursor-zoom-in" : "cursor-pointer"
+                    }`}
+                  >
+                    <div className="relative h-full w-full overflow-hidden rounded-xl">
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        sizes="(max-width: 640px) 195px, 245px"
+                        draggable={false}
+                        className="object-cover pointer-events-none"
                       />
-                    )}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+                      {!isCenter && (
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-black/15 transition-opacity duration-300 group-hover:bg-black/5"
+                        />
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
 
-          {/* Minimal Slide Indicators — Appears on scroll/click, auto-hides after 2.5s */}
-          <div
-            aria-hidden={!showIndicators}
-            className={`mt-2 flex items-center justify-center gap-1.5 transition-opacity duration-500 ${
-              showIndicators
-                ? "opacity-100 pointer-events-auto"
-                : "opacity-0 pointer-events-none"
-            }`}
-          >
-            {tourPhotos.map((photo, index) => {
-              const isActive = index === activeIndex;
-              return (
-                <button
-                  key={photo.src}
-                  type="button"
-                  tabIndex={showIndicators ? 0 : -1}
-                  aria-label={`Go to slide ${index + 1}`}
-                  onClick={() => selectSlide(index)}
-                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    isActive
-                      ? "w-5 bg-zinc-900 dark:bg-zinc-100"
-                      : "w-1.5 bg-zinc-300 hover:bg-zinc-400 dark:bg-zinc-700 dark:hover:bg-zinc-600"
-                  }`}
-                />
-              );
-            })}
-          </div>
+            {/* Minimal Slide Indicators — Appears on scroll/click, auto-hides after 2.5s */}
+            <div
+              aria-hidden={!showIndicators}
+              className={`mt-2 flex items-center justify-center gap-1.5 transition-opacity duration-500 ${
+                showIndicators
+                  ? "opacity-100 pointer-events-auto"
+                  : "opacity-0 pointer-events-none"
+              }`}
+            >
+              {tourPhotos.map((photo, index) => {
+                const isActive = index === activeIndex;
+                return (
+                  <button
+                    key={photo.src}
+                    type="button"
+                    tabIndex={showIndicators ? 0 : -1}
+                    aria-label={`Go to slide ${index + 1}`}
+                    onClick={() => selectSlide(index)}
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      isActive
+                        ? "w-5 bg-zinc-900 dark:bg-zinc-100"
+                        : "w-1.5 bg-zinc-300 dark:bg-zinc-700 hover:bg-zinc-400 dark:hover:bg-zinc-600"
+                    }`}
+                  />
+                );
+              })}
+            </div>
+          </Reveal>
         </section>
       </div>
 
-      {/* Lightbox Modal (matching Projects.tsx) */}
+      {/* Lightbox Modal */}
       {lightboxOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
           onClick={() => setLightboxOpen(false)}
           role="dialog"
           aria-modal="true"
-          aria-label="Tour image lightbox"
+          aria-label="Tour photo lightbox"
         >
           <button
             type="button"
@@ -352,7 +358,7 @@ export default function Experience() {
               setLightboxIndex((prev) => (prev - 1 + total) % total);
             }}
             className="absolute left-4 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/20 cursor-pointer"
-            aria-label="Previous image"
+            aria-label="Previous photo"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -364,7 +370,7 @@ export default function Experience() {
               setLightboxIndex((prev) => (prev + 1) % total);
             }}
             className="absolute right-4 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/20 cursor-pointer"
-            aria-label="Next image"
+            aria-label="Next photo"
           >
             <ChevronRight className="h-5 w-5" />
           </button>

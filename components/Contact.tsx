@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Mail, ArrowUpRight } from "lucide-react";
+import Reveal from "@/components/Reveal";
 
 const contact = {
   email: "main.ahroneambasan@gmail.com",
@@ -12,32 +13,12 @@ const contact = {
 const gmailSubject = "Project Inquiry";
 const gmailBody = "";
 
-const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=${encodeURIComponent(
   contact.email
 )}&su=${encodeURIComponent(gmailSubject)}&body=${encodeURIComponent(gmailBody)}`;
 
-const mailtoUrl = `mailto:${encodeURIComponent(contact.email)}?subject=${encodeURIComponent(
-  gmailSubject
-)}&body=${encodeURIComponent(gmailBody)}`;
-
 const cursiveFontStack =
   "'Snell Roundhand', 'Apple Chancery', 'Segoe Script', 'Brush Script MT', cursive";
-
-function isMobileDevice() {
-  if (typeof navigator === "undefined") return false;
-  return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-}
-
-function openGmailCompose(e: React.MouseEvent) {
-  e.preventDefault();
-
-  if (isMobileDevice()) {
-    window.location.href = mailtoUrl;
-    return;
-  }
-
-  window.open(gmailComposeUrl, "_blank", "noopener,noreferrer");
-}
 
 function MonogramMark({ className }: { className?: string }) {
   return (
@@ -226,6 +207,12 @@ export default function Contact() {
     }), transparent 68%)`,
   };
 
+  // Periodic diagonal shine sweep (top-left to bottom-right)
+  const shineLoopStyle: React.CSSProperties = {
+    background:
+      "linear-gradient(135deg, transparent 42%, rgba(255,255,255,0.025) 47%, rgba(255,255,255,0.11) 50%, rgba(255,255,255,0.025) 53%, transparent 58%)",
+  };
+
   // Subtle brushed anodized micro-texture
   const brushedTextureStyle: React.CSSProperties = {
     backgroundImage:
@@ -241,20 +228,44 @@ export default function Contact() {
 
   return (
     <div className="w-full text-left">
+      <style>{`
+        @keyframes card-shine-loop {
+          0% {
+            transform: translate3d(-35%, -35%, 0);
+          }
+          26% {
+            transform: translate3d(35%, 35%, 0);
+          }
+          100% {
+            transform: translate3d(35%, 35%, 0);
+          }
+        }
+        .animate-card-shine {
+          animation: card-shine-loop 6s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .animate-card-shine {
+            animation: none;
+            opacity: 0;
+          }
+        }
+      `}</style>
+
       <section className="flex flex-col items-start">
-        {/* 1. Heading */}
-        <h2 className="text-lg font-medium tracking-normal text-zinc-900 dark:text-zinc-100 mb-3">
-          Contact
-        </h2>
+        {/* 1. Heading & Description */}
+        <Reveal delay={0} className="w-full">
+          <h2 className="text-lg font-medium tracking-normal text-zinc-900 dark:text-zinc-100 mb-3">
+            Contact
+          </h2>
 
-        {/* 2. Description */}
-        <p className="max-w-3xl text-[16px] leading-relaxed text-zinc-500 dark:text-zinc-400 mb-10">
-          Willing to learn, adapt and contribute, whether it&apos;s a quick or
-          long term. If you&apos;re building something, use this card.
-        </p>
+          <p className="max-w-3xl text-[16px] leading-relaxed text-zinc-500 dark:text-zinc-400 mb-10">
+            Willing to learn, build, adapt and contribute, whether it&apos;s a quick or
+            long term. If you&apos;re building something, just send me a mail.
+          </p>
+        </Reveal>
 
-        {/* 3. Centered Matte-Charcoal Minimalist Business Card (3D Repel Tilt + Dynamic Lighting + Flip) */}
-        <div className="mx-auto w-full max-w-lg py-2">
+        {/* 2. Centered Matte-Charcoal Minimalist Business Card (3D Repel Tilt + Dynamic Lighting + Flip) */}
+        <Reveal delay={160} className="mx-auto w-full max-w-lg py-2">
           <div style={{ perspective: "1100px" }}>
             <div
               ref={cardRef}
@@ -309,6 +320,13 @@ export default function Contact() {
                     className="pointer-events-none absolute inset-0 z-20 rounded-2xl transition-opacity duration-200"
                   />
 
+                  {/* Periodic Top-Left to Bottom-Right Shine Loop */}
+                  <div
+                    aria-hidden="true"
+                    style={shineLoopStyle}
+                    className="animate-card-shine pointer-events-none absolute -inset-full z-15"
+                  />
+
                   {/* Dynamic Specular Surface Light */}
                   <div
                     aria-hidden="true"
@@ -355,14 +373,14 @@ export default function Contact() {
                     className="pointer-events-none absolute inset-3 rounded-[10px] border border-black/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.045),0_1px_0_rgba(255,255,255,0.045)]"
                   />
 
-                    {/* Blind-Debossed Double-AA Watermark (Stamped into surface) */}
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 210 180"
-                      preserveAspectRatio="xMaxYMid slice"
-                      fill="none"
-                      className="pointer-events-none absolute inset-y-0 -right-12 h-full w-[68%] translate-x-2.5 translate-y-4"
-                    >
+                  {/* Blind-Debossed Double-AA Watermark (Stamped into surface) */}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 210 180"
+                    preserveAspectRatio="xMaxYMid slice"
+                    fill="none"
+                    className="pointer-events-none absolute inset-y-0 -right-12 h-full w-[68%] translate-x-2.5 translate-y-4"
+                  >
                     {/* Dark inner shadow (top-left) */}
                     <g
                       transform="translate(-0.8, -0.8)"
@@ -453,6 +471,13 @@ export default function Contact() {
                     className="pointer-events-none absolute inset-0 z-20 rounded-2xl transition-opacity duration-200"
                   />
 
+                  {/* Periodic Top-Left to Bottom-Right Shine Loop on Back Face */}
+                  <div
+                    aria-hidden="true"
+                    style={shineLoopStyle}
+                    className="animate-card-shine pointer-events-none absolute -inset-full z-15"
+                  />
+
                   {/* Dynamic Specular Surface Light on Back Face */}
                   <div
                     aria-hidden="true"
@@ -514,20 +539,21 @@ export default function Contact() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
 
-        {/* 4. External Rounded-Full Mail Pill Button (Bottom Right of Contact Content) */}
-        <div className="mt-18 flex w-full justify-end pr-4 sm:pr-6">
+        {/* 3. External Rounded-Full Mail Pill Button (Bottom Right of Contact Content) */}
+        <Reveal delay={320} className="mt-18 flex w-full justify-end pr-4 sm:pr-6">
           <a
             href={gmailComposeUrl}
-            onClick={openGmailCompose}
+            target="_blank"
+            rel="noopener noreferrer"
             className="group/mail inline-flex items-center gap-2 rounded-full bg-zinc-900 px-6 py-3 text-sm font-medium text-white shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-zinc-800 active:translate-y-0 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
           >
             <Mail className="h-4 w-4 transition-transform duration-200 ease-out group-hover/mail:scale-110" />
             Mail
             <ArrowUpRight className="h-4 w-4 opacity-70 transition-transform duration-200 ease-out group-hover/mail:translate-x-0.5 group-hover/mail:-translate-y-0.5 group-hover/mail:opacity-100" />
           </a>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

@@ -17,7 +17,7 @@ type ApiResponse = {
 const CACHE_KEY = "github_contributions_fallback_v1";
 
 const LEVEL_STYLES: Record<number, string> = {
-  0: "bg-zinc-200/80 dark:bg-zinc-900",
+  0: "bg-slate-200/75 dark:bg-zinc-900",
   1: "bg-[#00b2ff]/25",
   2: "bg-[#00b2ff]/50",
   3: "bg-[#00b2ff]/75",

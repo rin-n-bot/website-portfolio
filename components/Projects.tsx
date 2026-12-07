@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import {
   X,
@@ -12,6 +12,7 @@ import {
   Laptop,
   type LucideIcon,
 } from "lucide-react";
+import Reveal from "@/components/Reveal";
 
 type ProjectId = "taskflow" | "crossrent" | "world-chess" | "sf-credit";
 type ProjectType = "Mobile App" | "Website" | "Software";
@@ -81,6 +82,22 @@ const projects: ProjectItem[] = [
     images: [{ src: "/sf dashboard.png", alt: "SF Credit Management System dashboard" }],
   },
 ];
+
+const TOUCH_MEDIA_QUERY = "(hover: none), (pointer: coarse)";
+
+function subscribeTouchDevice(callback: () => void) {
+  const mq = window.matchMedia(TOUCH_MEDIA_QUERY);
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+}
+
+function getTouchDeviceSnapshot() {
+  return window.matchMedia(TOUCH_MEDIA_QUERY).matches;
+}
+
+function getTouchDeviceServerSnapshot() {
+  return false;
+}
 
 /**
  * Samples the primary accent color from an image by ignoring near-white,
@@ -168,8 +185,12 @@ export default function Projects() {
   >({});
   const [isDark, setIsDark] = useState(false);
 
-  // Mobile/touch scroll-active card tracking
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
+  // Mobile/touch scroll-active card tracking (SSR-safe, zero effect setState)
+  const isTouchDevice = useSyncExternalStore(
+    subscribeTouchDevice,
+    getTouchDeviceSnapshot,
+    getTouchDeviceServerSnapshot
+  );
   const [inViewCards, setInViewCards] = useState<Partial<Record<ProjectId, boolean>>>({});
   const cardRefs = useRef<Partial<Record<ProjectId, HTMLElement | null>>>({});
 
@@ -191,17 +212,9 @@ export default function Projects() {
     return () => observer.disconnect();
   }, []);
 
-  // Detect touch / no-hover viewports & animate cards as they scroll into focus
+  // Expand cards automatically as they scroll into focus on touch/mobile viewports
   useEffect(() => {
-    const mq = window.matchMedia("(hover: none), (pointer: coarse)");
-    const updateTouch = () => setIsTouchDevice(mq.matches);
-    updateTouch();
-    mq.addEventListener("change", updateTouch);
-
-    if (!mq.matches) {
-      setInViewCards({});
-      return () => mq.removeEventListener("change", updateTouch);
-    }
+    if (!isTouchDevice) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -216,7 +229,6 @@ export default function Projects() {
         });
       },
       {
-        // Triggers when a card enters the middle 44% band of the mobile viewport
         rootMargin: "-28% 0px -28% 0px",
         threshold: 0.15,
       }
@@ -227,10 +239,7 @@ export default function Projects() {
       if (el) observer.observe(el);
     });
 
-    return () => {
-      mq.removeEventListener("change", updateTouch);
-      observer.disconnect();
-    };
+    return () => observer.disconnect();
   }, [isTouchDevice]);
 
   // Extract primary color from each project's first screenshot
@@ -291,7 +300,7 @@ export default function Projects() {
   return (
     <>
       <div className="flex w-full min-w-0 flex-col gap-12">
-        {projects.map((project) => {
+        {projects.map((project, index) => {
           const hasScreenshots = project.images.length > 0;
           const CategoryIcon = categoryIcons[project.type];
           const sampled = stageColors[project.id];
@@ -390,65 +399,70 @@ export default function Projects() {
           );
 
           return (
-            <article
+            <Reveal
               key={project.id}
-              data-project-id={project.id}
-              ref={(el) => {
-                cardRefs.current[project.id] = el;
-              }}
-              className="flex w-full min-w-0 flex-col"
+              delay={Math.min(index * 160, 320)}
+              className="w-full min-w-0"
             >
-              {/* Interactive Stage (opens lightbox if screenshots exist, or external URL if link-only) */}
-              {hasScreenshots ? (
-                <button
-                  type="button"
-                  onClick={() => openLightbox(project.images, 0)}
-                  className="w-full text-left cursor-zoom-in focus:outline-none"
-                  aria-label={`Inspect ${project.label} screenshots`}
-                >
-                  {cardStage}
-                </button>
-              ) : (
-                <a
-                  href={project.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-full block focus:outline-none"
-                  aria-label={`Open ${project.label}`}
-                >
-                  {cardStage}
-                </a>
-              )}
+              <article
+                data-project-id={project.id}
+                ref={(el) => {
+                  cardRefs.current[project.id] = el;
+                }}
+                className="flex w-full min-w-0 flex-col"
+              >
+                {/* Interactive Stage (opens lightbox if screenshots exist, or external URL if link-only) */}
+                {hasScreenshots ? (
+                  <button
+                    type="button"
+                    onClick={() => openLightbox(project.images, 0)}
+                    className="w-full text-left cursor-zoom-in focus:outline-none"
+                    aria-label={`Inspect ${project.label} screenshots`}
+                  >
+                    {cardStage}
+                  </button>
+                ) : (
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-full block focus:outline-none"
+                    aria-label={`Open ${project.label}`}
+                  >
+                    {cardStage}
+                  </a>
+                )}
 
-              {/* Metadata Footer below card (Title + Category/Link on top row, Description below) */}
-              <div className="mt-4 flex min-w-0 flex-col gap-1">
-                <div className="flex items-center justify-between gap-4">
-                  {project.href ? (
-                    <a
-                      href={project.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group/link inline-flex min-w-0 items-center gap-1 truncate text-lg font-medium text-zinc-900 dark:text-zinc-100 hover:underline underline-offset-4"
-                    >
-                      <span className="truncate">{project.label}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-zinc-400 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                    </a>
-                  ) : (
-                    <h3 className="truncate text-lg font-medium text-zinc-900 dark:text-zinc-100">
-                      {project.label}
-                    </h3>
-                  )}
+                {/* Metadata Footer below card (Title + Category/Link on top row, Description below) */}
+                <div className="mt-4 flex min-w-0 flex-col gap-1">
+                  <div className="flex items-center justify-between gap-4">
+                    {project.href ? (
+                      <a
+                        href={project.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group/link inline-flex min-w-0 items-center gap-1 truncate text-lg font-medium text-zinc-900 dark:text-zinc-100 hover:underline underline-offset-4"
+                      >
+                        <span className="truncate">{project.label}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-zinc-400 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                      </a>
+                    ) : (
+                      <h3 className="truncate text-lg font-medium text-zinc-900 dark:text-zinc-100">
+                        {project.label}
+                      </h3>
+                    )}
 
-                  <span className="shrink-0 text-sm font-normal text-zinc-400 dark:text-zinc-500">
-                    {project.type}
-                  </span>
+                    <span className="shrink-0 text-sm font-normal text-zinc-400 dark:text-zinc-500">
+                      {project.type}
+                    </span>
+                  </div>
+
+                  <p className="line-clamp-2 text-[16px] text-zinc-500 dark:text-zinc-400">
+                    {project.description}
+                  </p>
                 </div>
-
-                <p className="line-clamp-2 text-[16px] text-zinc-500 dark:text-zinc-400">
-                  {project.description}
-                </p>
-              </div>
-            </article>
+              </article>
+            </Reveal>
           );
         })}
       </div>

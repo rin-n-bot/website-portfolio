@@ -9,6 +9,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ThemeToggle from "@/components/ThemeToggle";
 import HeroText from "@/components/HeroText";
+import Reveal from "@/components/Reveal";
 
 type Tab = "projects" | "experience" | "about" | "skills" | "collaboration";
 
@@ -45,15 +46,15 @@ export default function PortfolioShell() {
   return (
     <main className="mx-auto w-full max-w-7xl px-6 sm:px-10 -mt-32 sm:-mt-52 pb-16">
       {/* Top-right ThemeToggle */}
-      <div className="flex justify-end mb-8">
+      <Reveal delay={0} yOffset={12} className="flex justify-end mb-8">
         <ThemeToggle />
-      </div>
+      </Reveal>
 
       {/* Two-column layout: Sticky Left Sidebar + Wide Right Content Feed */}
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-[340px_1fr] lg:gap-16 xl:gap-20 items-start">
         {/* LEFT COLUMN: Name, HeroText, and bottom-anchored Footer */}
         <aside className="flex flex-col justify-between lg:sticky lg:top-16 lg:min-h-[calc(100vh-8rem)]">
-          <div className="animate-fade-in-staggered text-left">
+          <Reveal delay={80} className="text-left">
             <h1 className="text-xl font-medium tracking-tight text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
               Ahrone Ambasan
               <VerifiedBadge className="h-4.5 w-4.5 shrink-0" />
@@ -64,44 +65,46 @@ export default function PortfolioShell() {
 
             {/* Bio / HeroText */}
             <HeroText />
-          </div>
+          </Reveal>
 
           {/* Bottom-pinned Footer on Left Column */}
-          <div className="animate-fade-in-staggered fade-delay-2 mt-12 lg:mt-16 pt-6">
+          <Reveal delay={240} className="mt-12 lg:mt-16 pt-6">
             <Footer />
-          </div>
+          </Reveal>
         </aside>
 
         {/* RIGHT COLUMN: Pill Tab Navigation + Active View */}
         <section className="w-full min-w-0">
           {/* Tab Switcher Pills */}
-          <div
-            role="tablist"
-            aria-label="Portfolio sections"
-            className="animate-fade-in-staggered flex flex-wrap items-center gap-2 mb-10"
-          >
-            {tabs.map((tab) => {
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
-                    isActive
-                      ? "bg-zinc-200/50 text-zinc-900 dark:bg-zinc-800 dark:text-white"
-                      : "text-zinc-400 hover:text-zinc-900 dark:text-zinc-500 dark:hover:text-zinc-200"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
+          <Reveal delay={140} yOffset={14}>
+            <div
+              role="tablist"
+              aria-label="Portfolio sections"
+              className="flex flex-wrap items-center gap-2 mb-10"
+            >
+              {tabs.map((tab) => {
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
+                      isActive
+                        ? "bg-slate-200/65 text-zinc-900 dark:bg-zinc-800 dark:text-white"
+                        : "text-zinc-400 hover:text-zinc-900 dark:text-zinc-500 dark:hover:text-zinc-200"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </Reveal>
 
           {/* Active Tab Content */}
-          <div key={activeTab} className="animate-fade-in w-full">
+          <div key={activeTab} className="w-full">
             {activeTab === "projects" && <Projects />}
 
             {activeTab === "experience" && <Experience />}
