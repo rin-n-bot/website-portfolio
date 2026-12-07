@@ -54,16 +54,16 @@ export default function Footer() {
       <a
         href="/cv.pdf"
         download
-        className="text-[16px] font-medium tracking-tight text-zinc-900 dark:text-zinc-100 underline-offset-4 hover:underline"
+        className="text-lg font-medium tracking-tight text-zinc-900 dark:text-zinc-100 underline-offset-4 hover:underline"
       >
         Download CV
       </a>
 
-      <p className="mt-0.5 text-[16px] text-zinc-500 dark:text-zinc-400">
+      <p className="mt-0.5 text-lg text-zinc-500 dark:text-zinc-400">
         {visitors !== null ? `${visitors.toLocaleString()} visitors` : "\u00A0"}
       </p>
 
-      <p className="mt-0.5 text-[16px] text-zinc-500 dark:text-zinc-400">
+      <p className="mt-0.5 text-lg text-zinc-500 dark:text-zinc-400">
         {time ? `${time} in Davao, Philippines` : "\u00A0"}
       </p>
     </footer>

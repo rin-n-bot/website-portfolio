@@ -86,12 +86,35 @@ export default function Experience() {
   const [showIndicators, setShowIndicators] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
+  const [hasEntered, setHasEntered] = useState(false);
+  const [introDone, setIntroDone] = useState(false);
 
   const dragStartXRef = useRef<number | null>(null);
   const draggedRef = useRef(false);
   const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const total = tourPhotos.length;
+
+  // Trigger smooth staggered pop-up on tab mount
+  useEffect(() => {
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        setHasEntered(true);
+      });
+    });
+
+    const timer = setTimeout(() => {
+      setIntroDone(true);
+    }, 480);
+
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+      clearTimeout(timer);
+    };
+  }, []);
 
   const triggerIndicators = () => {
     setShowIndicators(true);
@@ -124,6 +147,7 @@ export default function Experience() {
   }, [lightboxOpen, total]);
 
   const selectSlide = (nextIndex: number) => {
+    setIntroDone(true);
     triggerIndicators();
     setActiveIndex(nextIndex);
   };
@@ -136,6 +160,7 @@ export default function Experience() {
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    setIntroDone(true);
     dragStartXRef.current = e.clientX;
     draggedRef.current = false;
   };
@@ -191,7 +216,9 @@ export default function Experience() {
               <PldtLogo className="inline-block h-5 w-5 align-[-4px] mr-1.5" />
               <span className="underline-offset-4 hover:underline">PLDT</span>
             </span>{" "}
-            in Davao City to see how software<br/> development teams, enterprise network infrastructure, and production operations run day to day.
+            in Davao City to see how software
+            <br /> development teams, enterprise network infrastructure, and
+            production operations run day to day.
           </p>
 
           {/* Zero-Dependency 3D Coverflow Gallery — Each Picture in Its Own Card Container */}
@@ -209,6 +236,7 @@ export default function Experience() {
               const offset = getRelativeOffset(index);
               const absOffset = Math.abs(offset);
               const isCenter = offset === 0;
+              const delay = absOffset * 40;
 
               const translateX = offset * 105;
               const scale = isCenter ? 1 : absOffset === 1 ? 0.84 : 0.7;
@@ -216,6 +244,9 @@ export default function Experience() {
               const rotateZ = offset * 4;
               const blurPx = isCenter ? 0 : absOffset === 1 ? 2 : 4;
               const zIndex = 20 - absOffset;
+
+              const activeTransform = `translateX(${translateX}px) translateY(0px) scale(${scale}) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg)`;
+              const initialTransform = `translateX(${translateX * 0.6}px) translateY(32px) scale(${scale * 0.78}) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg)`;
 
               return (
                 <button
@@ -233,11 +264,13 @@ export default function Experience() {
                     }
                   }}
                   style={{
-                    transform: `translateX(${translateX}px) scale(${scale}) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg)`,
+                    transform: hasEntered ? activeTransform : initialTransform,
+                    opacity: hasEntered ? 1 : 0,
                     filter: `blur(${blurPx}px)`,
                     zIndex,
-                    transition:
-                      "transform 450ms cubic-bezier(0.22, 1, 0.36, 1), filter 350ms ease",
+                    transition: introDone
+                      ? "transform 450ms cubic-bezier(0.22, 1, 0.36, 1) 0ms, filter 350ms ease 0ms"
+                      : `transform 360ms cubic-bezier(0.34, 1.25, 0.64, 1) ${delay}ms, opacity 280ms ease-out ${delay}ms, filter 280ms ease ${delay}ms`,
                   }}
                   className={`group absolute aspect-square w-48.75 sm:w-61.25 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/80 bg-zinc-50 dark:bg-zinc-900/90 p-1.5 shadow-[0_14px_22px_-10px_rgba(0,0,0,0.22)] dark:shadow-[0_14px_22px_-10px_rgba(0,0,0,0.65)] focus:outline-none ${
                     isCenter ? "cursor-zoom-in" : "cursor-pointer"

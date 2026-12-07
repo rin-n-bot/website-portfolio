@@ -228,6 +228,12 @@ export default function Contact() {
     }), transparent 68%)`,
   };
 
+  // Subtle brushed anodized micro-texture
+  const brushedTextureStyle: React.CSSProperties = {
+    backgroundImage:
+      "repeating-linear-gradient(115deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 3px)",
+  };
+
   // Dynamic directional drop-shadow that shifts opposite the light source
   const dynamicShadow = isHovering
     ? `${Math.round((50 - light.x) * 0.35)}px ${Math.round(
@@ -245,7 +251,8 @@ export default function Contact() {
 
         {/* 2. Description */}
         <p className="max-w-3xl text-[16px] leading-relaxed text-zinc-500 dark:text-zinc-400 mb-10">
-          Willing to learn, adapt and contribute, whether it&apos;s a quick or long term. If you&apos;re building something, hit me on this card.
+          Willing to learn, adapt and contribute, whether it&apos;s a quick or
+          long term. If you&apos;re building something, use this card.
         </p>
 
         {/* 3. Centered Matte-Charcoal Minimalist Business Card (3D Repel Tilt + Dynamic Lighting + Flip) */}
@@ -299,68 +306,99 @@ export default function Contact() {
                 }}
                 className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl bg-linear-to-br from-[#232326] via-[#1c1c1f] to-[#141416] p-6 sm:p-8 transition-shadow duration-200"
               >
-                {/* Dynamic Bevel / Corner Rim Light (rotates around edges & rounded corners) */}
+                {/* Dynamic Bevel / Corner Rim Light */}
                 <div
                   aria-hidden="true"
                   style={edgeHighlightStyle}
                   className="pointer-events-none absolute inset-0 z-20 rounded-2xl transition-opacity duration-200"
                 />
 
-                {/* Dynamic Specular Surface Light (tracks cursor across matte face & corners) */}
+                {/* Dynamic Specular Surface Light */}
                 <div
                   aria-hidden="true"
                   style={surfaceLightStyle}
                   className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-200"
                 />
 
-                {/* Inner recessed bevel catchlight */}
+                {/* Subtle Brushed Micro-Texture */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-px rounded-[15px] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),inset_0_-1px_0_rgba(0,0,0,0.6)]"
+                  style={brushedTextureStyle}
+                  className="pointer-events-none absolute inset-0 z-0 opacity-70"
                 />
 
-                {/* Fine matte cardstock grain */}
+                {/* Fine Matte Cardstock Grain */}
                 <svg
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.045]"
+                  className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.06]"
                 >
-                  <filter id="cardstock-grain">
+                  <filter id="cardstock-grain-front">
                     <feTurbulence
                       type="fractalNoise"
-                      baseFrequency="0.9"
+                      baseFrequency="0.95"
                       numOctaves="3"
                       stitchTiles="stitch"
                     />
                   </filter>
-                  <rect width="100%" height="100%" filter="url(#cardstock-grain)" />
+                  <rect
+                    width="100%"
+                    height="100%"
+                    filter="url(#cardstock-grain-front)"
+                  />
                 </svg>
 
-                {/* Oversized outline double-AA watermark spanning the full right side */}
+                {/* Outer Recessed Bevel Catchlight */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-px rounded-[15px] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),inset_0_-1px_0_rgba(0,0,0,0.65)]"
+                />
+
+                {/* Blind-Debossed Inner Frame Groove */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-3 rounded-[10px] border border-black/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.045),0_1px_0_rgba(255,255,255,0.045)]"
+                />
+
+                {/* Blind-Debossed Double-AA Watermark (Stamped into surface) */}
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 210 180"
                   preserveAspectRatio="xMaxYMid slice"
                   fill="none"
-                  className="pointer-events-none absolute inset-y-0 -right-6 h-full w-[68%] text-white/6"
+                  className="pointer-events-none absolute inset-y-0 -right-6 h-full w-[68%] translate-y-1"
                 >
-                  <path
-                    d="M12 178 L78 2 H108 L174 178 M42 114 H144"
-                    stroke="currentColor"
-                    strokeWidth="1.35"
-                  />
-                  <path
-                    d="M84 178 L150 2 H180 L236 150 M114 114 H206"
-                    stroke="currentColor"
-                    strokeWidth="1.35"
-                  />
+                  {/* Dark inner shadow (top-left) */}
+                  <g
+                    transform="translate(-0.8, -0.8)"
+                    stroke="rgba(0,0,0,0.65)"
+                    strokeWidth="2.2"
+                  >
+                    <path d="M12 178 L78 2 H108 L174 178 M42 114 H144" />
+                    <path d="M84 178 L150 2 H180 L236 150 M114 114 H206" />
+                  </g>
+                  {/* Subtle catchlight lip (bottom-right) */}
+                  <g
+                    transform="translate(0.8, 0.8)"
+                    stroke="rgba(255,255,255,0.065)"
+                    strokeWidth="1.2"
+                  >
+                    <path d="M12 178 L78 2 H108 L174 178 M42 114 H144" />
+                    <path d="M84 178 L150 2 H180 L236 150 M114 114 H206" />
+                  </g>
                 </svg>
 
                 {/* Top Row: Geometric Monogram + Name & Role */}
                 <div className="relative z-20 flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <MonogramMark className="h-7 w-9 shrink-0 text-zinc-100" />
+                    <MonogramMark className="h-7 w-9 shrink-0 text-zinc-100 drop-shadow-[0_-1px_0_rgba(0,0,0,0.85)]" />
                     <div className="flex flex-col">
-                      <span className="text-[11px] sm:text-xs font-semibold tracking-[0.14em] text-zinc-100 uppercase">
+                      <span
+                        style={{
+                          textShadow:
+                            "0 -1px 0 rgba(0,0,0,0.85), 0 1px 0 rgba(255,255,255,0.08)",
+                        }}
+                        className="text-[11px] sm:text-xs font-semibold tracking-[0.14em] text-zinc-100 uppercase"
+                      >
                         AHRONE AMBASAN
                       </span>
                       <div className="mt-0.5 flex items-center gap-2 text-[9px] sm:text-[10px] tracking-[0.22em] text-zinc-400 uppercase">
@@ -371,20 +409,33 @@ export default function Contact() {
                     </div>
                   </div>
 
-                  <span className="font-mono text-[12px] tracking-widest text-zinc-200">
+                  <span
+                    style={{
+                      textShadow:
+                        "0 -1px 0 rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.09)",
+                    }}
+                    className="font-mono text-[12px] tracking-widest text-zinc-300/90"
+                  >
                     0 9 8 · 1 4 3
                   </span>
                 </div>
 
+                {/* Subtle Debossed Hairline Divider */}
+                <div
+                  aria-hidden="true"
+                  className="relative z-20 my-auto h-px w-12 bg-black/60 shadow-[0_1px_0_rgba(255,255,255,0.06)]"
+                />
+
                 {/* Bottom Row: Clean muted contact lines + Animated Mail CTA */}
                 <div className="relative z-20 flex items-end justify-between gap-4">
-                  <div className="flex flex-col gap-1 text-[11px] sm:text-xs text-zinc-400">
-                    <span>
-                      <span className="text-zinc-500"></span> {contact.location}
-                    </span>
-                    <span>
-                      <span className="text-zinc-500"></span> {contact.email}
-                    </span>
+                  <div
+                    style={{
+                      textShadow: "0 -1px 0 rgba(0,0,0,0.75)",
+                    }}
+                    className="flex flex-col gap-1 text-[11px] sm:text-xs text-zinc-400"
+                  >
+                    <span>{contact.location}</span>
+                    <span>{contact.email}</span>
                   </div>
 
                   <a
@@ -393,7 +444,7 @@ export default function Contact() {
                       e.stopPropagation();
                       openGmailCompose(e);
                     }}
-                    className="group/mail inline-flex items-center gap-1.5 rounded-lg bg-zinc-800/85 px-3.5 py-1.5 text-[11px] font-medium text-zinc-200 shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-zinc-700/90 hover:text-white hover:shadow-[0_8px_18px_-6px_rgba(0,0,0,0.65)] active:translate-y-0"
+                    className="group/mail inline-flex items-center gap-1.5 rounded-lg border border-white/6 bg-zinc-800/85 px-3.5 py-1.5 text-[11px] font-medium text-zinc-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_4px_10px_-4px_rgba(0,0,0,0.7)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-zinc-700/90 hover:text-white hover:shadow-[0_8px_18px_-6px_rgba(0,0,0,0.65)] active:translate-y-0"
                   >
                     <Mail className="h-3 w-3 transition-transform duration-200 ease-out group-hover/mail:scale-110" />
                     Mail
@@ -425,19 +476,65 @@ export default function Contact() {
                   className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-200"
                 />
 
+                {/* Subtle Brushed Micro-Texture */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-px rounded-[15px] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),inset_0_-1px_0_rgba(0,0,0,0.6)]"
+                  style={brushedTextureStyle}
+                  className="pointer-events-none absolute inset-0 z-0 opacity-70"
                 />
 
-                <MonogramMark className="relative z-20 h-8 w-10 text-zinc-200 mb-3" />
-                <p className="relative z-20 text-sm sm:text-base font-medium tracking-[0.14em] text-zinc-100">
+                {/* Fine Matte Cardstock Grain */}
+                <svg
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.06]"
+                >
+                  <filter id="cardstock-grain-back">
+                    <feTurbulence
+                      type="fractalNoise"
+                      baseFrequency="0.95"
+                      numOctaves="3"
+                      stitchTiles="stitch"
+                    />
+                  </filter>
+                  <rect
+                    width="100%"
+                    height="100%"
+                    filter="url(#cardstock-grain-back)"
+                  />
+                </svg>
+
+                {/* Outer Recessed Bevel Catchlight */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-px rounded-[15px] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),inset_0_-1px_0_rgba(0,0,0,0.65)]"
+                />
+
+                {/* Blind-Debossed Inner Frame Groove */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-3 rounded-[10px] border border-black/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.045),0_1px_0_rgba(255,255,255,0.045)]"
+                />
+
+                <MonogramMark className="relative z-20 h-8 w-10 text-zinc-200 mb-3 drop-shadow-[0_-1px_0_rgba(0,0,0,0.85)]" />
+                <p
+                  style={{
+                    textShadow:
+                      "0 -1px 0 rgba(0,0,0,0.85), 0 1px 0 rgba(255,255,255,0.07)",
+                  }}
+                  className="relative z-20 text-sm sm:text-base font-medium tracking-[0.14em] text-zinc-100"
+                >
                   collab with me pls
                 </p>
                 <p className="relative z-20 mt-1.5 max-w-xs text-xs leading-relaxed text-zinc-400">
                   I need coffee
                 </p>
-                <span className="relative z-20 mt-4 font-mono text-[12px] tracking-[0.2em] text-zinc-500">
+                <span
+                  style={{
+                    textShadow:
+                      "0 -1px 0 rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.07)",
+                  }}
+                  className="relative z-20 mt-4 font-mono text-[12px] tracking-[0.2em] text-zinc-500"
+                >
                   NO. 0 9 8 · 5 4 3
                 </span>
               </div>

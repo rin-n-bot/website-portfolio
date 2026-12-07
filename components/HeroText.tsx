@@ -11,7 +11,7 @@ const socialLinks: SocialLink[] = [
 
 export default function HeroText() {
   return (
-    <div className="mt-6 text-[16px] font-normal tracking-normal text-zinc-500 dark:text-zinc-400">
+    <div className="mt-6 text-lg font-normal tracking-normal text-zinc-500 dark:text-zinc-400">
       <p>
         I like to
         explore things and build that is<br/> usable and effortless.

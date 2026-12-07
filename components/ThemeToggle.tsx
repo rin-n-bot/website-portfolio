@@ -1,18 +1,55 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Palette } from "lucide-react";
+import { Monitor, Palette } from "lucide-react";
 
+type ThemeMode = "light" | "dark" | "system";
+
+function resolveDark(mode: ThemeMode): boolean {
+  if (mode === "system") {
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  return mode === "dark";
+}
 
 export default function ThemeToggle() {
+  const [mode, setMode] = useState<ThemeMode>("light");
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", isDark);
-  }, [isDark]);
-  
+    let active = true;
 
-  const toggle = (e: React.MouseEvent<HTMLButtonElement>) => {
+    Promise.resolve().then(() => {
+      if (!active) return;
+      const saved = localStorage.getItem("theme") as ThemeMode | null;
+      const initialMode: ThemeMode =
+        saved === "dark" || saved === "light" || saved === "system"
+          ? saved
+          : "light";
+      setMode(initialMode);
+      setIsDark(resolveDark(initialMode));
+    });
+
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const handleMediaChange = (e: MediaQueryListEvent) => {
+      const current = localStorage.getItem("theme") as ThemeMode | null;
+      if (current === "system") {
+        document.documentElement.classList.toggle("dark", e.matches);
+        setIsDark(e.matches);
+      }
+    };
+
+    media.addEventListener("change", handleMediaChange);
+    return () => {
+      active = false;
+      media.removeEventListener("change", handleMediaChange);
+    };
+  }, []);
+
+  const applyTheme = (
+    e: React.MouseEvent<HTMLButtonElement>,
+    nextMode: ThemeMode
+  ) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
@@ -20,11 +57,17 @@ export default function ThemeToggle() {
     document.documentElement.style.setProperty("--origin-x", `${x}px`);
     document.documentElement.style.setProperty("--origin-y", `${y}px`);
 
-    const next = !isDark;
+    const nextDark = resolveDark(nextMode);
 
     const commit = () => {
-      document.documentElement.classList.toggle("dark", next);
-      setIsDark(next);
+      document.documentElement.classList.toggle("dark", nextDark);
+      try {
+        localStorage.setItem("theme", nextMode);
+      } catch {
+        // Ignore storage errors
+      }
+      setMode(nextMode);
+      setIsDark(nextDark);
     };
 
     if (document.startViewTransition) {
@@ -34,20 +77,46 @@ export default function ThemeToggle() {
     }
   };
 
+  const handleSystem = (e: React.MouseEvent<HTMLButtonElement>) => {
+    applyTheme(e, "system");
+  };
+
+  const handleManualToggle = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const nextMode: ThemeMode = isDark ? "light" : "dark";
+    applyTheme(e, nextMode);
+  };
 
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="relative flex h-6 w-6 pr-3 pt-0 items-center justify-center rounded-lg text-gray-500 dark:text-gray-400 transition-colors hover:text-[#2563eb] dark:hover:text-[#00b2ff]"
-    >
-      <span
-        key={`icon-${isDark ? "sun" : "moon"}`}
-        className="animate-icon-swap flex items-center justify-center"
+    <div className="flex items-center gap-1.5 pr-3">
+      <button
+        type="button"
+        onClick={handleSystem}
+        title="Use device theme"
+        aria-label="Use device theme"
+        aria-pressed={mode === "system"}
+        className={`relative flex h-6 w-6 items-center justify-center rounded-lg transition-colors cursor-pointer hover:text-[#00b2ff] ${
+          mode === "system"
+            ? "text-[#00b2ff]"
+            : "text-gray-500 dark:text-gray-400"
+        }`}
       >
-        {isDark ? <Palette className="h-4.5 w-4.5" /> : <Palette className="h-4.5 w-4.5" />}
-      </span>
-    </button>
+        <Monitor className="h-4.5 w-4.5" />
+      </button>
+
+      <button
+        type="button"
+        onClick={handleManualToggle}
+        title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+        aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+        className="relative flex h-6 w-6 items-center justify-center rounded-lg text-gray-500 dark:text-gray-400 transition-colors cursor-pointer hover:text-[#00b2ff]"
+      >
+        <span
+          key={`icon-${isDark ? "sun" : "moon"}`}
+          className="animate-icon-swap flex items-center justify-center"
+        >
+          <Palette className="h-4.5 w-4.5" />
+        </span>
+      </button>
+    </div>
   );
 }

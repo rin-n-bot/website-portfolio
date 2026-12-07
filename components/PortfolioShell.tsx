@@ -54,7 +54,7 @@ export default function PortfolioShell() {
         {/* LEFT COLUMN: Name, HeroText, and bottom-anchored Footer */}
         <aside className="flex flex-col justify-between lg:sticky lg:top-16 lg:min-h-[calc(100vh-8rem)]">
           <div className="animate-fade-in-staggered text-left">
-            <h1 className="text-lg font-medium tracking-tight text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
+            <h1 className="text-xl font-medium tracking-tight text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
               Ahrone Ambasan
               <VerifiedBadge className="h-4.5 w-4.5 shrink-0" />
             </h1>

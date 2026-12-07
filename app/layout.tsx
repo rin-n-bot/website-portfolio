@@ -20,18 +20,36 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${onest.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var theme = localStorage.getItem("theme");
+                  var isDark =
+                    theme === "dark" ||
+                    (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+                  if (isDark) {
+                    document.documentElement.classList.add("dark");
+                  }
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col">
         <SmoothScroll />
-        <ScrollProgress /> 
+        <ScrollProgress />
         {children}
       </body>
     </html>
   );
-  
 }

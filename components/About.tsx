@@ -82,7 +82,7 @@ export default function About() {
         </h2>
         <div className="space-y-3 text-[16px] leading-relaxed text-zinc-500 dark:text-zinc-400">
           <p>
-            Outside of school and building projects, I spend time looking for new modern tools, studying apps, websites, system, UX principles, and exploring different ideas to see what makes interfaces feel natural.
+            Outside of school and building projects, I spend time looking for new modern tools, studying apps, websites, system, UX principles, and exploring different ideas to see what makes real product feels natural.
           </p>
           <p>
             I like keeping things simple, clean layouts, fast load times, and lightweight apps that work without unnecessary bloat.
