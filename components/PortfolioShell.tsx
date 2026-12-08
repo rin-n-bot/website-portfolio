@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Projects from "@/components/Projects";
 import About from "@/components/About";
-import Experience from "@/components/Experience";
 import TechStacks from "@/components/TechStacks";
+import GithubContributions from "@/components/GithubContributions";
+import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -110,11 +111,30 @@ export default function PortfolioShell() {
 
             {activeTab === "mind" && (
               <div className="space-y-8">
+                {/* 1. Know Me & Services */}
                 <About />
+
                 <div className={dividerClass} />
-                <Experience />
-                <div className={dividerClass} />
+
+                {/* 2. Tech Stack */}
                 <TechStacks />
+
+                <div className={dividerClass} />
+
+                {/* 3. GitHub Contributions */}
+                <Reveal delay={480}>
+                  <section className="w-full text-left">
+                    <h2 className="text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
+                      GitHub Contributions
+                    </h2>
+                    <GithubContributions />
+                  </section>
+                </Reveal>
+
+                <div className={dividerClass} />
+
+                {/* 4. Merged Education & Educational Tour */}
+                <Experience />
               </div>
             )}
 
