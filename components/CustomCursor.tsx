@@ -86,7 +86,7 @@ export default function CustomCursor() {
       data-pointer="false"
       data-pressed="false"
       style={{ opacity: 0 }}
-      className="group pointer-events-none fixed left-0 top-0 z-[9999] hidden md:block will-change-transform transition-opacity duration-150"
+      className="group pointer-events-none fixed left-0 top-0 z-9999 hidden md:block will-change-transform transition-opacity duration-150"
     >
       <div className="relative transition-transform duration-150 ease-out group-data-[pressed=true]:scale-90">
         {/* Default Geometric Triangle / Arrow Pointer */}
