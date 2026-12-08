@@ -74,53 +74,100 @@ function PldtLogo({ className }: { className?: string }) {
 }
 
 export default function Experience() {
-  const [activeIndex, setActiveIndex] = useState(2);
-  const [showIndicators, setShowIndicators] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
-  const [hasEntered, setHasEntered] = useState(false);
-  const [introDone, setIntroDone] = useState(false);
 
-  const dragStartXRef = useRef<number | null>(null);
-  const draggedRef = useRef(false);
-  const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const scrollerRef = useRef<HTMLDivElement | null>(null);
+  const isHoveredRef = useRef(false);
+  const isDraggingRef = useRef(false);
+  const dragStartXRef = useRef(0);
+  const dragStartScrollRef = useRef(0);
+  const movedRef = useRef(false);
 
   const total = tourPhotos.length;
+  const loopPhotos = [...tourPhotos, ...tourPhotos];
 
+  // Slow continuous horizontal auto-scroll (pauses on hover, drag, or open lightbox)
   useEffect(() => {
-    let raf1 = 0;
-    let raf2 = 0;
-    raf1 = requestAnimationFrame(() => {
-      raf2 = requestAnimationFrame(() => {
-        setHasEntered(true);
-      });
-    });
+    const el = scrollerRef.current;
+    if (!el) return;
 
-    const timer = setTimeout(() => {
-      setIntroDone(true);
-    }, 480);
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
 
-    return () => {
-      cancelAnimationFrame(raf1);
-      cancelAnimationFrame(raf2);
-      clearTimeout(timer);
+    let rafId = 0;
+    let lastTime = performance.now();
+    let carry = 0;
+    const speedPxPerSec = 24;
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      if (!isHoveredRef.current && !isDraggingRef.current && !lightboxOpen) {
+        const halfWidth = el.scrollWidth / 2;
+        if (halfWidth > 0) {
+          carry += speedPxPerSec * dt;
+          const step = Math.floor(carry);
+          if (step >= 1) {
+            el.scrollLeft += step;
+            carry -= step;
+          }
+          if (el.scrollLeft >= halfWidth) {
+            el.scrollLeft -= halfWidth;
+          }
+        }
+      }
+
+      rafId = requestAnimationFrame(tick);
     };
-  }, []);
 
-  const triggerIndicators = () => {
-    setShowIndicators(true);
-    if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
-    hideTimerRef.current = setTimeout(() => {
-      setShowIndicators(false);
-    }, 2500);
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [lightboxOpen]);
+
+  // Keep manual trackpad/wheel/touch scrolling looping seamlessly in both directions
+  const handleScroll = () => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const halfWidth = el.scrollWidth / 2;
+    if (halfWidth <= 0) return;
+
+    if (el.scrollLeft >= halfWidth) {
+      el.scrollLeft -= halfWidth;
+    } else if (el.scrollLeft <= 0 && isDraggingRef.current) {
+      el.scrollLeft += halfWidth;
+    }
   };
 
-  useEffect(() => {
-    return () => {
-      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
-    };
-  }, []);
+  // Mouse click-and-drag scrolling support
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    isDraggingRef.current = true;
+    movedRef.current = false;
+    dragStartXRef.current = e.clientX;
+    dragStartScrollRef.current = el.scrollLeft;
+  };
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isDraggingRef.current) return;
+    const el = scrollerRef.current;
+    if (!el) return;
+    const dx = e.clientX - dragStartXRef.current;
+    if (Math.abs(dx) > 5) {
+      movedRef.current = true;
+    }
+    el.scrollLeft = dragStartScrollRef.current - dx;
+  };
+
+  const stopDragging = () => {
+    isDraggingRef.current = false;
+  };
+
+  // Lightbox keyboard navigation
   useEffect(() => {
     if (!lightboxOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -136,49 +183,8 @@ export default function Experience() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [lightboxOpen, total]);
 
-  const selectSlide = (nextIndex: number) => {
-    setIntroDone(true);
-    triggerIndicators();
-    setActiveIndex(nextIndex);
-  };
-
-  const getRelativeOffset = (index: number) => {
-    let diff = index - activeIndex;
-    if (diff > total / 2) diff -= total;
-    if (diff <= -total / 2) diff += total;
-    return diff;
-  };
-
-  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    setIntroDone(true);
-    dragStartXRef.current = e.clientX;
-    draggedRef.current = false;
-  };
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (dragStartXRef.current === null) return;
-    if (Math.abs(e.clientX - dragStartXRef.current) > 8) {
-      draggedRef.current = true;
-    }
-  };
-
-  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (dragStartXRef.current === null) return;
-    const deltaX = e.clientX - dragStartXRef.current;
-    dragStartXRef.current = null;
-
-    if (Math.abs(deltaX) > 36) {
-      triggerIndicators();
-      if (deltaX < 0) {
-        setActiveIndex((prev) => (prev + 1) % total);
-      } else {
-        setActiveIndex((prev) => (prev - 1 + total) % total);
-      }
-    }
-  };
-
   const openLightbox = (index: number) => {
-    setLightboxIndex(index);
+    setLightboxIndex(index % total);
     setLightboxOpen(true);
   };
 
@@ -212,109 +218,54 @@ export default function Experience() {
             </p>
           </Reveal>
 
-          {/* Zero-Dependency 3D Coverflow Gallery */}
+          {/* Horizontal Looping & Scrollable Photo Container */}
           <Reveal delay={440}>
-            <div
-              onPointerDown={handlePointerDown}
-              onPointerMove={handlePointerMove}
-              onPointerUp={handlePointerUp}
-              onPointerCancel={() => {
-                dragStartXRef.current = null;
-              }}
-              className="relative mx-auto flex h-62.5 sm:h-76.25 w-full select-none items-center justify-center overflow-hidden touch-pan-y cursor-grab active:cursor-grabbing"
-              style={{ perspective: "1100px" }}
-            >
-              {tourPhotos.map((photo, index) => {
-                const offset = getRelativeOffset(index);
-                const absOffset = Math.abs(offset);
-                const isCenter = offset === 0;
-                const delay = absOffset * 40;
-
-                const translateX = offset * 105;
-                const scale = isCenter ? 1 : absOffset === 1 ? 0.84 : 0.7;
-                const rotateY = offset * -14;
-                const rotateZ = offset * 4;
-                const blurPx = isCenter ? 0 : absOffset === 1 ? 2 : 4;
-                const zIndex = 20 - absOffset;
-
-                const activeTransform = `translateX(${translateX}px) translateY(0px) scale(${scale}) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg)`;
-                const initialTransform = `translateX(${translateX * 0.6}px) translateY(32px) scale(${scale * 0.78}) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg)`;
-
-                return (
-                  <button
-                    key={photo.src}
-                    type="button"
-                    aria-label={
-                      isCenter ? `Expand ${photo.alt}` : `View ${photo.alt}`
-                    }
-                    onClick={() => {
-                      if (draggedRef.current) return;
-                      if (isCenter) {
+            <div className="w-full overflow-hidden rounded-xl">
+              <div
+                ref={scrollerRef}
+                onMouseEnter={() => {
+                  isHoveredRef.current = true;
+                }}
+                onMouseLeave={() => {
+                  isHoveredRef.current = false;
+                  stopDragging();
+                }}
+                onMouseDown={handleMouseDown}
+                onMouseMove={handleMouseMove}
+                onMouseUp={stopDragging}
+                onTouchStart={() => {
+                  isHoveredRef.current = true;
+                }}
+                onTouchEnd={() => {
+                  isHoveredRef.current = false;
+                }}
+                onScroll={handleScroll}
+                className="w-full overflow-x-auto rounded-xl select-none cursor-grab active:cursor-grabbing"
+              >
+                <div className="flex w-max items-center gap-2">
+                  {loopPhotos.map((photo, index) => (
+                    <button
+                      key={`${photo.src}-${index}`}
+                      type="button"
+                      aria-label={`View ${photo.alt}`}
+                      onClick={() => {
+                        if (movedRef.current) return;
                         openLightbox(index);
-                      } else {
-                        selectSlide(index);
-                      }
-                    }}
-                    style={{
-                      transform: hasEntered ? activeTransform : initialTransform,
-                      opacity: hasEntered ? 1 : 0,
-                      filter: `blur(${blurPx}px)`,
-                      zIndex,
-                      transition: introDone
-                        ? "transform 450ms cubic-bezier(0.22, 1, 0.36, 1) 0ms, filter 350ms ease 0ms"
-                        : `transform 360ms cubic-bezier(0.34, 1.25, 0.64, 1) ${delay}ms, opacity 280ms ease-out ${delay}ms, filter 280ms ease ${delay}ms`,
-                    }}
-                    className={`group absolute aspect-square w-48.75 sm:w-61.25 rounded-2xl border border-zinc-200/70 bg-zinc-50 paper:border-[#dcd5c7] paper:bg-[#ebe6da] dark:border-zinc-800/80 dark:bg-zinc-900/90 midnight:border-slate-800/90 midnight:bg-[#131c31] p-1.5 shadow-[0_14px_22px_-10px_rgba(0,0,0,0.22)] dark:shadow-[0_14px_22px_-10px_rgba(0,0,0,0.65)] focus:outline-none ${
-                      isCenter ? "cursor-zoom-in" : "cursor-pointer"
-                    }`}
-                  >
-                    <div className="relative h-full w-full overflow-hidden rounded-xl">
+                      }}
+                      className="group relative aspect-[4/3] w-56 sm:w-64 shrink-0 overflow-hidden rounded-xl bg-zinc-100 paper:bg-[#ebe6da] dark:bg-zinc-900/90 midnight:bg-[#131c31] focus:outline-none cursor-pointer"
+                    >
                       <Image
                         src={photo.src}
                         alt={photo.alt}
                         fill
-                        sizes="(max-width: 640px) 195px, 245px"
+                        sizes="(max-width: 640px) 224px, 256px"
                         draggable={false}
-                        className="object-cover pointer-events-none"
+                        className="object-cover pointer-events-none transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
-                      {!isCenter && (
-                        <span
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 bg-black/15 transition-opacity duration-300 group-hover:bg-black/5"
-                        />
-                      )}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Minimal Slide Indicators */}
-            <div
-              aria-hidden={!showIndicators}
-              className={`mt-2 flex items-center justify-center gap-1.5 transition-opacity duration-500 ${
-                showIndicators
-                  ? "opacity-100 pointer-events-auto"
-                  : "opacity-0 pointer-events-none"
-              }`}
-            >
-              {tourPhotos.map((photo, index) => {
-                const isActive = index === activeIndex;
-                return (
-                  <button
-                    key={photo.src}
-                    type="button"
-                    tabIndex={showIndicators ? 0 : -1}
-                    aria-label={`Go to slide ${index + 1}`}
-                    onClick={() => selectSlide(index)}
-                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                      isActive
-                        ? "w-5 bg-zinc-900 paper:bg-stone-900 dark:bg-zinc-100"
-                        : "w-1.5 bg-zinc-300 paper:bg-[#d6cfc0] dark:bg-zinc-700 midnight:bg-slate-700 hover:bg-zinc-400 dark:hover:bg-zinc-600"
-                    }`}
-                  />
-                );
-              })}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
           </Reveal>
         </section>
