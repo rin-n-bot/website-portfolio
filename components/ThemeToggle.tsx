@@ -7,7 +7,7 @@ type ThemeMode = "light" | "paper" | "dark" | "midnight" | "system";
 
 function ThemeArtwork({ id }: { id: Exclude<ThemeMode, "system"> }) {
   if (id === "light") {
-    // Centered Blue Disc
+    // Frost — Centered Blue Disc
     return (
       <svg
         viewBox="0 0 20 20"
@@ -22,7 +22,7 @@ function ThemeArtwork({ id }: { id: Exclude<ThemeMode, "system"> }) {
   }
 
   if (id === "paper") {
-    // Terracotta Diagonal Cut
+    // Terracotta — Diagonal Cut
     return (
       <svg
         viewBox="0 0 20 20"
@@ -38,7 +38,7 @@ function ThemeArtwork({ id }: { id: Exclude<ThemeMode, "system"> }) {
   }
 
   if (id === "dark") {
-    // Cyan Eclipse
+    // Void — Cyan Eclipse
     return (
       <svg
         viewBox="0 0 20 20"
@@ -53,7 +53,7 @@ function ThemeArtwork({ id }: { id: Exclude<ThemeMode, "system"> }) {
     );
   }
 
-  // Cobalt Monolith ("midnight")
+  // Cobalt — Monolith
   return (
     <svg
       viewBox="0 0 20 20"
@@ -73,9 +73,9 @@ const THEME_OPTIONS: {
   label: string;
   tag?: string;
 }[] = [
-  { id: "light", label: "Light", tag: "(Default)" },
+  { id: "light", label: "Frost", tag: "(Default)" },
   { id: "paper", label: "Terracotta" },
-  { id: "dark", label: "Dark" },
+  { id: "dark", label: "Void" },
   { id: "midnight", label: "Cobalt" },
 ];
 
