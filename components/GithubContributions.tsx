@@ -27,6 +27,8 @@ const LEVEL_STYLES: Record<number, string> = {
 export default function GithubContributions() {
   const [data, setData] = useState<ApiResponse | null>(null);
   const [isLive, setIsLive] = useState(false);
+  const [showLiveText, setShowLiveText] = useState(false);
+  const [displayCount, setDisplayCount] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -75,6 +77,50 @@ export default function GithubContributions() {
     };
   }, []);
 
+  // Fade out fallback text, fade in count text, and animate the number counting up
+  useEffect(() => {
+    if (!isLive || !data) return;
+
+    const target = data.total.lastYear;
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let rafId = 0;
+
+    // Let fallback fade out first (180ms), then fade in live label & start count-up
+    const revealTimer = setTimeout(() => {
+      setShowLiveText(true);
+
+      if (prefersReducedMotion || target <= 0) {
+        setDisplayCount(target);
+        return;
+      }
+
+      const duration = 900;
+      const startTime = performance.now();
+
+      const tick = (now: number) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        // Cubic ease-out for a smooth deceleration at the target number
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setDisplayCount(Math.round(eased * target));
+
+        if (progress < 1) {
+          rafId = requestAnimationFrame(tick);
+        }
+      };
+
+      rafId = requestAnimationFrame(tick);
+    }, 180);
+
+    return () => {
+      clearTimeout(revealTimer);
+      cancelAnimationFrame(rafId);
+    };
+  }, [isLive, data]);
+
   const weeks: (ContributionDay | null)[][] = [];
   if (data?.contributions?.length) {
     const firstDay = new Date(data.contributions[0].date).getUTCDay();
@@ -90,11 +136,31 @@ export default function GithubContributions() {
   return (
     <div className="bg-transparent">
       <div className="flex items-center justify-between mb-3">
-        <span className="text-[14px] font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
-          {isLive && data
-            ? `${data.total.lastYear} contributions in the last year`
-            : "GitHub Contributions"}
+        {/* Stacked grid cells allow smooth fade-out of fallback and fade-in of animated count */}
+        <span className="inline-grid items-center text-[14px] font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
+          <span
+            aria-hidden={isLive}
+            className={`col-start-1 row-start-1 transition-all duration-300 ease-out ${
+              isLive
+                ? "opacity-0 -translate-y-0.5 pointer-events-none select-none"
+                : "opacity-100 translate-y-0"
+            }`}
+          >
+            GitHub Contributions
+          </span>
+
+          <span
+            aria-hidden={!showLiveText}
+            className={`col-start-1 row-start-1 transition-all duration-400 ease-out ${
+              showLiveText
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-0.5 pointer-events-none select-none"
+            }`}
+          >
+            <span className="tabular-nums">{displayCount}</span> contributions in the last year
+          </span>
         </span>
+
         <a
           href="https://github.com/rin-n-bot"
           target="_blank"
