@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Projects from "@/components/Projects";
-import Experience from "@/components/Experience";
 import About from "@/components/About";
+import Experience from "@/components/Experience";
 import TechStacks from "@/components/TechStacks";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -11,7 +11,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import HeroText from "@/components/HeroText";
 import Reveal from "@/components/Reveal";
 
-type Tab = "projects" | "experience" | "about" | "skills" | "collaboration";
+type Tab = "projects" | "about" | "experience" | "skills" | "collaboration";
 
 function VerifiedBadge({ className }: { className?: string }) {
   return (
@@ -34,8 +34,8 @@ function VerifiedBadge({ className }: { className?: string }) {
 
 const tabs: { id: Tab; label: string }[] = [
   { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
   { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
   { id: "collaboration", label: "Collaboration" },
 ];
@@ -44,22 +44,22 @@ export default function PortfolioShell() {
   const [activeTab, setActiveTab] = useState<Tab>("projects");
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-6 sm:px-10 -mt-32 sm:-mt-52 pb-16">
-      {/* Top-right ThemeToggle */}
-      <Reveal delay={0} yOffset={12} className="flex justify-end mb-8">
+    <main className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10 -mt-40 sm:-mt-52 lg:-mt-64 pb-14 sm:pb-16">
+      {/* Top-right ThemeToggle — relative z-40 keeps the floating menu above the content grid */}
+      <Reveal delay={0} yOffset={12} className="relative z-40 flex justify-end mb-4">
         <ThemeToggle />
       </Reveal>
 
       {/* Two-column layout: Sticky Left Sidebar + Wide Right Content Feed */}
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[340px_1fr] lg:gap-16 xl:gap-20 items-start">
-        {/* LEFT COLUMN: Name, HeroText, and bottom-anchored Footer */}
-        <aside className="flex flex-col justify-between lg:sticky lg:top-16 lg:min-h-[calc(100vh-8rem)]">
+      <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-[340px_1fr] lg:gap-16 xl:gap-20 items-start">
+        {/* LEFT COLUMN: Name, HeroText, and bottom-anchored Footer (Desktop) */}
+        <aside className="flex flex-col justify-between lg:sticky lg:top-10 lg:min-h-[calc(100vh-5rem)]">
           <Reveal delay={80} className="text-left">
-            <h1 className="text-xl font-medium tracking-tight text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
+            <h1 className="text-lg font-medium tracking-tight text-zinc-900 paper:text-stone-900 dark:text-zinc-100 flex items-center gap-1.5">
               Ahrone Ambasan
               <VerifiedBadge className="h-4.5 w-4.5 shrink-0" />
             </h1>
-            <p className="mt-0.5 text-[16px] text-zinc-500 dark:text-zinc-400">
+            <p className="mt-0.5 text-base sm:text-lg text-zinc-500 paper:text-stone-600 dark:text-zinc-400">
               Software Dev &amp; UX Designer
             </p>
 
@@ -67,20 +67,20 @@ export default function PortfolioShell() {
             <HeroText />
           </Reveal>
 
-          {/* Bottom-pinned Footer on Left Column */}
-          <Reveal delay={240} className="mt-12 lg:mt-16 pt-6">
+          {/* Bottom-pinned Footer on Left Column (Desktop only) */}
+          <Reveal delay={240} className="hidden lg:block mt-12 lg:mt-16 pt-6">
             <Footer />
           </Reveal>
         </aside>
 
         {/* RIGHT COLUMN: Pill Tab Navigation + Active View */}
         <section className="w-full min-w-0">
-          {/* Tab Switcher Pills */}
+          {/* Tab Switcher Pills (Single-row swipeable on mobile, wrapped on sm+) */}
           <Reveal delay={140} yOffset={14}>
             <div
               role="tablist"
               aria-label="Portfolio sections"
-              className="flex flex-wrap items-center gap-2 mb-10"
+              className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-2 mb-8 sm:mb-10 overflow-x-auto sm:overflow-visible -mx-5 px-5 sm:mx-0 sm:px-0 pb-1 sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {tabs.map((tab) => {
                 const isActive = activeTab === tab.id;
@@ -90,10 +90,10 @@ export default function PortfolioShell() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
+                    className={`shrink-0 whitespace-nowrap rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
                       isActive
-                        ? "bg-slate-200/65 text-zinc-900 dark:bg-zinc-800 dark:text-white"
-                        : "text-zinc-400 hover:text-zinc-900 dark:text-zinc-500 dark:hover:text-zinc-200"
+                        ? "bg-slate-200/65 text-zinc-900 paper:bg-[#e3dccb]/60 paper:text-stone-900 dark:bg-zinc-800 dark:text-white midnight:bg-slate-800/65 midnight:text-slate-100"
+                        : "text-zinc-400 hover:text-zinc-900 paper:text-stone-500 paper:hover:text-stone-900 dark:text-zinc-500 dark:hover:text-zinc-200 midnight:text-slate-400 midnight:hover:text-slate-100"
                     }`}
                   >
                     {tab.label}
@@ -107,9 +107,9 @@ export default function PortfolioShell() {
           <div key={activeTab} className="w-full">
             {activeTab === "projects" && <Projects />}
 
-            {activeTab === "experience" && <Experience />}
-
             {activeTab === "about" && <About />}
+
+            {activeTab === "experience" && <Experience />}
 
             {activeTab === "skills" && <TechStacks />}
 
@@ -117,6 +117,14 @@ export default function PortfolioShell() {
           </div>
         </section>
       </div>
+
+      {/* Bottom Footer (Mobile & Tablet only) */}
+      <Reveal
+        delay={200}
+        className="lg:hidden mt-14 pt-8 border-t border-slate-200/70 paper:border-[#e2dcd0]/80 dark:border-zinc-800/70 midnight:border-slate-800/60"
+      >
+        <Footer />
+      </Reveal>
     </main>
   );
 }

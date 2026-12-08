@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Geist_Pixel, Onest } from "next/font/google";
+import { Geist, Geist_Pixel, Inter, Inter_Tight, Onest } from "next/font/google";
 import ScrollProgress from "@/components/ScrollProgress";
 import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
+
+const geist = Geist({
+  variable: "--font-geist",
+  subsets: ["latin"],
+});
 
 const geistPixel = Geist_Pixel({
   variable: "--font-geist-pixel",
@@ -12,6 +17,16 @@ const geistPixel = Geist_Pixel({
 
 const onest = Onest({
   variable: "--font-onest",
+  subsets: ["latin"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
+
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin"],
 });
 
@@ -29,7 +44,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistPixel.variable} ${onest.variable} h-full antialiased`}
+      className={`${geist.variable} ${geistPixel.variable} ${onest.variable} ${inter.variable} ${interTight.variable} h-full antialiased`}
     >
       <head>
         <script
@@ -38,11 +53,21 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               (function() {
                 try {
                   var theme = localStorage.getItem("theme") || "system";
+                  var isPaper = theme === "paper";
+                  var isMidnight = theme === "midnight";
                   var isDark =
-                    theme === "dark" ||
-                    (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+                    !isPaper &&
+                    (isMidnight ||
+                      theme === "dark" ||
+                      (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches));
                   if (isDark) {
                     document.documentElement.classList.add("dark");
+                  }
+                  if (isMidnight) {
+                    document.documentElement.classList.add("midnight");
+                  }
+                  if (isPaper) {
+                    document.documentElement.classList.add("paper");
                   }
                 } catch (e) {}
               })();
@@ -50,7 +75,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col font-sans">
         <SmoothScroll />
         <ScrollProgress />
         {children}

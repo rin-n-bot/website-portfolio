@@ -200,22 +200,22 @@ export default function Experience() {
           {/* Section Header & Description */}
           <Reveal delay={0}>
             <div className="flex items-baseline justify-between gap-4 mb-3">
-              <h2 className="text-lg font-medium tracking-normal text-zinc-900 dark:text-zinc-100">
+              <h2 className="text-lg font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
                 Educational Tour
               </h2>
-              <span className="shrink-0 text-sm text-zinc-400 dark:text-zinc-500">
+              <span className="shrink-0 text-sm text-zinc-400 paper:text-stone-500 dark:text-zinc-500">
                 2026
               </span>
             </div>
 
-            <p className="text-[16px] leading-relaxed text-zinc-500 dark:text-zinc-400 max-w-3xl mb-6">
+            <p className="text-[16px] leading-relaxed text-zinc-500 paper:text-stone-600 dark:text-zinc-400 max-w-3xl mb-6">
               Visited tech companies like{" "}
-              <span className="font-medium text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
+              <span className="font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100 whitespace-nowrap">
                 <JairoSoftLogo className="inline-block h-5 w-5 align-[-4px] mr-1.5" />
                 <span className="underline-offset-4 hover:underline">Jairosoft</span>
               </span>{" "}
               and{" "}
-              <span className="font-medium text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
+              <span className="font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100 whitespace-nowrap">
                 <PldtLogo className="inline-block h-5 w-5 align-[-4px] mr-1.5" />
                 <span className="underline-offset-4 hover:underline">PLDT</span>
               </span>{" "}
@@ -277,7 +277,7 @@ export default function Experience() {
                         ? "transform 450ms cubic-bezier(0.22, 1, 0.36, 1) 0ms, filter 350ms ease 0ms"
                         : `transform 360ms cubic-bezier(0.34, 1.25, 0.64, 1) ${delay}ms, opacity 280ms ease-out ${delay}ms, filter 280ms ease ${delay}ms`,
                     }}
-                    className={`group absolute aspect-square w-48.75 sm:w-61.25 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/80 bg-zinc-50 dark:bg-zinc-900/90 p-1.5 shadow-[0_14px_22px_-10px_rgba(0,0,0,0.22)] dark:shadow-[0_14px_22px_-10px_rgba(0,0,0,0.65)] focus:outline-none ${
+                    className={`group absolute aspect-square w-48.75 sm:w-61.25 rounded-2xl border border-zinc-200/70 bg-zinc-50 paper:border-[#dcd5c7] paper:bg-[#ebe6da] dark:border-zinc-800/80 dark:bg-zinc-900/90 midnight:border-slate-800/90 midnight:bg-[#131c31] p-1.5 shadow-[0_14px_22px_-10px_rgba(0,0,0,0.22)] dark:shadow-[0_14px_22px_-10px_rgba(0,0,0,0.65)] focus:outline-none ${
                       isCenter ? "cursor-zoom-in" : "cursor-pointer"
                     }`}
                   >
@@ -322,8 +322,8 @@ export default function Experience() {
                     onClick={() => selectSlide(index)}
                     className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                       isActive
-                        ? "w-5 bg-zinc-900 dark:bg-zinc-100"
-                        : "w-1.5 bg-zinc-300 dark:bg-zinc-700 hover:bg-zinc-400 dark:hover:bg-zinc-600"
+                        ? "w-5 bg-zinc-900 paper:bg-stone-900 dark:bg-zinc-100"
+                        : "w-1.5 bg-zinc-300 paper:bg-[#d6cfc0] dark:bg-zinc-700 midnight:bg-slate-700 hover:bg-zinc-400 dark:hover:bg-zinc-600"
                     }`}
                   />
                 );

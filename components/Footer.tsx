@@ -2,6 +2,37 @@
 
 import { useEffect, useState } from "react";
 
+let cachedVisitorPromise: Promise<number | null> | null = null;
+
+function fetchVisitorCount(): Promise<number | null> {
+  if (!cachedVisitorPromise) {
+    cachedVisitorPromise = (async () => {
+      try {
+        const storageKey = "portfolio_visited";
+        const alreadyCounted = sessionStorage.getItem(storageKey);
+
+        const res = await fetch("/api/visitors", {
+          method: alreadyCounted ? "GET" : "POST",
+        });
+
+        if (!res.ok) return null;
+        const data = await res.json();
+
+        if (typeof data.count === "number") {
+          if (!alreadyCounted) {
+            sessionStorage.setItem(storageKey, "1");
+          }
+          return data.count;
+        }
+        return null;
+      } catch {
+        return null;
+      }
+    })();
+  }
+  return cachedVisitorPromise;
+}
+
 export default function Footer() {
   const [time, setTime] = useState("");
   const [visitors, setVisitors] = useState<number | null>(null);
@@ -23,30 +54,15 @@ export default function Footer() {
   }, []);
 
   useEffect(() => {
-    const trackVisit = async () => {
-      try {
-        const storageKey = "portfolio_visited";
-        const alreadyCounted = sessionStorage.getItem(storageKey);
-
-        const res = await fetch("/api/visitors", {
-          method: alreadyCounted ? "GET" : "POST",
-        });
-
-        if (!res.ok) return;
-        const data = await res.json();
-
-        if (typeof data.count === "number") {
-          setVisitors(data.count);
-          if (!alreadyCounted) {
-            sessionStorage.setItem(storageKey, "1");
-          }
-        }
-      } catch {
-        // Fail silently if offline or env vars aren't configured yet
+    let active = true;
+    fetchVisitorCount().then((count) => {
+      if (active && count !== null) {
+        setVisitors(count);
       }
+    });
+    return () => {
+      active = false;
     };
-
-    trackVisit();
   }, []);
 
   return (
@@ -54,16 +70,16 @@ export default function Footer() {
       <a
         href="/cv.pdf"
         download
-        className="text-lg font-medium tracking-tight text-zinc-900 dark:text-zinc-100 underline-offset-4 hover:underline"
+        className="text-base sm:text-lg font-medium tracking-tight text-zinc-900 paper:text-stone-900 dark:text-zinc-100 underline-offset-4 hover:underline"
       >
         Download CV
       </a>
 
-      <p className="mt-0.5 text-lg text-zinc-500 dark:text-zinc-400">
+      <p className="mt-0.5 text-base sm:text-lg text-zinc-500 paper:text-stone-600 dark:text-zinc-400">
         {visitors !== null ? `${visitors.toLocaleString()} visitors` : "\u00A0"}
       </p>
 
-      <p className="mt-0.5 text-lg text-zinc-500 dark:text-zinc-400">
+      <p className="mt-0.5 text-base sm:text-lg text-zinc-500 paper:text-stone-600 dark:text-zinc-400">
         {time ? `${time} in Davao, Philippines` : "\u00A0"}
       </p>
     </footer>

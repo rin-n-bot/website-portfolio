@@ -17,11 +17,11 @@ type ApiResponse = {
 const CACHE_KEY = "github_contributions_fallback_v1";
 
 const LEVEL_STYLES: Record<number, string> = {
-  0: "bg-slate-200/75 dark:bg-zinc-900",
-  1: "bg-[#00b2ff]/25",
-  2: "bg-[#00b2ff]/50",
-  3: "bg-[#00b2ff]/75",
-  4: "bg-[#00b2ff]",
+  0: "bg-slate-200/75 paper:bg-[#e6e0d2] dark:bg-zinc-900 midnight:bg-[#162038]",
+  1: "bg-[#00b2ff]/25 paper:bg-[#ea580c]/25",
+  2: "bg-[#00b2ff]/50 paper:bg-[#ea580c]/50",
+  3: "bg-[#00b2ff]/75 paper:bg-[#ea580c]/75",
+  4: "bg-[#00b2ff] paper:bg-[#ea580c]",
 };
 
 export default function GithubContributions() {
@@ -90,7 +90,7 @@ export default function GithubContributions() {
   return (
     <div className="bg-transparent">
       <div className="flex items-center justify-between mb-3">
-        <span className="text-[14px] font-medium text-zinc-900 dark:text-zinc-100">
+        <span className="text-[14px] font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
           {isLive && data
             ? `${data.total.lastYear} contributions in the last year`
             : "GitHub Contributions"}
@@ -99,7 +99,7 @@ export default function GithubContributions() {
           href="https://github.com/rin-n-bot"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs text-zinc-400 hover:text-zinc-900 dark:text-zinc-500 dark:hover:text-zinc-100 transition-colors"
+          className="text-xs text-zinc-400 hover:text-zinc-900 paper:text-stone-500 paper:hover:text-stone-900 dark:text-zinc-500 dark:hover:text-zinc-100 transition-colors"
         >
           @rin-n-bot
         </a>
@@ -135,7 +135,7 @@ export default function GithubContributions() {
       </div>
 
       {/* Legend */}
-      <div className="mt-2.5 flex items-center justify-end gap-1.5 text-xs text-zinc-400 dark:text-zinc-500">
+      <div className="mt-2.5 flex items-center justify-end gap-1.5 text-xs text-zinc-400 paper:text-stone-500 dark:text-zinc-500">
         <span>Less</span>
         {[0, 1, 2, 3, 4].map((lvl) => (
           <span

@@ -11,19 +11,23 @@ const socialLinks: SocialLink[] = [
 
 export default function HeroText() {
   return (
-    <div className="mt-6 text-lg font-normal tracking-normal text-zinc-500 dark:text-zinc-400">
+    <div className="mt-5 sm:mt-6 max-w-xl lg:max-w-none text-base sm:text-lg font-normal tracking-normal text-zinc-500 paper:text-stone-600 dark:text-zinc-400">
       <p>
-        I like to
-        explore things and build that is<br/> usable and effortless.
+        I like to explore things and build that is{" "}
+        <br className="hidden lg:inline" />
+        usable and effortless.
       </p>
 
-      <p className="mt-6">
-        I build apps, websites and softwares<br/> that solve real
-        problems people<br/> are actually dealing with.
+      <p className="mt-4 sm:mt-6">
+        I build apps, websites and softwares{" "}
+        <br className="hidden lg:inline" />
+        that solve real problems people{" "}
+        <br className="hidden lg:inline" />
+        are actually dealing with.
       </p>
 
-      <p className="mt-6">
-        You can find me on<br/>{" "}
+      <p className="mt-4 sm:mt-6">
+        You can find me on <br className="hidden lg:inline" />
         {socialLinks.map((social, index) => {
           const isLast = index === socialLinks.length - 1;
           const isSecondToLast = index === socialLinks.length - 2;
@@ -34,7 +38,7 @@ export default function HeroText() {
                 href={social.href}
                 target="_blank"
                 rel="noreferrer"
-                className="font-medium text-zinc-800 underline-offset-4 hover:underline dark:text-zinc-200"
+                className="font-medium text-zinc-800 paper:text-stone-900 underline-offset-4 hover:underline dark:text-zinc-200"
               >
                 {social.name}
               </a>
