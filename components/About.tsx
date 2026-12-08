@@ -10,7 +10,7 @@ export default function About() {
       <Reveal delay={0}>
         <section>
           <h2 className="text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
-            Know me
+            Know Me
           </h2>
           <div className="space-y-3 text-[16px] leading-relaxed text-zinc-500 paper:text-stone-600 dark:text-zinc-400">
             <p>
