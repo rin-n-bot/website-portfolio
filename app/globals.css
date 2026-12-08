@@ -272,3 +272,10 @@ html.lenis body {
 .animate-blink {
   animation: blink 1s step-end infinite;
 }
+
+
+/* Hide native OS cursor only when CustomCursor is active */
+html.custom-cursor-active,
+html.custom-cursor-active * {
+  cursor: none !important;
+}
