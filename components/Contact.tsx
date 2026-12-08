@@ -248,7 +248,7 @@ export default function Contact() {
       <section className="flex flex-col items-start">
         {/* 1. Heading & Description */}
         <Reveal delay={0} className="w-full">
-          <h2 className="text-lg font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
+          <h2 className="text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
             Collaborate
           </h2>
 
@@ -510,7 +510,7 @@ export default function Contact() {
                     }}
                     className="relative z-20 text-lg sm:text-xl font-normal tracking-wide text-zinc-300"
                   >
-                    It&apos;s good to have you.
+                    Wanna build something?
                   </p>
                 </div>
               </div>

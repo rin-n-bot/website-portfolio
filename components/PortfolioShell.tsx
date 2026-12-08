@@ -56,11 +56,11 @@ export default function PortfolioShell() {
         {/* LEFT COLUMN: Name, HeroText, and bottom-anchored Footer (Desktop) */}
         <aside className="flex flex-col justify-between lg:sticky lg:top-10 lg:min-h-[calc(100vh-5rem)]">
           <Reveal delay={80} className="text-left">
-            <h1 className="text-lg font-medium tracking-tight text-zinc-900 paper:text-stone-900 dark:text-zinc-100 flex items-center gap-1.5">
+            <h1 className="text-[16px] font-medium tracking-tight text-zinc-900 paper:text-stone-900 dark:text-zinc-100 flex items-center gap-1.5">
               Ahrone Ambasan
               <VerifiedBadge className="h-4.5 w-4.5 shrink-0" />
             </h1>
-            <p className="mt-0.5 text-base sm:text-lg text-zinc-500 paper:text-stone-600 dark:text-zinc-400">
+            <p className="mt-0.5 text-base sm:text-[16px] text-zinc-500 paper:text-stone-600 dark:text-zinc-400">
               Software Dev &amp; UX Designer
             </p>
 

@@ -131,7 +131,7 @@ export default function TechStacks() {
     <div className="w-full text-left">
       <section>
         <Reveal delay={500}>
-          <h2 className="text-lg font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
+          <h2 className="text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
             Tech Stack
           </h2>
           <p className="text-[16px] leading-relaxed text-zinc-500 paper:text-stone-600 dark:text-zinc-400 max-w-3xl">

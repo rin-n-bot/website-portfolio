@@ -107,10 +107,10 @@ export default function GithubContributions() {
 
       {/* Scrollable Heatmap Grid */}
       <div className="overflow-x-auto pb-1">
-        <div className="inline-flex gap-[3px] min-w-full justify-between">
+        <div className="inline-flex gap-0.75 min-w-full justify-between">
           {(weeks.length > 0 ? weeks : Array.from({ length: 53 }, () => Array(7).fill(null))).map(
             (week, wIdx) => (
-              <div key={wIdx} className="flex flex-col gap-[3px]">
+              <div key={wIdx} className="flex flex-col gap-0.75">
                 {Array.from({ length: 7 }).map((_, dIdx) => {
                   const day = week[dIdx];
                   const level = day?.level ?? 0;
@@ -122,7 +122,7 @@ export default function GithubContributions() {
                           ? `${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}`
                           : ""
                       }
-                      className={`h-[10px] w-[10px] rounded-[2px] transition-colors ${
+                      className={`h-2.5 w-2.5 rounded-xs transition-colors ${
                         day ? LEVEL_STYLES[level] : "bg-transparent"
                       }`}
                     />
@@ -140,7 +140,7 @@ export default function GithubContributions() {
         {[0, 1, 2, 3, 4].map((lvl) => (
           <span
             key={lvl}
-            className={`inline-block h-[10px] w-[10px] rounded-[2px] ${LEVEL_STYLES[lvl]}`}
+            className={`inline-block h-2.5 w-2.5 rounded-xs ${LEVEL_STYLES[lvl]}`}
           />
         ))}
         <span>More</span>

@@ -189,7 +189,7 @@ export default function Experience() {
           {/* Section Header & Description */}
           <Reveal delay={370}>
             <div className="flex items-baseline justify-between gap-4 mb-3">
-              <h2 className="text-lg font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
+              <h2 className="text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
                 Educational Tour
               </h2>
               <span className="shrink-0 text-sm text-zinc-400 paper:text-stone-500 dark:text-zinc-500">

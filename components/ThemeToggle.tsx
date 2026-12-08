@@ -13,7 +13,7 @@ function ThemeArtwork({ id }: { id: Exclude<ThemeMode, "system"> }) {
         viewBox="0 0 20 20"
         fill="none"
         aria-hidden="true"
-        className="h-4.5 w-4.5 shrink-0 rounded-[6px] shadow-[inset_0_0_0_1px_rgba(37,99,235,0.18)]"
+        className="h-4.5 w-4.5 shrink-0 rounded-md shadow-[inset_0_0_0_1px_rgba(37,99,235,0.18)]"
       >
         <rect width="20" height="20" rx="6" fill="#f8fafc" />
         <circle cx="10" cy="10" r="5" fill="#2563eb" />
@@ -28,7 +28,7 @@ function ThemeArtwork({ id }: { id: Exclude<ThemeMode, "system"> }) {
         viewBox="0 0 20 20"
         fill="none"
         aria-hidden="true"
-        className="h-4.5 w-4.5 shrink-0 rounded-[6px] shadow-[inset_0_0_0_1px_rgba(234,88,12,0.22)]"
+        className="h-4.5 w-4.5 shrink-0 rounded-md shadow-[inset_0_0_0_1px_rgba(234,88,12,0.22)]"
       >
         <rect width="20" height="20" rx="6" fill="#f5f2eb" />
         <path d="M0 20L20 4V20H0Z" fill="#ea580c" />
@@ -44,7 +44,7 @@ function ThemeArtwork({ id }: { id: Exclude<ThemeMode, "system"> }) {
         viewBox="0 0 20 20"
         fill="none"
         aria-hidden="true"
-        className="h-4.5 w-4.5 shrink-0 rounded-[6px] shadow-[inset_0_0_0_1px_rgba(0,178,255,0.28)]"
+        className="h-4.5 w-4.5 shrink-0 rounded-md shadow-[inset_0_0_0_1px_rgba(0,178,255,0.28)]"
       >
         <rect width="20" height="20" rx="6" fill="#050505" />
         <circle cx="10" cy="10" r="5.2" fill="#00b2ff" />
@@ -59,7 +59,7 @@ function ThemeArtwork({ id }: { id: Exclude<ThemeMode, "system"> }) {
       viewBox="0 0 20 20"
       fill="none"
       aria-hidden="true"
-      className="h-4.5 w-4.5 shrink-0 rounded-[6px] shadow-[inset_0_0_0_1px_rgba(56,189,248,0.28)]"
+      className="h-4.5 w-4.5 shrink-0 rounded-md shadow-[inset_0_0_0_1px_rgba(56,189,248,0.28)]"
     >
       <rect width="20" height="20" rx="6" fill="#0b1120" />
       <rect x="4" y="4" width="5.2" height="12" rx="2" fill="#1d4ed8" />

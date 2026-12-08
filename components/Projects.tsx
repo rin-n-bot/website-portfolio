@@ -447,7 +447,7 @@ export default function Projects() {
                         <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-zinc-400 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                       </a>
                     ) : (
-                      <h3 className="truncate text-lg font-medium text-zinc-900 dark:text-zinc-100">
+                      <h3 className="truncate text-[16px] font-medium text-zinc-900 dark:text-zinc-100">
                         {project.label}
                       </h3>
                     )}

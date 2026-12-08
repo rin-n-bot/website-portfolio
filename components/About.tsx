@@ -9,7 +9,7 @@ export default function About() {
       {/* 1. Intro / Approach Section */}
       <Reveal delay={0}>
         <section>
-          <h2 className="text-lg font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
+          <h2 className="text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
             Know me
           </h2>
           <div className="space-y-3 text-[16px] leading-relaxed text-zinc-500 paper:text-stone-600 dark:text-zinc-400">
@@ -28,7 +28,7 @@ export default function About() {
       {/* 2. Services Section */}
       <section>
         <Reveal delay={80}>
-          <h2 className="text-lg font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
+          <h2 className="text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
             Services I Offer
           </h2>
         </Reveal>
@@ -77,7 +77,7 @@ export default function About() {
       {/* 3. Contributions Section */}
       <Reveal delay={250}>
         <section>
-          <h2 className="text-lg font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
+          <h2 className="text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
             GitHub Contributions
           </h2>
           <GithubContributions />
@@ -89,7 +89,7 @@ export default function About() {
       {/* 4. Education Section */}
       <Reveal delay={310}>
         <section>
-          <h2 className="text-lg font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
+          <h2 className="text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
             Education
           </h2>
           <p className="text-[16px] leading-relaxed text-zinc-500 paper:text-stone-600 dark:text-zinc-400">
