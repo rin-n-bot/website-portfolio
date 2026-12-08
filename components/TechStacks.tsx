@@ -5,9 +5,7 @@ import Reveal from "@/components/Reveal";
 
 interface StackItem {
   name: string;
-  /** Default / light-mode SVG path in public/ */
   lightIcon: string;
-  /** Optional dark-mode SVG path when separate light & dark variants exist */
   darkIcon?: string;
 }
 
@@ -132,28 +130,28 @@ export default function TechStacks() {
   return (
     <div className="w-full text-left">
       <section>
-        <Reveal delay={0}>
-          <h2 className="text-lg font-medium tracking-normal text-zinc-900 dark:text-zinc-100 mb-3">
+        <Reveal delay={500}>
+          <h2 className="text-lg font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
             Tech Stack
           </h2>
-          <p className="text-[16px] leading-relaxed text-zinc-500 dark:text-zinc-400 max-w-3xl">
+          <p className="text-[16px] leading-relaxed text-zinc-500 paper:text-stone-600 dark:text-zinc-400 max-w-3xl">
             Technologies I use to build products across mobile, web, and desktop apps with room to evolve when the project calls for something else.
           </p>
         </Reveal>
 
         {/* Vertical Stack of Categories */}
-        <div className="mt-14 flex flex-col gap-5">
+        <div className="mt-8 flex flex-col gap-5">
           {stackCategories.map((category, index) => (
-            <Reveal key={category.title} delay={140 + index * 140}>
+            <Reveal key={category.title} delay={550 + index * 45}>
               <div>
-                <h3 className="text-lg font-medium text-zinc-900 dark:text-zinc-100">
+                <h3 className="text-[16px] font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
                   {category.title}
                 </h3>
                 <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
                   {category.items.map((item) => (
                     <span
                       key={item.name}
-                      className="inline-flex items-center gap-1.5 text-[16px] text-zinc-500 dark:text-zinc-400"
+                      className="inline-flex items-center gap-1.5 text-[16px] text-zinc-500 paper:text-stone-600 dark:text-zinc-400"
                     >
                       <StackLogo item={item} />
                       <span>{item.name}</span>

@@ -21,17 +21,14 @@ function JairoSoftLogo({ className }: { className?: string }) {
       aria-label="JairoSoft logo"
       className={className}
     >
-      {/* Top diamond face — symmetric around x = 16 */}
       <polygon
         points="16,2.5 28.5,7.2 16,12 3.5,7.2"
         className="fill-zinc-300 dark:fill-zinc-400"
       />
-      {/* Left tapered face */}
       <polygon
         points="3.3,8.9 15.1,13.4 15.1,29.5 6.8,24.7"
         className="fill-zinc-600 dark:fill-zinc-600"
       />
-      {/* Right tapered face */}
       <polygon
         points="28.7,8.9 16.9,13.4 16.9,29.5 25.2,24.7"
         className="fill-zinc-400 dark:fill-zinc-500"
@@ -48,32 +45,26 @@ function PldtLogo({ className }: { className?: string }) {
       aria-label="PLDT logo"
       className={className}
     >
-      {/* 1. Top bright-red main cap */}
       <path
         d="M49 5C39.5 11.2 31.8 18.8 26.5 27.2C36.8 33.8 44.5 41.2 49 48.5C55.5 53.5 64 57.5 73.5 60.5L88.5 53.5C82.5 34.5 68.5 16.8 49 5Z"
         fill="#E8251E"
       />
-      {/* Right crimson shading along the top cap's outer curve */}
       <path
         d="M49 5C58 18.5 62.5 36.5 61.5 55.8C65.5 57.6 69.5 59.2 73.5 60.5L88.5 53.5C82.5 34.5 68.5 16.8 49 5Z"
         fill="#D11920"
       />
-      {/* 2. Upper-left dark maroon wing */}
       <path
         d="M26.5 27.2C17.2 41.5 11.5 57.5 9.5 72.5C19.5 60.5 33.5 51.8 49 48.5C44.5 41.2 36.8 33.8 26.5 27.2Z"
         fill="#5C0E1B"
       />
-      {/* 3. Lower-left crimson wedge (below the white slash) */}
       <path
         d="M49 48.5C33.8 55.5 20.2 66.5 9.2 80.5C16.2 83.8 23.8 86.2 31.8 87.8C34.2 74.5 40.2 60.5 49 48.5Z"
         fill="#9E141D"
       />
-      {/* 4. Bottom silver-gray base (lighter upper fold) */}
       <path
         d="M38.5 64.5C47.5 66.8 57.5 66.5 67.5 63.5L88.5 53.5L92.5 78.5C75.5 85.2 58.5 88.2 41.5 88.5C38.5 80.5 37.5 72.2 38.5 64.5Z"
         fill="#B3B6B9"
       />
-      {/* Bottom silver-gray base (darker lower curve) */}
       <path
         d="M38.5 64.5C50.5 75.5 68.5 81.2 92.5 78.5C73.5 87.8 52.5 90.8 31.8 87.8C33.5 79.5 35.8 71.8 38.5 64.5Z"
         fill="#94979A"
@@ -96,7 +87,6 @@ export default function Experience() {
 
   const total = tourPhotos.length;
 
-  // Trigger smooth staggered pop-up on tab mount
   useEffect(() => {
     let raf1 = 0;
     let raf2 = 0;
@@ -131,7 +121,6 @@ export default function Experience() {
     };
   }, []);
 
-  // Keyboard navigation for lightbox
   useEffect(() => {
     if (!lightboxOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -198,7 +187,7 @@ export default function Experience() {
       <div className="w-full text-left">
         <section>
           {/* Section Header & Description */}
-          <Reveal delay={0}>
+          <Reveal delay={370}>
             <div className="flex items-baseline justify-between gap-4 mb-3">
               <h2 className="text-lg font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
                 Educational Tour
@@ -208,7 +197,7 @@ export default function Experience() {
               </span>
             </div>
 
-            <p className="text-[16px] leading-relaxed text-zinc-500 paper:text-stone-600 dark:text-zinc-400 max-w-3xl mb-6">
+            <p className="text-[16px] leading-relaxed text-zinc-500 paper:text-stone-600 dark:text-zinc-400 max-w-2xl mb-6">
               Visited tech companies like{" "}
               <span className="font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100 whitespace-nowrap">
                 <JairoSoftLogo className="inline-block h-5 w-5 align-[-4px] mr-1.5" />
@@ -219,14 +208,12 @@ export default function Experience() {
                 <PldtLogo className="inline-block h-5 w-5 align-[-4px] mr-1.5" />
                 <span className="underline-offset-4 hover:underline">PLDT</span>
               </span>{" "}
-              in Davao City to see how software
-              <br /> development teams, enterprise network infrastructure, and
-              production operations run day to day.
+              in Davao City to see how software development teams, enterprise network infrastructure, and production operations run day to day.
             </p>
           </Reveal>
 
-          {/* Zero-Dependency 3D Coverflow Gallery — Each Picture in Its Own Card Container */}
-          <Reveal delay={180}>
+          {/* Zero-Dependency 3D Coverflow Gallery */}
+          <Reveal delay={440}>
             <div
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
@@ -302,7 +289,7 @@ export default function Experience() {
               })}
             </div>
 
-            {/* Minimal Slide Indicators — Appears on scroll/click, auto-hides after 2.5s */}
+            {/* Minimal Slide Indicators */}
             <div
               aria-hidden={!showIndicators}
               className={`mt-2 flex items-center justify-center gap-1.5 transition-opacity duration-500 ${

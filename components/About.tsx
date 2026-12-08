@@ -17,7 +17,7 @@ export default function About() {
               Outside of school and building projects, I spend time exploring modern tools and studying apps, websites, systems, and UX principles to see what makes a real product feel natural.
             </p>
             <p>
-              I like keeping things simple and clean layouts, fast load times, and lightweight software that works without unnecessary bloat.
+              I believe the best products stay simple with clean interfaces, fast load times, and lightweight builds that solve real problems without unnecessary bloat.
             </p>
           </div>
         </section>
@@ -27,14 +27,14 @@ export default function About() {
 
       {/* 2. Services Section */}
       <section>
-        <Reveal delay={140}>
+        <Reveal delay={80}>
           <h2 className="text-lg font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
             Services I Offer
           </h2>
         </Reveal>
 
         <div className="grid gap-3 sm:grid-cols-3">
-          <Reveal delay={200} className="h-full">
+          <Reveal delay={120} className="h-full">
             <div className="h-full rounded-2xl bg-slate-100/90 paper:bg-[#eae4d7]/55 dark:bg-zinc-800/40 midnight:bg-slate-800/40 px-6 py-6 transition-colors">
               <h3 className="flex items-center gap-2 text-[14px] font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
                 <Smartphone className="h-4 w-4 shrink-0 text-zinc-700 paper:text-stone-700 dark:text-zinc-300" strokeWidth={1.8} />
@@ -46,7 +46,7 @@ export default function About() {
             </div>
           </Reveal>
 
-          <Reveal delay={280} className="h-full">
+          <Reveal delay={160} className="h-full">
             <div className="h-full rounded-2xl bg-slate-100/90 paper:bg-[#eae4d7]/55 dark:bg-zinc-800/40 midnight:bg-slate-800/40 px-6 py-6 transition-colors">
               <h3 className="flex items-center gap-2 text-[14px] font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
                 <Globe className="h-4 w-4 shrink-0 text-zinc-700 paper:text-stone-700 dark:text-zinc-300" strokeWidth={1.8} />
@@ -58,7 +58,7 @@ export default function About() {
             </div>
           </Reveal>
 
-          <Reveal delay={360} className="h-full">
+          <Reveal delay={200} className="h-full">
             <div className="h-full rounded-2xl bg-slate-100/90 paper:bg-[#eae4d7]/55 dark:bg-zinc-800/40 midnight:bg-slate-800/40 px-6 py-6 transition-colors">
               <h3 className="flex items-center gap-2 text-[14px] font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
                 <Laptop className="h-4 w-4 shrink-0 text-zinc-700 paper:text-stone-700 dark:text-zinc-300" strokeWidth={1.8} />
@@ -75,7 +75,7 @@ export default function About() {
       <div className="border-t border-slate-200/70 paper:border-[#e2dcd0]/80 dark:border-zinc-800/70 midnight:border-slate-800/60" />
 
       {/* 3. Contributions Section */}
-      <Reveal delay={460}>
+      <Reveal delay={250}>
         <section>
           <h2 className="text-lg font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
             GitHub Contributions
@@ -87,7 +87,7 @@ export default function About() {
       <div className="border-t border-slate-200/70 paper:border-[#e2dcd0]/80 dark:border-zinc-800/70 midnight:border-slate-800/60" />
 
       {/* 4. Education Section */}
-      <Reveal delay={600}>
+      <Reveal delay={310}>
         <section>
           <h2 className="text-lg font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
             Education

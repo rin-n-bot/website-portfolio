@@ -170,7 +170,6 @@ export default function Contact() {
 
     resetTilt();
 
-    // Prevent synthetic mouse click after touch so we control flip cleanly
     e.preventDefault();
 
     if (!wasDragOrHold) {
@@ -186,7 +185,6 @@ export default function Contact() {
     resetTilt();
   };
 
-  // Dynamic directional rim-light & corner-bevel highlight
   const edgeHighlightStyle: React.CSSProperties = {
     background: `conic-gradient(from ${light.angle}deg at 50% 50%, rgba(255,255,255,${
       isHovering ? 0.34 : 0.12
@@ -200,26 +198,22 @@ export default function Contact() {
     padding: "1.25px",
   };
 
-  // Dynamic specular surface sheen + subtle corner catchlight
   const surfaceLightStyle: React.CSSProperties = {
     background: `radial-gradient(340px circle at ${light.x}% ${light.y}%, rgba(255,255,255,${
       isHovering ? 0.13 : 0.045
     }), transparent 68%)`,
   };
 
-  // Periodic diagonal shine sweep (top-left to bottom-right)
   const shineLoopStyle: React.CSSProperties = {
     background:
       "linear-gradient(135deg, transparent 42%, rgba(255,255,255,0.025) 47%, rgba(255,255,255,0.11) 50%, rgba(255,255,255,0.025) 53%, transparent 58%)",
   };
 
-  // Subtle brushed anodized micro-texture
   const brushedTextureStyle: React.CSSProperties = {
     backgroundImage:
       "repeating-linear-gradient(115deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 3px)",
   };
 
-  // Dynamic directional drop-shadow that shifts opposite the light source
   const dynamicShadow = isHovering
     ? `${Math.round((50 - light.x) * 0.35)}px ${Math.round(
         (50 - light.y) * 0.35 + 18
@@ -254,17 +248,17 @@ export default function Contact() {
       <section className="flex flex-col items-start">
         {/* 1. Heading & Description */}
         <Reveal delay={0} className="w-full">
-          <h2 className="text-lg font-medium tracking-normal text-zinc-900 dark:text-zinc-100 mb-3">
-            Contact
+          <h2 className="text-lg font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
+            Collaborate
           </h2>
 
-          <p className="max-w-3xl text-[16px] leading-relaxed text-zinc-500 dark:text-zinc-400 mb-10">
+          <p className="max-w-3xl text-[16px] leading-relaxed text-zinc-500 paper:text-stone-600 dark:text-zinc-400 mb-10">
             Willing to learn, build, adapt and contribute, whether it&apos;s a quick or
             long term. If you&apos;re building something, just send me a mail.
           </p>
         </Reveal>
 
-        {/* 2. Centered Matte-Charcoal Minimalist Business Card (3D Repel Tilt + Dynamic Lighting + Flip) */}
+        {/* 2. Centered Matte-Charcoal Minimalist Business Card */}
         <Reveal delay={160} className="mx-auto w-full max-w-lg py-2">
           <div style={{ perspective: "1100px" }}>
             <div
@@ -313,35 +307,30 @@ export default function Contact() {
                   }}
                   className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl bg-linear-to-br from-[#232326] via-[#1c1c1f] to-[#141416] p-6 sm:p-8 transition-shadow duration-200"
                 >
-                  {/* Dynamic Bevel / Corner Rim Light */}
                   <div
                     aria-hidden="true"
                     style={edgeHighlightStyle}
                     className="pointer-events-none absolute inset-0 z-20 rounded-2xl transition-opacity duration-200"
                   />
 
-                  {/* Periodic Top-Left to Bottom-Right Shine Loop */}
                   <div
                     aria-hidden="true"
                     style={shineLoopStyle}
                     className="animate-card-shine pointer-events-none absolute -inset-full z-15"
                   />
 
-                  {/* Dynamic Specular Surface Light */}
                   <div
                     aria-hidden="true"
                     style={surfaceLightStyle}
                     className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-200"
                   />
 
-                  {/* Subtle Brushed Micro-Texture */}
                   <div
                     aria-hidden="true"
                     style={brushedTextureStyle}
                     className="pointer-events-none absolute inset-0 z-0 opacity-70"
                   />
 
-                  {/* Fine Matte Cardstock Grain */}
                   <svg
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.06]"
@@ -361,19 +350,16 @@ export default function Contact() {
                     />
                   </svg>
 
-                  {/* Outer Recessed Bevel Catchlight */}
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-px rounded-[15px] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),inset_0_-1px_0_rgba(0,0,0,0.65)]"
                   />
 
-                  {/* Blind-Debossed Inner Frame Groove */}
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-3 rounded-[10px] border border-black/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.045),0_1px_0_rgba(255,255,255,0.045)]"
                   />
 
-                  {/* Blind-Debossed Double-AA Watermark (Stamped into surface) */}
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 210 180"
@@ -381,7 +367,6 @@ export default function Contact() {
                     fill="none"
                     className="pointer-events-none absolute inset-y-0 -right-12 h-full w-[68%] translate-x-2.5 translate-y-4"
                   >
-                    {/* Dark inner shadow (top-left) */}
                     <g
                       transform="translate(-0.8, -0.8)"
                       stroke="rgba(0,0,0,0.65)"
@@ -390,7 +375,6 @@ export default function Contact() {
                       <path d="M12 178 L78 2 H108 L174 178 M42 114 H144" />
                       <path d="M84 178 L150 2 H180 L236 150 M114 114 H206" />
                     </g>
-                    {/* Subtle catchlight lip (bottom-right) */}
                     <g
                       transform="translate(0.8, 0.8)"
                       stroke="rgba(255,255,255,0.065)"
@@ -401,7 +385,7 @@ export default function Contact() {
                     </g>
                   </svg>
 
-                  {/* Top Row: Geometric Monogram + Name & Role */}
+                  {/* Top Row */}
                   <div className="relative z-20 flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
                       <MonogramMark className="h-7 w-9 shrink-0 text-zinc-100 drop-shadow-[0_-1px_0_rgba(0,0,0,0.85)]" />
@@ -441,7 +425,7 @@ export default function Contact() {
                     className="relative z-20 my-auto h-px w-12 bg-black/60 shadow-[0_1px_0_rgba(255,255,255,0.06)]"
                   />
 
-                  {/* Bottom Row: Clean muted contact lines */}
+                  {/* Bottom Row */}
                   <div className="relative z-20 flex items-end justify-between gap-4">
                     <div
                       style={{
@@ -455,7 +439,7 @@ export default function Contact() {
                   </div>
                 </div>
 
-                {/* BACK FACE (Revealed when clicked) */}
+                {/* BACK FACE */}
                 <div
                   style={{
                     backfaceVisibility: "hidden",
@@ -464,35 +448,30 @@ export default function Contact() {
                   }}
                   className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-2xl bg-linear-to-br from-[#1f1f22] via-[#18181b] to-[#121214] p-6 sm:p-8 text-center transition-shadow duration-200"
                 >
-                  {/* Dynamic Bevel / Corner Rim Light on Back Face */}
                   <div
                     aria-hidden="true"
                     style={edgeHighlightStyle}
                     className="pointer-events-none absolute inset-0 z-20 rounded-2xl transition-opacity duration-200"
                   />
 
-                  {/* Periodic Top-Left to Bottom-Right Shine Loop on Back Face */}
                   <div
                     aria-hidden="true"
                     style={shineLoopStyle}
                     className="animate-card-shine pointer-events-none absolute -inset-full z-15"
                   />
 
-                  {/* Dynamic Specular Surface Light on Back Face */}
                   <div
                     aria-hidden="true"
                     style={surfaceLightStyle}
                     className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-200"
                   />
 
-                  {/* Subtle Brushed Micro-Texture */}
                   <div
                     aria-hidden="true"
                     style={brushedTextureStyle}
                     className="pointer-events-none absolute inset-0 z-0 opacity-70"
                   />
 
-                  {/* Fine Matte Cardstock Grain */}
                   <svg
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.06]"
@@ -512,13 +491,11 @@ export default function Contact() {
                     />
                   </svg>
 
-                  {/* Outer Recessed Bevel Catchlight */}
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-px rounded-[15px] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),inset_0_-1px_0_rgba(0,0,0,0.65)]"
                   />
 
-                  {/* Blind-Debossed Inner Frame Groove */}
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-3 rounded-[10px] border border-black/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.045),0_1px_0_rgba(255,255,255,0.045)]"
@@ -541,13 +518,13 @@ export default function Contact() {
           </div>
         </Reveal>
 
-        {/* 3. External Rounded-Full Mail Pill Button (Bottom Right of Contact Content) */}
+        {/* 3. External Rounded-Full Mail Pill Button */}
         <Reveal delay={320} className="mt-18 flex w-full justify-end pr-4 sm:pr-6">
           <a
             href={gmailComposeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/mail inline-flex items-center gap-2 rounded-full bg-zinc-900 px-6 py-3 text-sm font-medium text-white shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-zinc-800 active:translate-y-0 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
+            className="group/mail inline-flex items-center gap-2 rounded-full bg-zinc-900 px-6 py-3 text-sm font-medium text-white shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-zinc-800 active:translate-y-0 paper:bg-stone-900 paper:text-[#faf7f0] paper:hover:bg-stone-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
           >
             <Mail className="h-4 w-4 transition-transform duration-200 ease-out group-hover/mail:scale-110" />
             Mail

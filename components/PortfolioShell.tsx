@@ -11,7 +11,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import HeroText from "@/components/HeroText";
 import Reveal from "@/components/Reveal";
 
-type Tab = "projects" | "about" | "experience" | "skills" | "collaboration";
+type Tab = "work" | "mind" | "connect";
 
 function VerifiedBadge({ className }: { className?: string }) {
   return (
@@ -33,15 +33,16 @@ function VerifiedBadge({ className }: { className?: string }) {
 }
 
 const tabs: { id: Tab; label: string }[] = [
-  { id: "projects", label: "Projects" },
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "skills", label: "Skills" },
-  { id: "collaboration", label: "Collaboration" },
+  { id: "work", label: "Work" },
+  { id: "mind", label: "Mind" },
+  { id: "connect", label: "Connect" },
 ];
 
+const dividerClass =
+  "border-t border-slate-200/70 paper:border-[#e2dcd0]/80 dark:border-zinc-800/70 midnight:border-slate-800/60";
+
 export default function PortfolioShell() {
-  const [activeTab, setActiveTab] = useState<Tab>("projects");
+  const [activeTab, setActiveTab] = useState<Tab>("work");
 
   return (
     <main className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10 -mt-40 sm:-mt-52 lg:-mt-64 pb-14 sm:pb-16">
@@ -75,12 +76,12 @@ export default function PortfolioShell() {
 
         {/* RIGHT COLUMN: Pill Tab Navigation + Active View */}
         <section className="w-full min-w-0">
-          {/* Tab Switcher Pills (Single-row swipeable on mobile, wrapped on sm+) */}
+          {/* Tab Switcher Pills */}
           <Reveal delay={140} yOffset={14}>
             <div
               role="tablist"
               aria-label="Portfolio sections"
-              className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-2 mb-8 sm:mb-10 overflow-x-auto sm:overflow-visible -mx-5 px-5 sm:mx-0 sm:px-0 pb-1 sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="flex items-center gap-2 mb-8 sm:mb-10"
             >
               {tabs.map((tab) => {
                 const isActive = activeTab === tab.id;
@@ -90,7 +91,7 @@ export default function PortfolioShell() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`shrink-0 whitespace-nowrap rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
+                    className={`rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
                       isActive
                         ? "bg-slate-200/65 text-zinc-900 paper:bg-[#e3dccb]/60 paper:text-stone-900 dark:bg-zinc-800 dark:text-white midnight:bg-slate-800/65 midnight:text-slate-100"
                         : "text-zinc-400 hover:text-zinc-900 paper:text-stone-500 paper:hover:text-stone-900 dark:text-zinc-500 dark:hover:text-zinc-200 midnight:text-slate-400 midnight:hover:text-slate-100"
@@ -105,15 +106,19 @@ export default function PortfolioShell() {
 
           {/* Active Tab Content */}
           <div key={activeTab} className="w-full">
-            {activeTab === "projects" && <Projects />}
+            {activeTab === "work" && <Projects />}
 
-            {activeTab === "about" && <About />}
+            {activeTab === "mind" && (
+              <div className="space-y-8">
+                <About />
+                <div className={dividerClass} />
+                <Experience />
+                <div className={dividerClass} />
+                <TechStacks />
+              </div>
+            )}
 
-            {activeTab === "experience" && <Experience />}
-
-            {activeTab === "skills" && <TechStacks />}
-
-            {activeTab === "collaboration" && <Contact />}
+            {activeTab === "connect" && <Contact />}
           </div>
         </section>
       </div>
@@ -121,7 +126,7 @@ export default function PortfolioShell() {
       {/* Bottom Footer (Mobile & Tablet only) */}
       <Reveal
         delay={200}
-        className="lg:hidden mt-14 pt-8 border-t border-slate-200/70 paper:border-[#e2dcd0]/80 dark:border-zinc-800/70 midnight:border-slate-800/60"
+        className={`lg:hidden mt-14 pt-8 ${dividerClass}`}
       >
         <Footer />
       </Reveal>
