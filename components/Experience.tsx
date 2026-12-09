@@ -190,119 +190,109 @@ export default function Experience() {
 
   return (
     <>
-      <div className="w-full text-left space-y-8">
-        {/* 1. Education Section */}
+      <section className="w-full text-left">
+        {/* Education */}
         <Reveal delay={540}>
-          <section>
-            <h2 className="text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
-              Education
-            </h2>
-            <p className="text-[16px] leading-relaxed text-zinc-500 paper:text-stone-600 dark:text-zinc-400">
-              Currently studying Information Technology at{" "}
-              <span className="font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100 whitespace-nowrap">
-                <Image
-                  src="/NicePng_cross-logo-png_784544.png"
-                  alt="Holy Cross of Davao College logo"
-                  width={20}
-                  height={20}
-                  className="inline-block h-5 w-5 object-contain align-[-4px] mr-1.5"
-                />
-                <span className="underline-offset-4 hover:underline">
-                  Holy Cross of Davao College
-                </span>
+          <h2 className="text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
+            Studies
+          </h2>
+          <p className="text-[16px] leading-relaxed text-zinc-500 paper:text-stone-600 dark:text-zinc-400">
+            Currently studying Information Technology at{" "}
+            <span className="font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100 whitespace-nowrap">
+              <Image
+                src="/NicePng_cross-logo-png_784544.png"
+                alt="Holy Cross of Davao College logo"
+                width={20}
+                height={20}
+                className="inline-block h-5 w-5 object-contain align-[-4px] mr-1.5"
+              />
+              <span className="underline-offset-4 hover:underline">
+                Holy Cross of Davao College
               </span>
-              . Not finished learning. Not planning to be, either.
-            </p>
-          </section>
+            </span>
+            . Not finished learning. Not planning to be, either.
+          </p>
         </Reveal>
 
-        <div className="border-t border-slate-200/70 paper:border-[#e2dcd0]/80 dark:border-zinc-800/70 midnight:border-slate-800/60" />
+        {/* Merged Educational Tour */}
+        <Reveal delay={600}>
+          <div className="mt-8 flex items-baseline justify-between gap-4 mb-1.5">
+            <h3 className="text-[16px] font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
+              Educational Tour - World of Adventures Travel and Tours
+            </h3>
+            <span className="shrink-0 text-sm text-zinc-400 paper:text-stone-500 dark:text-zinc-500">
+              2026
+            </span>
+          </div>
 
-        {/* 2. Experience Section */}
-        <section>
-          <Reveal delay={600}>
-            <h2 className="text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
-              Experience
-            </h2>
+          <p className="text-[16px] leading-relaxed text-zinc-500 paper:text-stone-600 dark:text-zinc-400 max-w-2xl mb-5">
+            Visited tech companies like{" "}
+            <span className="font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100 whitespace-nowrap">
+              <JairoSoftLogo className="inline-block h-5 w-5 align-[-4px] mr-1.5" />
+              <span className="underline-offset-4 hover:underline">Jairosoft</span>
+            </span>{" "}
+            and{" "}
+            <span className="font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100 whitespace-nowrap">
+              <PldtLogo className="inline-block h-5 w-5 align-[-4px] mr-1.5" />
+              <span className="underline-offset-4 hover:underline">PLDT</span>
+            </span>{" "}
+            in Davao City to see how software development teams, enterprise network infrastructure, and production operations run day to day.
+          </p>
+        </Reveal>
 
-            <div className="mt-8 flex items-baseline justify-between gap-4 mb-1.5">
-              <h3 className="text-[16px] font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
-                Educational Tour - World of Adventures Travel and Tours
-              </h3>
-              <span className="shrink-0 text-sm text-zinc-400 paper:text-stone-500 dark:text-zinc-500">
-                2026
-              </span>
-            </div>
-
-            <p className="text-[16px] leading-relaxed text-zinc-500 paper:text-stone-600 dark:text-zinc-400 max-w-2xl mb-5">
-              Visited tech companies like{" "}
-              <span className="font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100 whitespace-nowrap">
-                <JairoSoftLogo className="inline-block h-5 w-5 align-[-4px] mr-1.5" />
-                <span className="underline-offset-4 hover:underline">Jairosoft</span>
-              </span>{" "}
-              and{" "}
-              <span className="font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100 whitespace-nowrap">
-                <PldtLogo className="inline-block h-5 w-5 align-[-4px] mr-1.5" />
-                <span className="underline-offset-4 hover:underline">PLDT</span>
-              </span>{" "}
-              in Davao City to see how software development teams, enterprise network infrastructure, and production operations run day to day.
-            </p>
-          </Reveal>
-
-          {/* Horizontal Looping & Scrollable Photo Container */}
-          <Reveal delay={660}>
-            <div className="pb-2">
-              <div className="w-full overflow-hidden rounded-xl">
-                <div
-                  ref={scrollerRef}
-                  onMouseEnter={() => {
-                    isHoveredRef.current = true;
-                  }}
-                  onMouseLeave={() => {
-                    isHoveredRef.current = false;
-                    stopDragging();
-                  }}
-                  onMouseDown={handleMouseDown}
-                  onMouseMove={handleMouseMove}
-                  onMouseUp={stopDragging}
-                  onTouchStart={() => {
-                    isHoveredRef.current = true;
-                  }}
-                  onTouchEnd={() => {
-                    isHoveredRef.current = false;
-                  }}
-                  onScroll={handleScroll}
-                  className="w-full overflow-x-auto rounded-xl select-none cursor-grab active:cursor-grabbing"
-                >
-                  <div className="flex w-max items-center gap-3">
-                    {loopPhotos.map((photo, index) => (
-                      <button
-                        key={`${photo.src}-${index}`}
-                        type="button"
-                        aria-label={`View ${photo.alt}`}
-                        onClick={() => {
-                          if (movedRef.current) return;
-                          openLightbox(index);
-                        }}
-                        className="group relative aspect-4/3 w-56 sm:w-64 shrink-0 overflow-hidden rounded-xl bg-zinc-100 paper:bg-[#ebe6da] dark:bg-zinc-900/90 midnight:bg-[#131c31] focus:outline-none cursor-pointer"
-                      >
-                        <Image
-                          src={photo.src}
-                          alt={photo.alt}
-                          fill
-                          sizes="(max-width: 640px) 224px, 256px"
-                          draggable={false}
-                          className="object-cover pointer-events-none transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                        />
-                      </button>
-                    ))}
-                  </div>
+        {/* Horizontal Looping & Scrollable Photo Container */}
+        <Reveal delay={660}>
+          <div className="pb-2">
+            <div className="w-full overflow-hidden rounded-xl">
+              <div
+                ref={scrollerRef}
+                onMouseEnter={() => {
+                  isHoveredRef.current = true;
+                }}
+                onMouseLeave={() => {
+                  isHoveredRef.current = false;
+                  stopDragging();
+                }}
+                onMouseDown={handleMouseDown}
+                onMouseMove={handleMouseMove}
+                onMouseUp={stopDragging}
+                onTouchStart={() => {
+                  isHoveredRef.current = true;
+                }}
+                onTouchEnd={() => {
+                  isHoveredRef.current = false;
+                }}
+                onScroll={handleScroll}
+                className="w-full overflow-x-auto rounded-xl select-none cursor-grab active:cursor-grabbing"
+              >
+                <div className="flex w-max items-center gap-3">
+                  {loopPhotos.map((photo, index) => (
+                    <button
+                      key={`${photo.src}-${index}`}
+                      type="button"
+                      aria-label={`View ${photo.alt}`}
+                      onClick={() => {
+                        if (movedRef.current) return;
+                        openLightbox(index);
+                      }}
+                      className="group relative aspect-4/3 w-56 sm:w-64 shrink-0 overflow-hidden rounded-xl bg-zinc-100 paper:bg-[#ebe6da] dark:bg-zinc-900/90 midnight:bg-[#131c31] focus:outline-none cursor-pointer"
+                    >
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        sizes="(max-width: 640px) 224px, 256px"
+                        draggable={false}
+                        className="object-cover pointer-events-none transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      />
+                    </button>
+                  ))}
                 </div>
               </div>
             </div>
-          </Reveal>
-        </section>
-      </div>
+          </div>
+        </Reveal>
+      </section>
 
       {/* Lightbox Modal */}
       {lightboxOpen && (

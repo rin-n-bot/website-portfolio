@@ -12,7 +12,7 @@ export default function About() {
           </h2>
           <div className="space-y-3 text-[16px] leading-relaxed text-zinc-500 paper:text-stone-600 dark:text-zinc-400">
             <p>
-              I believe the best products stay simple, with clean interfaces, fast load times, and lightweight builds that solve real problems without unnecessary bloat.
+              I believe the best products are built around how people actually use them, with clean interfaces, intuitive flows, and fast that solve real problems without unnecessary bloat.
             </p>
           </div>
         </section>
