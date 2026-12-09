@@ -48,7 +48,7 @@ body {
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-geist);
   --font-dm: var(--font-dm-sans);
   --font-onest: var(--font-onest);
   --font-geist: var(--font-geist);
@@ -61,11 +61,10 @@ body {
   --font-manrope: var(--font-manrope);
 }
 
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-geist), sans-serif;
 }
 
 
