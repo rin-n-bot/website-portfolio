@@ -193,10 +193,10 @@ export default function Experience() {
       <section className="w-full text-left">
         {/* Education */}
         <Reveal delay={880}>
-          <h2 className="text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
+          <h2 className="text-[18px] sm:text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
             Studies
           </h2>
-          <p className="text-[16px] leading-relaxed text-zinc-500 paper:text-stone-600 dark:text-zinc-400">
+          <p className="text-[18px] sm:text-[16px] leading-relaxed text-zinc-500 paper:text-stone-600 dark:text-zinc-400">
             Currently studying Information Technology at{" "}
             <span className="font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100 whitespace-nowrap">
               <Image
@@ -217,15 +217,15 @@ export default function Experience() {
         {/* Merged Educational Tour */}
         <Reveal delay={960}>
           <div className="mt-8 flex items-baseline justify-between gap-4 mb-1.5">
-            <h3 className="text-[16px] font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
+            <h3 className="text-[18px] sm:text-[16px] font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
               Educational Tour - World of Adventures Travel and Tours
             </h3>
-            <span className="shrink-0 text-sm text-zinc-400 paper:text-stone-500 dark:text-zinc-500">
+            <span className="shrink-0 text-[16px] sm:text-[14px] text-zinc-400 paper:text-stone-500 dark:text-zinc-500">
               2026
             </span>
           </div>
 
-          <p className="text-[16px] leading-relaxed text-zinc-500 paper:text-stone-600 dark:text-zinc-400 max-w-2xl mb-5">
+          <p className="text-[18px] sm:text-[16px] leading-relaxed text-zinc-500 paper:text-stone-600 dark:text-zinc-400 max-w-2xl mb-5">
             Visited tech companies like{" "}
             <span className="font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100 whitespace-nowrap">
               <JairoSoftLogo className="inline-block h-5 w-5 align-[-4px] mr-1.5" />

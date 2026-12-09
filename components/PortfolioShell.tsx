@@ -71,7 +71,7 @@ export default function PortfolioShell() {
               </div>
 
               <div className="min-w-0">
-                <h1 className="text-[16px] font-medium tracking-tight text-zinc-900 paper:text-stone-900 dark:text-zinc-100 flex items-center gap-1.5">
+                <h1 className="text-[18px] sm:text-[16px] font-medium tracking-tight text-zinc-900 paper:text-stone-900 dark:text-zinc-100 flex items-center gap-1.5">
                   Ahrone Ambasan
                   <VerifiedBadge className="h-4.5 w-4.5 shrink-0" />
                 </h1>
@@ -105,7 +105,7 @@ export default function PortfolioShell() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
+                    className={`rounded-lg px-3.5 py-1.5 text-[16px] sm:text-sm font-medium transition-colors cursor-pointer ${
                       isActive
                         ? "bg-slate-200/65 text-zinc-900 paper:bg-[#e3dccb]/60 paper:text-stone-900 dark:bg-zinc-800 dark:text-white midnight:bg-slate-800/65 midnight:text-slate-100"
                         : "text-zinc-400 hover:text-zinc-900 paper:text-stone-500 paper:hover:text-stone-900 dark:text-zinc-500 dark:hover:text-zinc-200 midnight:text-slate-400 midnight:hover:text-slate-100"
@@ -137,7 +137,7 @@ export default function PortfolioShell() {
                 {/* 3. GitHub Contributions */}
                 <Reveal delay={800}>
                   <section className="w-full text-left">
-                    <h2 className="text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
+                    <h2 className="text-[18px] sm:text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
                       GitHub Contributions
                     </h2>
                     <GithubContributions />

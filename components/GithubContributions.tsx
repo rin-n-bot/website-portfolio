@@ -137,7 +137,7 @@ export default function GithubContributions() {
     <div className="bg-transparent">
       <div className="flex items-center justify-between mb-3">
         {/* Stacked grid cells allow smooth fade-out of fallback and fade-in of animated count */}
-        <span className="inline-grid items-center text-[14px] font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
+        <span className="inline-grid items-center text-[16px] sm:text-[14px] font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
           <span
             aria-hidden={isLive}
             className={`col-start-1 row-start-1 transition-all duration-300 ease-out ${
@@ -165,7 +165,7 @@ export default function GithubContributions() {
           href="https://github.com/rin-n-bot"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs text-zinc-400 hover:text-zinc-900 paper:text-stone-500 paper:hover:text-stone-900 dark:text-zinc-500 dark:hover:text-zinc-100 transition-colors"
+          className="text-[14px] sm:text-[12px] text-zinc-400 hover:text-zinc-900 paper:text-stone-500 paper:hover:text-stone-900 dark:text-zinc-500 dark:hover:text-zinc-100 transition-colors"
         >
           @rin-n-bot
         </a>
@@ -201,7 +201,7 @@ export default function GithubContributions() {
       </div>
 
       {/* Legend */}
-      <div className="mt-2.5 flex items-center justify-end gap-1.5 text-xs text-zinc-400 paper:text-stone-500 dark:text-zinc-500">
+      <div className="mt-2.5 flex items-center justify-end gap-1.5 text-[14px] sm:text-[12px] text-zinc-400 paper:text-stone-500 dark:text-zinc-500">
         <span>Less</span>
         {[0, 1, 2, 3, 4].map((lvl) => (
           <span

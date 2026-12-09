@@ -11,7 +11,7 @@ const socialLinks: SocialLink[] = [
 
 export default function HeroText() {
   return (
-    <div className="mt-5 sm:mt-6 max-w-xl lg:max-w-none text-base sm:text-[16px] font-normal tracking-normal text-zinc-500 paper:text-stone-600 dark:text-zinc-400">
+    <div className="mt-5 sm:mt-6 max-w-xl lg:max-w-none text-[18px] sm:text-[16px] font-normal tracking-normal text-zinc-500 paper:text-stone-600 dark:text-zinc-400">
       <p>
         I&apos;m a Software Developer based{" "}
         <br className="hidden lg:inline" />

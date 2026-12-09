@@ -248,11 +248,11 @@ export default function Contact() {
       <section className="flex flex-col items-start">
         {/* 1. Heading & Description */}
         <Reveal delay={0} className="w-full">
-          <h2 className="text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
+          <h2 className="text-[18px] sm:text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
             Collaborate
           </h2>
 
-          <p className="max-w-3xl text-[16px] leading-relaxed text-zinc-500 paper:text-stone-600 dark:text-zinc-400 mb-10">
+          <p className="max-w-3xl text-[18px] sm:text-[16px] leading-relaxed text-zinc-500 paper:text-stone-600 dark:text-zinc-400 mb-10">
             Willing to learn, build, adapt and contribute, whether it&apos;s a quick or
             long term. If you&apos;re building something, just send me a mail.
           </p>
@@ -524,7 +524,7 @@ export default function Contact() {
             href={gmailComposeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/mail inline-flex items-center gap-2 rounded-full bg-zinc-900 px-6 py-3 text-sm font-medium text-white shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-zinc-800 active:translate-y-0 paper:bg-stone-900 paper:text-[#faf7f0] paper:hover:bg-stone-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
+            className="group/mail inline-flex items-center gap-2 rounded-full bg-zinc-900 px-6 py-3 text-[14px] sm:text[14px] font-medium text-white shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-zinc-800 active:translate-y-0 paper:bg-stone-900 paper:text-[#faf7f0] paper:hover:bg-stone-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
           >
             <Mail className="h-4 w-4 transition-transform duration-200 ease-out group-hover/mail:scale-110" />
             Mail

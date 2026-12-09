@@ -131,10 +131,10 @@ export default function TechStacks() {
     <div className="w-full text-left">
       <section>
         <Reveal delay={400}>
-          <h2 className="text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
+          <h2 className="text-[18px] sm:text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
             Tech Stack
           </h2>
-          <p className="text-[16px] leading-relaxed text-zinc-500 paper:text-stone-600 dark:text-zinc-400 max-w-3xl">
+          <p className="text-[18px] sm:text-[16px] leading-relaxed text-zinc-500 paper:text-stone-600 dark:text-zinc-400 max-w-3xl">
             Technologies I use to build products across mobile, web, and desktop apps with room to evolve when the project calls for something else.
           </p>
         </Reveal>
@@ -144,14 +144,14 @@ export default function TechStacks() {
           {stackCategories.map((category, index) => (
             <Reveal key={category.title} delay={480 + index * 80}>
               <div>
-                <h3 className="text-[16px] font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
+                <h3 className="text-[18px] sm:text-[16px] font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
                   {category.title}
                 </h3>
                 <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
                   {category.items.map((item) => (
                     <span
                       key={item.name}
-                      className="inline-flex items-center gap-1.5 text-[16px] text-zinc-500 paper:text-stone-600 dark:text-zinc-400"
+                      className="inline-flex items-center gap-1.5 text-[18px] sm:text-[16px] text-zinc-500 paper:text-stone-600 dark:text-zinc-400"
                     >
                       <StackLogo item={item} />
                       <span>{item.name}</span>
