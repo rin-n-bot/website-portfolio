@@ -13,9 +13,9 @@ export default function HeroText() {
   return (
     <div className="mt-5 sm:mt-6 max-w-xl lg:max-w-none text-base sm:text-[16px] font-normal tracking-normal text-zinc-500 paper:text-stone-600 dark:text-zinc-400">
       <p>
-        Tinkering with ideas until they feel{" "}
+        I&apos;m a Software Developer based{" "}
         <br className="hidden lg:inline" />
-        simple and effortless is my thing.
+         in the Philippines.
       </p>
 
       <p className="mt-4 sm:mt-6">
@@ -24,6 +24,12 @@ export default function HeroText() {
         that solve real problems people{" "}
         <br className="hidden lg:inline" />
         are actually dealing with.
+      </p>
+
+      <p className="mt-4 sm:mt-6">
+        Tinkering with ideas until they feel{" "}
+        <br className="hidden lg:inline" />
+        simple and effortless is my thing.
       </p>
 
       <p className="mt-4 sm:mt-6">

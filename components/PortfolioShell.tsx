@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Projects from "@/components/Projects";
 import About from "@/components/About";
 import TechStacks from "@/components/TechStacks";
@@ -57,13 +58,25 @@ export default function PortfolioShell() {
         {/* LEFT COLUMN: Name, HeroText, and bottom-anchored Footer (Desktop) */}
         <aside className="flex flex-col justify-between lg:sticky lg:top-10 lg:min-h-[calc(100vh-5rem)]">
           <Reveal delay={100} duration={1250} className="text-left">
-            <h1 className="text-[16px] font-medium tracking-tight text-zinc-900 paper:text-stone-900 dark:text-zinc-100 flex items-center gap-1.5">
-              Ahrone Ambasan
-              <VerifiedBadge className="h-4.5 w-4.5 shrink-0" />
-            </h1>
-            <p className="mt-0.5 text-base sm:text-[16px] text-zinc-500 paper:text-stone-600 dark:text-zinc-400">
-              Software Dev &amp; UX Designer
-            </p>
+            <div className="flex items-center gap-3.5">
+              <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-slate-200/70 paper:bg-[#e3dccb]/60 dark:bg-zinc-800 midnight:bg-slate-800 ring-1 ring-black/5 dark:ring-white/10">
+                <Image
+                  src="/ahrone.png"
+                  alt="Ahrone Ambasan"
+                  width={48}
+                  height={48}
+                  priority
+                  className="h-full w-full object-cover"
+                />
+              </div>
+
+              <div className="min-w-0">
+                <h1 className="text-[16px] font-medium tracking-tight text-zinc-900 paper:text-stone-900 dark:text-zinc-100 flex items-center gap-1.5">
+                  Ahrone Ambasan
+                  <VerifiedBadge className="h-4.5 w-4.5 shrink-0" />
+                </h1>
+              </div>
+            </div>
 
             {/* Bio / HeroText */}
             <HeroText />
