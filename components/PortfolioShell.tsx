@@ -48,7 +48,7 @@ export default function PortfolioShell() {
   return (
     <main className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10 -mt-40 sm:-mt-52 lg:-mt-64 pb-14 sm:pb-16">
       {/* Top-right ThemeToggle — relative z-40 keeps the floating menu above the content grid */}
-      <Reveal delay={0} yOffset={12} className="relative z-40 flex justify-end mb-4">
+      <Reveal delay={100} duration={1250} className="relative z-40 flex justify-end mb-4">
         <ThemeToggle />
       </Reveal>
 
@@ -56,7 +56,7 @@ export default function PortfolioShell() {
       <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-[340px_1fr] lg:gap-16 xl:gap-20 items-start">
         {/* LEFT COLUMN: Name, HeroText, and bottom-anchored Footer (Desktop) */}
         <aside className="flex flex-col justify-between lg:sticky lg:top-10 lg:min-h-[calc(100vh-5rem)]">
-          <Reveal delay={80} className="text-left">
+          <Reveal delay={100} duration={1250} className="text-left">
             <h1 className="text-[16px] font-medium tracking-tight text-zinc-900 paper:text-stone-900 dark:text-zinc-100 flex items-center gap-1.5">
               Ahrone Ambasan
               <VerifiedBadge className="h-4.5 w-4.5 shrink-0" />
@@ -70,7 +70,7 @@ export default function PortfolioShell() {
           </Reveal>
 
           {/* Bottom-pinned Footer on Left Column (Desktop only) */}
-          <Reveal delay={240} className="hidden lg:block mt-12 lg:mt-16 pt-6">
+          <Reveal delay={100} duration={1250} className="hidden lg:block mt-12 lg:mt-16 pt-6">
             <Footer />
           </Reveal>
         </aside>
@@ -78,7 +78,7 @@ export default function PortfolioShell() {
         {/* RIGHT COLUMN: Pill Tab Navigation + Active View */}
         <section className="w-full min-w-0">
           {/* Tab Switcher Pills */}
-          <Reveal delay={140} yOffset={14}>
+          <Reveal delay={100} duration={1250}>
             <div
               role="tablist"
               aria-label="Portfolio sections"
@@ -122,7 +122,7 @@ export default function PortfolioShell() {
                 <div className={dividerClass} />
 
                 {/* 3. GitHub Contributions */}
-                <Reveal delay={480}>
+                <Reveal delay={800}>
                   <section className="w-full text-left">
                     <h2 className="text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
                       GitHub Contributions
@@ -145,7 +145,8 @@ export default function PortfolioShell() {
 
       {/* Bottom Footer (Mobile & Tablet only) */}
       <Reveal
-        delay={200}
+        delay={100}
+        duration={1250}
         className={`lg:hidden mt-14 pt-8 ${dividerClass}`}
       >
         <Footer />

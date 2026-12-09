@@ -192,7 +192,7 @@ export default function Experience() {
     <>
       <section className="w-full text-left">
         {/* Education */}
-        <Reveal delay={540}>
+        <Reveal delay={880}>
           <h2 className="text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
             Studies
           </h2>
@@ -215,7 +215,7 @@ export default function Experience() {
         </Reveal>
 
         {/* Merged Educational Tour */}
-        <Reveal delay={600}>
+        <Reveal delay={960}>
           <div className="mt-8 flex items-baseline justify-between gap-4 mb-1.5">
             <h3 className="text-[16px] font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
               Educational Tour - World of Adventures Travel and Tours
@@ -241,7 +241,7 @@ export default function Experience() {
         </Reveal>
 
         {/* Horizontal Looping & Scrollable Photo Container */}
-        <Reveal delay={660}>
+        <Reveal delay={1040}>
           <div className="pb-2">
             <div className="w-full overflow-hidden rounded-xl">
               <div

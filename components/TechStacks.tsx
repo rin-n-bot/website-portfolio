@@ -130,7 +130,7 @@ export default function TechStacks() {
   return (
     <div className="w-full text-left">
       <section>
-        <Reveal delay={250}>
+        <Reveal delay={400}>
           <h2 className="text-[16px] font-medium tracking-normal text-zinc-900 paper:text-stone-900 dark:text-zinc-100 mb-3">
             Tech Stack
           </h2>
@@ -142,7 +142,7 @@ export default function TechStacks() {
         {/* Vertical Stack of Categories */}
         <div className="mt-8 flex flex-col gap-5">
           {stackCategories.map((category, index) => (
-            <Reveal key={category.title} delay={300 + index * 45}>
+            <Reveal key={category.title} delay={480 + index * 80}>
               <div>
                 <h3 className="text-[16px] font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
                   {category.title}

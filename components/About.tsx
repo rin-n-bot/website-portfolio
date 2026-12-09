@@ -29,7 +29,7 @@ export default function About() {
         </Reveal>
 
         <div className="grid gap-3 sm:grid-cols-3">
-          <Reveal delay={120} className="h-full">
+          <Reveal delay={160} className="h-full">
             <div className="h-full rounded-2xl bg-slate-100/90 paper:bg-[#eae4d7]/55 dark:bg-zinc-800/40 midnight:bg-slate-800/40 px-6 py-6 transition-colors">
               <h3 className="flex items-center gap-2 text-[14px] font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
                 <Smartphone
@@ -44,7 +44,7 @@ export default function About() {
             </div>
           </Reveal>
 
-          <Reveal delay={160} className="h-full">
+          <Reveal delay={240} className="h-full">
             <div className="h-full rounded-2xl bg-slate-100/90 paper:bg-[#eae4d7]/55 dark:bg-zinc-800/40 midnight:bg-slate-800/40 px-6 py-6 transition-colors">
               <h3 className="flex items-center gap-2 text-[14px] font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
                 <Globe
@@ -59,7 +59,7 @@ export default function About() {
             </div>
           </Reveal>
 
-          <Reveal delay={200} className="h-full">
+          <Reveal delay={320} className="h-full">
             <div className="h-full rounded-2xl bg-slate-100/90 paper:bg-[#eae4d7]/55 dark:bg-zinc-800/40 midnight:bg-slate-800/40 px-6 py-6 transition-colors">
               <h3 className="flex items-center gap-2 text-[14px] font-medium text-zinc-900 paper:text-stone-900 dark:text-zinc-100">
                 <Laptop

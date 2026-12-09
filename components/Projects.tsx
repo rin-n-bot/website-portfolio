@@ -84,6 +84,7 @@ const projects: ProjectItem[] = [
 ];
 
 const TOUCH_MEDIA_QUERY = "(hover: none), (pointer: coarse)";
+let hasPlayedInitialProjectsReveal = false;
 
 function subscribeTouchDevice(callback: () => void) {
   const mq = window.matchMedia(TOUCH_MEDIA_QUERY);
@@ -100,9 +101,9 @@ function getTouchDeviceServerSnapshot() {
 }
 
 /**
- * Samples the primary accent color from an image by ignoring near-white,
- * near-black, and low-saturation gray background pixels, then returns
- * soft light-mode and deep dark-mode RGB tints.
+- Samples the primary accent color from an image by ignoring near-white,
+- near-black, and low-saturation gray background pixels, then returns
+- soft light-mode and deep dark-mode RGB tints.
  */
 function extractStageColors(
   src: string
@@ -180,6 +181,7 @@ function extractStageColors(
 }
 
 export default function Projects() {
+  const [isInitialMount] = useState(() => !hasPlayedInitialProjectsReveal);
   const [stageColors, setStageColors] = useState<
     Partial<Record<ProjectId, { light: string; dark: string }>>
   >({});
@@ -200,6 +202,10 @@ export default function Projects() {
   const [lightboxImages, setLightboxImages] = useState<
     { src: string; alt: string }[]
   >([]);
+
+  useEffect(() => {
+    hasPlayedInitialProjectsReveal = true;
+  }, []);
 
   // Track active dark mode class on <html>
   useEffect(() => {
@@ -401,7 +407,14 @@ export default function Projects() {
           return (
             <Reveal
               key={project.id}
-              delay={Math.min(index * 160, 320)}
+              delay={
+                index === 0
+                  ? isInitialMount
+                    ? 100
+                    : 0
+                  : Math.min(index * 160, 320)
+              }
+              duration={index === 0 ? (isInitialMount ? 1250 : 650) : 800}
               className="w-full min-w-0"
             >
               <article
