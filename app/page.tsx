@@ -2,7 +2,7 @@ import HeroDither from "@/components/HeroDither";
 import PortfolioShell from "@/components/PortfolioShell";
 
 const HERO_FADE_MASK =
-  "linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.68) 22%, rgba(0,0,0,0.25) 44%, rgba(0,0,0,0.05) 56%, transparent 64%, transparent 100%)";
+  "linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.60) 14%, rgba(0,0,0,0.22) 28%, rgba(0,0,0,0.05) 38%, transparent 45%, transparent 100%)";
 
 export default function Home() {
   return (
