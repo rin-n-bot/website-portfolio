@@ -1,61 +1,252 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import Image from "next/image";
 import {
-  X,
-  ChevronLeft,
-  ChevronRight as NextChevron,
-  ArrowUpRight,
-  Smartphone,
-  Globe,
-  Laptop,
-  type LucideIcon,
-} from "lucide-react";
-import Reveal from "@/components/Reveal";
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 
-type ProjectId = "taskflow" | "crossrent" | "world-chess" | "sf-credit";
-type ProjectType = "Mobile App" | "Website" | "Software";
+export type ProjectId = "taskflow" | "crossrent" | "world-chess" | "sf-credit";
+export type ProjectType = "Mobile App" | "Website" | "Software";
 
-const categoryIcons: Record<ProjectType, LucideIcon> = {
-  "Mobile App": Smartphone,
-  Website: Globe,
-  Software: Laptop,
+export const REPO_URLS: Record<ProjectId, string> = {
+  taskflow: "https://github.com/rin-n-bot/taskflow-task-management-system",
+  crossrent: "https://github.com/rin-n-bot/CrossRent",
+  "world-chess": "https://github.com/rin-n-bot/chess-leaderboard-public-api",
+  "sf-credit": "https://github.com/rin-n-bot/SF-Credit-Management-System",
 };
 
-interface ProjectItem {
+export interface ProjectItem {
   id: ProjectId;
   label: string;
+  subtitle: string;
   description: string;
   type: ProjectType;
-  /** Fallback background tint before image sampling completes. */
-  stageBg: string;
-  /** Preview images shown inside the stage & lightbox. */
+  overview: string[];
+  features: string[];
+  stack: string;
   images: { src: string; alt: string }[];
-  /** Optional external link. */
   href?: string;
-  /** Renders mobile-proportioned preview frames instead of a wide browser/app window. */
-  isMobile?: boolean;
 }
 
-const projects: ProjectItem[] = [
+export function ProjectLogo({
+  id,
+  size = "md",
+}: {
+  id: ProjectId;
+  size?: "sm" | "md";
+}): ReactNode {
+  const isSm = size === "sm";
+  const wrapperClass = isSm
+    ? "relative flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-[6px] overflow-hidden bg-gradient-to-b from-[#38383d] via-[#222226] to-[#141417]"
+    : "relative flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] overflow-hidden bg-gradient-to-b from-[#38383d] via-[#222226] to-[#141417]";
+
+  const topLight = (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 top-0 h-3 bg-gradient-to-b from-white/18 to-transparent"
+    />
+  );
+
+  const svgSize = isSm ? "relative h-3.5 w-3.5" : "relative h-4.5 w-4.5";
+  const crossSvgSize = isSm ? "relative h-3.5 w-3.5" : "relative h-5 w-5";
+
+  switch (id) {
+    case "taskflow":
+      return (
+        <span aria-hidden="true" className={wrapperClass}>
+          {topLight}
+          <svg viewBox="0 0 24 24" className={svgSize} fill="none">
+            <rect
+              x="4"
+              y="4"
+              width="16"
+              height="16"
+              rx="4.5"
+              stroke="#e4e4e7"
+              strokeWidth="1.9"
+            />
+            <path
+              d="m8.2 12.2 2.5 2.5 5.1-5.4"
+              stroke="#e4e4e7"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
+      );
+
+    case "crossrent":
+      return (
+        <span aria-hidden="true" className={wrapperClass}>
+          {topLight}
+          <svg viewBox="0 0 24 24" className={crossSvgSize} fill="none">
+            <path
+              d="M9.4 18.6 4.8 15.1V8.9L10.8 4.4v10.8"
+              stroke="#e4e4e7"
+              strokeWidth="2"
+              strokeLinecap="butt"
+              strokeLinejoin="miter"
+            />
+            <path
+              d="M7.3 10.6h6.6"
+              stroke="#e4e4e7"
+              strokeWidth="2"
+              strokeLinecap="butt"
+            />
+            <path
+              d="M12.9 4.9 18.4 8.9v5.4l-2.3 1.7"
+              stroke="#a1a1aa"
+              strokeWidth="2"
+              strokeLinecap="butt"
+              strokeLinejoin="miter"
+            />
+            <path
+              d="M8.3 17.8 13.4 13.9l5.1 3.9"
+              stroke="#a1a1aa"
+              strokeWidth="2"
+              strokeLinecap="butt"
+              strokeLinejoin="miter"
+            />
+            <rect x="11.9" y="16.9" width="1.25" height="1.25" fill="#e4e4e7" />
+            <rect x="13.65" y="16.9" width="1.25" height="1.25" fill="#e4e4e7" />
+            <rect x="11.9" y="18.65" width="1.25" height="1.25" fill="#e4e4e7" />
+            <rect x="13.65" y="18.65" width="1.25" height="1.25" fill="#e4e4e7" />
+          </svg>
+        </span>
+      );
+
+    case "world-chess":
+      return (
+        <span aria-hidden="true" className={wrapperClass}>
+          {topLight}
+          <svg viewBox="0 0 24 24" className={svgSize} fill="none">
+            <rect x="3" y="10" width="5" height="10" rx="1.2" fill="#52525b" />
+            <text
+              x="5.5"
+              y="15.2"
+              textAnchor="middle"
+              fill="#e4e4e7"
+              fontSize="4.6"
+              fontWeight="700"
+              fontFamily="sans-serif"
+            >
+              2
+            </text>
+            <rect x="9.5" y="4" width="5" height="16" rx="1.2" fill="#d4d4d8" />
+            <text
+              x="12"
+              y="10.2"
+              textAnchor="middle"
+              fill="#18181b"
+              fontSize="4.8"
+              fontWeight="700"
+              fontFamily="sans-serif"
+            >
+              1
+            </text>
+            <rect x="16" y="12.5" width="5" height="7.5" rx="1.2" fill="#3f3f46" />
+            <text
+              x="18.5"
+              y="17.8"
+              textAnchor="middle"
+              fill="#d4d4d8"
+              fontSize="4.6"
+              fontWeight="700"
+              fontFamily="sans-serif"
+            >
+              3
+            </text>
+          </svg>
+        </span>
+      );
+
+    case "sf-credit":
+      return (
+        <span aria-hidden="true" className={wrapperClass}>
+          {topLight}
+          <svg
+            viewBox="0 0 24 24"
+            className={svgSize}
+            fill="none"
+            stroke="#e4e4e7"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M4.5 9.5 6 5.5h12l1.5 4" />
+            <path d="M4.5 9.5a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0" />
+            <path d="M6 12.2v6.3h12v-6.3" />
+            <path d="M10.2 18.5v-3.8h3.6v3.8" />
+          </svg>
+        </span>
+      );
+  }
+}
+
+export function ProjectHoverModal({ project }: { project: ProjectItem }) {
+  const previewImage = project.images[0];
+  if (!previewImage) return null;
+
+  return (
+    <div
+      role="tooltip"
+      className="pointer-events-none invisible fixed-none absolute bottom-full left-1/2 z-50 -translate-x-1/2 pb-3 opacity-0 transition-all duration-200 ease-out group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+    >
+      <div className="relative h-48 w-76 translate-y-1.5 scale-95 overflow-hidden rounded-xl shadow-[0_16px_40px_rgba(0,0,0,0.45)] transition-transform duration-200 ease-out group-hover:translate-y-0 group-hover:scale-100 group-focus-within:translate-y-0 group-focus-within:scale-100">
+        <Image
+          src={previewImage.src}
+          alt={previewImage.alt}
+          fill
+          sizes="304px"
+          className="object-cover"
+        />
+      </div>
+    </div>
+  );
+}
+
+export const projects: ProjectItem[] = [
   {
     id: "taskflow",
-    label: "TaskFlow",
-    description:
-      "Role-based team task management system with project tracking, submissions, and review workflows.",
+    label: "Taskflow",
+    subtitle: "Team Task Manager",
+    description: "Team task manager for tracking projects and file reviews.",
     type: "Software",
-    stageBg: "bg-zinc-100 dark:bg-zinc-900",
+    href: "https://tflow.freedev.app",
+    overview: [
+      "Small teams often coordinate work across messy group chats, making it easy to lose track of who owns a task, which file is the latest version, and what still needs approval.",
+      "TaskFlow gives admins, team leads, and members one shared workspace where tasks are assigned with clear deadlines, finished files are uploaded directly inside each task, and reviewers approve work or request changes in one thread.",
+    ],
+    features: [
+      "Separate views for admins, managers, and team members.",
+      "Built-in file uploads and revision review history on every task.",
+      "Task board organized by overdue, due today, upcoming, and completed.",
+    ],
+    stack: "PHP, MySQL, JavaScript, CSS",
     images: [{ src: "/tfmu.png", alt: "TaskFlow team task manager dashboard" }],
   },
   {
     id: "crossrent",
-    label: "CrossRent",
-    description:
-      "Peer-to-peer academic item rental mobile app built for HCDC students.",
+    label: "Crossrent",
+    subtitle: "Campus Rental App",
+    description: "Campus item rental mobile app for HCDC students.",
     type: "Mobile App",
-    stageBg: "bg-zinc-100 dark:bg-zinc-900",
-    isMobile: true,
+    overview: [
+      "Students regularly need calculators, lab gear, or tech accessories for a single class or week, yet buying everything brand new is expensive and items sit unused afterward.",
+      "CrossRent lets verified Holy Cross of Davao College students list idle items, message owners directly, and rent what they need safely on campus from pickup to return.",
+    ],
+    features: [
+      "Restricted to verified HCDC student accounts for campus trust.",
+      "Direct in-app chat to coordinate quick meetups between classes.",
+      "Rental history tracking active, pending, and returned items.",
+    ],
+    stack: "React Native, Expo, TypeScript, Firebase",
     images: [
       { src: "/cross rent dash.png", alt: "CrossRent dashboard" },
       { src: "/cross rent msg.png", alt: "CrossRent messages" },
@@ -64,486 +255,177 @@ const projects: ProjectItem[] = [
   },
   {
     id: "world-chess",
-    label: "World Chess Leaderboard",
-    description:
-      "Live chess rankings, player ratings, and competitive standings tracker.",
+    label: "WCLB",
+    subtitle: "Live Chess Standings",
+    description: "Live chess player ratings and competitive standings tracker.",
     type: "Website",
-    stageBg: "bg-zinc-100 dark:bg-zinc-900",
     href: "https://worldchessldb.vercel.app",
+    overview: [
+      "Built out of a personal interest in competitive chess. Most rating sites feel crowded and dated, so this started as a weekend project to make following top players feel fast and modern.",
+      "Live player ratings, rank movements, and competitive standings are laid out in a clean, readable table that works effortlessly on both desktop and phone screens.",
+    ],
+    features: [
+      "High-contrast leaderboard designed for quick scanning.",
+      "Live standings and rating updates without heavy page loads.",
+    ],
+    stack: "Next.js, TypeScript, Tailwind CSS",
     images: [{ src: "/worldchesslb.png", alt: "World Chess Leaderboard preview" }],
   },
   {
     id: "sf-credit",
-    label: "SF Credit Management System",
-    description:
-      "End-to-end credit tracking, payment schedules, and account management dashboard.",
+    label: "SF Credit",
+    subtitle: "Credit & Account Tracker",
+    description: "Credit tracking, payment schedules, and account manager.",
     type: "Software",
-    stageBg: "bg-zinc-100 dark:bg-zinc-900",
+    overview: [
+      "Managing borrower balances, installment due dates, and partial payments on paper or scattered spreadsheets leads to calculation errors and missed follow-ups.",
+      "This system keeps every customer account, payment schedule, and remaining balance organized in one dashboard that updates automatically whenever a payment is logged.",
+    ],
+    features: [
+      "Clear overview of active accounts, collections, and upcoming due dates.",
+      "Automatic balance updates for partial or full payments.",
+      "Structured customer records built for fast daily lookup.",
+    ],
+    stack: "SQL",
     images: [{ src: "/sf dashboard.png", alt: "SF Credit Management System dashboard" }],
   },
 ];
 
-const TOUCH_MEDIA_QUERY = "(hover: none), (pointer: coarse)";
-let hasPlayedInitialProjectsReveal = false;
+export default function Projects({ items }: { items: ProjectItem[] }) {
+  const [hoveredId, setHoveredId] = useState<ProjectId | null>(null);
+  const [activeId, setActiveId] = useState<ProjectId | null>(items[0]?.id ?? null);
 
-function subscribeTouchDevice(callback: () => void) {
-  const mq = window.matchMedia(TOUCH_MEDIA_QUERY);
-  mq.addEventListener("change", callback);
-  return () => mq.removeEventListener("change", callback);
-}
+  const previewRef = useRef<HTMLDivElement | null>(null);
+  const targetPos = useRef({ x: 0, y: 0 });
+  const currentPos = useRef({ x: 0, y: 0 });
+  const currentTilt = useRef(0);
+  const hasPosition = useRef(false);
 
-function getTouchDeviceSnapshot() {
-  return window.matchMedia(TOUCH_MEDIA_QUERY).matches;
-}
+  useEffect(() => {
+    let rafId = 0;
 
-function getTouchDeviceServerSnapshot() {
-  return false;
-}
+    const animate = () => {
+      const dx = targetPos.current.x - currentPos.current.x;
+      const dy = targetPos.current.y - currentPos.current.y;
 
-/**
-- Samples the primary accent color from an image by ignoring near-white,
-- near-black, and low-saturation gray background pixels, then returns
-- soft light-mode and deep dark-mode RGB tints.
- */
-function extractStageColors(
-  src: string
-): Promise<{ light: string; dark: string } | null> {
-  return new Promise((resolve) => {
-    const img = new window.Image();
-    img.crossOrigin = "anonymous";
-    img.src = src;
+      currentPos.current.x += dx * 0.14;
+      currentPos.current.y += dy * 0.14;
 
-    img.onload = () => {
-      try {
-        const canvas = document.createElement("canvas");
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return resolve(null);
+      const targetTilt = Math.max(-10, Math.min(10, dx * 0.16));
+      currentTilt.current += (targetTilt - currentTilt.current) * 0.15;
 
-        const size = 64;
-        canvas.width = size;
-        canvas.height = size;
-        ctx.drawImage(img, 0, 0, size, size);
-
-        const { data } = ctx.getImageData(0, 0, size, size);
-        let rTotal = 0;
-        let gTotal = 0;
-        let bTotal = 0;
-        let weightTotal = 0;
-
-        for (let i = 0; i < data.length; i += 4) {
-          const r = data[i];
-          const g = data[i + 1];
-          const b = data[i + 2];
-          const a = data[i + 3];
-          if (a < 128) continue;
-
-          const max = Math.max(r, g, b);
-          const min = Math.min(r, g, b);
-          const chroma = max - min;
-          const brightness = (r + g + b) / 3;
-
-          if (brightness > 240 || brightness < 20 || chroma < 24) continue;
-
-          const weight = chroma * chroma;
-          rTotal += r * weight;
-          gTotal += g * weight;
-          bTotal += b * weight;
-          weightTotal += weight;
-        }
-
-        if (weightTotal === 0) {
-          for (let i = 0; i < data.length; i += 4) {
-            rTotal += data[i];
-            gTotal += data[i + 1];
-            bTotal += data[i + 2];
-            weightTotal += 1;
-          }
-        }
-
-        const r = Math.round(rTotal / weightTotal);
-        const g = Math.round(gTotal / weightTotal);
-        const b = Math.round(bTotal / weightTotal);
-
-        const mix = (base: number, target: number, ratio: number) =>
-          Math.round(base * (1 - ratio) + target * ratio);
-
-        const light = `rgb(${mix(255, r, 0.16)}, ${mix(255, g, 0.16)}, ${mix(255, b, 0.16)})`;
-        const dark = `rgb(${mix(20, r, 0.18)}, ${mix(20, g, 0.18)}, ${mix(23, b, 0.18)})`;
-
-        resolve({ light, dark });
-      } catch {
-        resolve(null);
+      if (previewRef.current) {
+        previewRef.current.style.transform = `translate3d(${currentPos.current.x}px, ${currentPos.current.y}px, 0) translate(20px, -50%) rotate(${currentTilt.current.toFixed(2)}deg)`;
       }
+
+      rafId = requestAnimationFrame(animate);
     };
 
-    img.onerror = () => resolve(null);
-  });
-}
-
-export default function Projects() {
-  const [isInitialMount] = useState(() => !hasPlayedInitialProjectsReveal);
-  const [stageColors, setStageColors] = useState<
-    Partial<Record<ProjectId, { light: string; dark: string }>>
-  >({});
-  const [isDark, setIsDark] = useState(false);
-
-  // Mobile/touch scroll-active card tracking (SSR-safe, zero effect setState)
-  const isTouchDevice = useSyncExternalStore(
-    subscribeTouchDevice,
-    getTouchDeviceSnapshot,
-    getTouchDeviceServerSnapshot
-  );
-  const [inViewCards, setInViewCards] = useState<Partial<Record<ProjectId, boolean>>>({});
-  const cardRefs = useRef<Partial<Record<ProjectId, HTMLElement | null>>>({});
-
-  // Lightbox state
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [lightboxIndex, setLightboxIndex] = useState(0);
-  const [lightboxImages, setLightboxImages] = useState<
-    { src: string; alt: string }[]
-  >([]);
-
-  useEffect(() => {
-    hasPlayedInitialProjectsReveal = true;
+    rafId = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(rafId);
   }, []);
 
-  // Track active dark mode class on <html>
-  useEffect(() => {
-    const root = document.documentElement;
-    const syncTheme = () => setIsDark(root.classList.contains("dark"));
-    syncTheme();
-
-    const observer = new MutationObserver(syncTheme);
-    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
-    return () => observer.disconnect();
-  }, []);
-
-  // Expand cards automatically as they scroll into focus on touch/mobile viewports
-  useEffect(() => {
-    if (!isTouchDevice) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        setInViewCards((prev) => {
-          const next = { ...prev };
-          for (const entry of entries) {
-            const id = (entry.target as HTMLElement).dataset
-              .projectId as ProjectId;
-            if (id) next[id] = entry.isIntersecting;
-          }
-          return next;
-        });
-      },
-      {
-        rootMargin: "-28% 0px -28% 0px",
-        threshold: 0.15,
-      }
-    );
-
-    projects.forEach((p) => {
-      const el = cardRefs.current[p.id];
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, [isTouchDevice]);
-
-  // Extract primary color from each project's first screenshot
-  useEffect(() => {
-    let active = true;
-    projects.forEach(async (project) => {
-      const firstImg = project.images[0]?.src;
-      if (!firstImg) return;
-      const extracted = await extractStageColors(firstImg);
-      if (active && extracted) {
-        setStageColors((prev) => ({ ...prev, [project.id]: extracted }));
-      }
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  // Close lightbox on Escape, navigate with ArrowLeft / ArrowRight
-  useEffect(() => {
-    if (!lightboxOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightboxOpen(false);
-      if (e.key === "ArrowLeft" && lightboxImages.length > 1) {
-        setLightboxIndex(
-          (prev) => (prev - 1 + lightboxImages.length) % lightboxImages.length
-        );
-      }
-      if (e.key === "ArrowRight" && lightboxImages.length > 1) {
-        setLightboxIndex((prev) => (prev + 1) % lightboxImages.length);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [lightboxOpen, lightboxImages.length]);
-
-  const openLightbox = (images: { src: string; alt: string }[], index = 0) => {
-    if (images.length === 0) return;
-    setLightboxImages(images);
-    setLightboxIndex(index);
-    setLightboxOpen(true);
+  const handleMouseEnter = (
+    e: MouseEvent<HTMLDivElement>,
+    project: ProjectItem
+  ) => {
+    targetPos.current = { x: e.clientX, y: e.clientY };
+    if (!hasPosition.current || hoveredId === null) {
+      currentPos.current = { x: e.clientX, y: e.clientY };
+      hasPosition.current = true;
+    }
+    setHoveredId(project.id);
+    setActiveId(project.id);
   };
 
-  const closeLightbox = () => setLightboxOpen(false);
-
-  const prevImage = () => {
-    if (lightboxImages.length === 0) return;
-    setLightboxIndex(
-      (prev) => (prev - 1 + lightboxImages.length) % lightboxImages.length
-    );
+  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    targetPos.current = { x: e.clientX, y: e.clientY };
   };
 
-  const nextImage = () => {
-    if (lightboxImages.length === 0) return;
-    setLightboxIndex((prev) => (prev + 1) % lightboxImages.length);
-  };
+  const isOpen = hoveredId !== null;
 
   return (
     <>
-      <div className="flex w-full min-w-0 flex-col gap-12">
-        {projects.map((project, index) => {
-          const hasScreenshots = project.images.length > 0;
-          const CategoryIcon = categoryIcons[project.type];
-          const sampled = stageColors[project.id];
-          const dynamicBg = sampled
-            ? isDark
-              ? sampled.dark
-              : sampled.light
-            : undefined;
-          const isScrollExpanded = isTouchDevice && Boolean(inViewCards[project.id]);
-
-          const cardStage = (
-            <div
-              style={dynamicBg ? { backgroundColor: dynamicBg } : undefined}
-              className={`group relative flex w-full flex-col items-center overflow-hidden rounded-2xl ${project.stageBg} transition-colors duration-300 ${
-                hasScreenshots
-                  ? "h-85 sm:h-105 pt-12 sm:pt-14"
-                  : "h-60 sm:h-70 justify-center"
-              }`}
-            >
-              {/* Centered Category Lucide Badge — slides up & fades out on hover or mobile scroll */}
-              <div
-                className={`relative z-10 flex shrink-0 items-center justify-center transition-all duration-500 ease-out ${
-                  hasScreenshots
-                    ? isScrollExpanded
-                      ? "-translate-y-6 opacity-0"
-                      : "group-hover:-translate-y-6 group-hover:opacity-0"
-                    : "group-hover:scale-105"
-                }`}
-              >
-                <div
-                  aria-label={project.type}
-                  className="flex h-12 w-12 items-center justify-center rounded-xl bg-zinc-900 text-white shadow-sm dark:bg-zinc-100 dark:text-zinc-900"
-                >
-                  <CategoryIcon className="h-5 w-5" strokeWidth={1.8} />
-                </div>
-              </div>
-
-              {/* Preview Container — rises and expands to cover 100% of the stage on hover or mobile scroll */}
-              {hasScreenshots && (
-                <div
-                  className={`absolute inset-x-0 bottom-0 z-20 flex items-end justify-center transition-all duration-500 ease-out ${
-                    isScrollExpanded
-                      ? "h-full px-0"
-                      : "h-[56%] px-6 sm:px-12 group-hover:h-full group-hover:px-0"
-                  }`}
-                >
-                  {project.isMobile ? (
-                    /* Side-by-side mobile screens expanding to full box height */
-                    <div
-                      className={`flex h-full w-full items-end justify-center transition-all duration-500 ease-out ${
-                        isScrollExpanded
-                          ? "translate-y-0 gap-0"
-                          : "gap-3 sm:gap-5 translate-y-4 group-hover:translate-y-0 group-hover:gap-0"
-                      }`}
-                    >
-                      {project.images.map((screen, idx) => (
-                        <div
-                          key={screen.src}
-                          className={`relative h-full overflow-hidden bg-white dark:bg-zinc-950 shadow-2xl transition-all duration-500 ease-out ${
-                            isScrollExpanded
-                              ? "flex-1 w-auto rounded-none border-0"
-                              : "w-35 sm:w-45 rounded-t-2xl border-t-4 border-x-4 border-zinc-900/90 dark:border-zinc-700 group-hover:flex-1 group-hover:w-auto group-hover:rounded-none group-hover:border-0"
-                          } ${idx === 2 ? "hidden sm:block" : ""}`}
-                        >
-                          <Image
-                            src={screen.src}
-                            alt={screen.alt}
-                            width={400}
-                            height={800}
-                            className="h-full w-full object-cover object-top"
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    /* Wide desktop window expanding to cover the entire stage */
-                    <div
-                      className={`h-full w-full overflow-hidden bg-white dark:bg-zinc-950 shadow-2xl transition-all duration-500 ease-out ${
-                        isScrollExpanded
-                          ? "max-w-full translate-y-0 rounded-none border-0"
-                          : "max-w-2xl rounded-t-xl border-t border-x border-black/10 dark:border-white/10 translate-y-3 group-hover:max-w-full group-hover:translate-y-0 group-hover:rounded-none group-hover:border-0"
-                      }`}
-                    >
-                      <Image
-                        src={project.images[0].src}
-                        alt={project.images[0].alt}
-                        width={1280}
-                        height={800}
-                        className="h-full w-full object-cover object-top"
-                      />
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          );
+      <div
+        className="flex flex-col gap-7"
+        onMouseLeave={() => setHoveredId(null)}
+      >
+        {items.map((project) => {
+          const isDimmed = hoveredId !== null && hoveredId !== project.id;
+          const isLiveSite = Boolean(project.href);
+          const linkUrl = project.href ?? REPO_URLS[project.id];
 
           return (
-            <Reveal
+            <div
               key={project.id}
-              delay={
-                index === 0
-                  ? isInitialMount
-                    ? 100
-                    : 0
-                  : Math.min(index * 160, 320)
-              }
-              duration={index === 0 ? (isInitialMount ? 1250 : 650) : 800}
-              className="w-full min-w-0"
+              className="group relative w-full"
+              onMouseEnter={(e) => handleMouseEnter(e, project)}
+              onMouseMove={handleMouseMove}
             >
-              <article
-                data-project-id={project.id}
-                ref={(el) => {
-                  cardRefs.current[project.id] = el;
+              <a
+                href={linkUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onFocus={() => {
+                  setHoveredId(project.id);
+                  setActiveId(project.id);
                 }}
-                className="flex w-full min-w-0 flex-col"
+                onBlur={() => setHoveredId(null)}
+                className={`flex w-full items-center gap-3.5 px-3.5 text-left tracking-[-0.015em] focus:outline-none transition-all duration-300 ease-out ${
+                  isDimmed ? "opacity-40 blur-[2px]" : "opacity-100 blur-0"
+                }`}
               >
-                {/* Interactive Stage (opens lightbox if screenshots exist, or external URL if link-only) */}
-                {hasScreenshots ? (
-                  <button
-                    type="button"
-                    onClick={() => openLightbox(project.images, 0)}
-                    className="w-full text-left cursor-zoom-in focus:outline-none"
-                    aria-label={`Inspect ${project.label} screenshots`}
-                  >
-                    {cardStage}
-                  </button>
-                ) : (
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="w-full block focus:outline-none"
-                    aria-label={`Open ${project.label}`}
-                  >
-                    {cardStage}
-                  </a>
-                )}
-
-                {/* Metadata Footer below card (Title + Category/Link on top row, Description below) */}
-                <div className="mt-4 flex min-w-0 flex-col gap-1">
-                  <div className="flex items-center justify-between gap-4">
-                    {project.href ? (
-                      <a
-                        href={project.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="group/link inline-flex min-w-0 items-center gap-1 truncate text-lg font-medium text-zinc-900 dark:text-zinc-100 hover:underline underline-offset-4"
-                      >
-                        <span className="truncate">{project.label}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-zinc-400 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                      </a>
-                    ) : (
-                      <h3 className="truncate text-[18px] sm:text-[16px] font-medium text-zinc-900 dark:text-zinc-100">
-                        {project.label}
-                      </h3>
+                <ProjectLogo id={project.id} size="md" />
+                <div className="min-w-0 leading-[1.35] tracking-[-0.015em]">
+                  <div className="inline-flex items-center gap-1 text-[15px] font-bold tracking-[-0.015em] text-ink">
+                    <span>{project.label}</span>
+                    {isLiveSite && (
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
                     )}
-
-                    <span className="shrink-0 text-[16px] sm:text-[14px] font-normal text-zinc-400 dark:text-zinc-500">
-                      {project.type}
-                    </span>
                   </div>
-
-                  <p className="line-clamp-2 text-[18px] sm:text-[16px] text-zinc-500 dark:text-zinc-400">
-                    {project.description}
-                  </p>
+                  <div className="text-sm font-bold tracking-[-0.015em] text-muted">
+                    {project.subtitle}
+                  </div>
                 </div>
-              </article>
-            </Reveal>
+              </a>
+            </div>
           );
         })}
       </div>
 
-      {/* Lightbox Modal */}
-      {lightboxOpen && lightboxImages.length > 0 && (
+      {/* Fixed-size floating image with smooth follow, tilt, and crossfade */}
+      <div
+        ref={previewRef}
+        aria-hidden={!isOpen}
+        className="pointer-events-none fixed top-0 left-0 z-50 h-48 w-76 will-change-transform"
+      >
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
-          onClick={closeLightbox}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Project image lightbox"
+          className={`relative h-full w-full overflow-hidden rounded-xl shadow-[0_16px_40px_rgba(0,0,0,0.45)] transition-all duration-300 ease-out ${
+            isOpen
+              ? "visible scale-100 opacity-100"
+              : "invisible scale-95 opacity-0"
+          }`}
         >
-          <button
-            type="button"
-            onClick={closeLightbox}
-            className="absolute right-4 top-4 z-10 rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/20 cursor-pointer"
-            aria-label="Close lightbox"
-          >
-            <X className="h-5 w-5" />
-          </button>
+          {items.map((project) => {
+            const isActive = activeId === project.id;
+            const previewImage = project.images[0];
+            if (!previewImage) return null;
 
-          {lightboxImages.length > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  prevImage();
-                }}
-                className="absolute left-4 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/20 cursor-pointer"
-                aria-label="Previous image"
-              >
-                <ChevronLeft className="h-5 w-5" />
-              </button>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  nextImage();
-                }}
-                className="absolute right-4 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/20 cursor-pointer"
-                aria-label="Next image"
-              >
-                <NextChevron className="h-5 w-5" />
-              </button>
-            </>
-          )}
-
-          <div
-            className="flex max-h-[90vh] max-w-[90vw] flex-col items-center justify-center gap-3 overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <Image
-              src={lightboxImages[lightboxIndex].src}
-              alt={lightboxImages[lightboxIndex].alt}
-              width={1280}
-              height={800}
-              className="max-h-[84vh] max-w-[90vw] rounded-lg object-contain"
-            />
-            {lightboxImages.length > 1 && (
-              <span className="text-xs text-zinc-300">
-                {lightboxIndex + 1} / {lightboxImages.length}
-              </span>
-            )}
-          </div>
+            return (
+              <Image
+                key={project.id}
+                src={previewImage.src}
+                alt={previewImage.alt}
+                fill
+                sizes="304px"
+                className={`object-cover transition-opacity duration-300 ease-out ${
+                  isActive ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            );
+          })}
         </div>
-      )}
+      </div>
     </>
   );
 }

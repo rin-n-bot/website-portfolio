@@ -1,6 +1,17 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Geist, Geist_Pixel, Inter, Inter_Tight, Onest } from "next/font/google";
+import {
+  DM_Sans,
+  Geist,
+  Geist_Mono,
+  Geist_Pixel,
+  Inter,
+  Inter_Tight,
+  Libre_Baskerville,
+  Manrope,
+  Nunito,
+  Onest,
+} from "next/font/google";
 import CustomCursor from "@/components/CustomCursor";
 import ScrollProgress from "@/components/ScrollProgress";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -11,8 +22,18 @@ const geist = Geist({
   subsets: ["latin"],
 });
 
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
 const geistPixel = Geist_Pixel({
   variable: "--font-geist-pixel",
+  subsets: ["latin"],
+});
+
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
 });
 
@@ -31,6 +52,23 @@ const interTight = Inter_Tight({
   subsets: ["latin"],
 });
 
+const libreBaskerville = Libre_Baskerville({
+  variable: "--font-libre-baskerville",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
+});
+
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+});
+
+const nunito = Nunito({
+  variable: "--font-nunito",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: "Ahrone Ambasan",
   description: "Full-stack developer that loves converting ideas to a usable utility.",
@@ -45,7 +83,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geist.variable} ${geistPixel.variable} ${onest.variable} ${inter.variable} ${interTight.variable} h-full antialiased`}
+      className={`${geist.variable} ${geistMono.variable} ${geistPixel.variable} ${dmSans.variable} ${onest.variable} ${inter.variable} ${interTight.variable} ${libreBaskerville.variable} ${manrope.variable} ${nunito.variable} h-full antialiased`}
     >
       <head>
         <script

@@ -166,17 +166,7 @@ export default function ThemeToggle() {
     };
   }, [open]);
 
-  const applyTheme = (
-    e: React.MouseEvent<HTMLButtonElement>,
-    nextMode: ThemeMode
-  ) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
-
-    document.documentElement.style.setProperty("--origin-x", `${x}px`);
-    document.documentElement.style.setProperty("--origin-y", `${y}px`);
-
+  const applyTheme = (nextMode: ThemeMode) => {
     const { isDark, isMidnight, isPaper } = resolveThemeClasses(nextMode);
 
     const commit = () => {
@@ -199,8 +189,8 @@ export default function ThemeToggle() {
     }
   };
 
-  const handleSystem = (e: React.MouseEvent<HTMLButtonElement>) => {
-    applyTheme(e, "system");
+  const handleSystem = () => {
+    applyTheme("system");
   };
 
   const paletteAccentClass =
@@ -235,7 +225,7 @@ export default function ThemeToggle() {
                 role="menuitemradio"
                 aria-checked={isSelected}
                 tabIndex={open ? 0 : -1}
-                onClick={(e) => applyTheme(e, option.id)}
+                onClick={() => applyTheme(option.id)}
                 className={`flex w-full items-center justify-between rounded-xl px-2.5 py-1.5 text-left text-sm font-medium transition-colors cursor-pointer ${
                   isSelected
                     ? "bg-slate-100/90 text-zinc-900 paper:bg-[#ebe6da] paper:text-stone-900 dark:bg-zinc-800 dark:text-white midnight:bg-slate-800/80 midnight:text-slate-100"

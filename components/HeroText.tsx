@@ -1,57 +1,43 @@
-interface SocialLink {
-  name: string;
-  href: string;
+interface HeroTextProps {
+  onConnect: () => void;
 }
 
-const socialLinks: SocialLink[] = [
-  { name: "GitHub", href: "https://github.com/rin-n-bot" },
-  { name: "X", href: "https://x.com" },
-  { name: "Instagram", href: "https://www.instagram.com" },
-];
-
-export default function HeroText() {
+export default function HeroText({ onConnect }: HeroTextProps) {
   return (
-    <div className="mt-5 sm:mt-6 max-w-xl lg:max-w-none text-[18px] sm:text-[16px] font-normal tracking-normal text-zinc-500 paper:text-stone-600 dark:text-zinc-400">
+    <div className="mt-6 sm:mt-7 max-w-xl lg:max-w-none text-[18px] sm:text-[17px] leading-relaxed font-normal text-zinc-500 paper:text-stone-600 dark:text-zinc-400 midnight:text-slate-400">
       <p>
-        I&apos;m a Software Developer based{" "}
-        <br className="hidden lg:inline" />
-         in the Philippines.
+        Based in{" "}
+        <span className="font-medium text-zinc-800 paper:text-stone-900 dark:text-zinc-200 midnight:text-slate-100">
+          Davao City, Philippines
+        </span>
+        , building web and mobile apps for everyday use.
       </p>
 
-      <p className="mt-4 sm:mt-6">
-        I build apps, websites and softwares{" "}
-        <br className="hidden lg:inline" />
-        that solve real problems people{" "}
-        <br className="hidden lg:inline" />
-        are actually dealing with.
+      <p className="mt-4">
+        Every project is kept{" "}
+        <span className="font-normal text-zinc-500 paper:text-stone-900 dark:text-zinc-400 midnight:text-slate-100">
+          simple and lightweight
+        </span>
+        , with no unnecessary clutter.
       </p>
 
-      <p className="mt-4 sm:mt-6">
-        Tinkering with ideas until they feel{" "}
-        <br className="hidden lg:inline" />
-        simple and effortless is my thing.
+      <p className="mt-4">
+        Focusing on{" "}
+        <span className="font-medium text-zinc-800 paper:text-stone-900 dark:text-zinc-200 midnight:text-slate-100">
+          clean design and smooth performance
+        </span>{" "}
+        makes the product easy to use.
       </p>
 
-      <p className="mt-4 sm:mt-6">
-        You can find me on <br className="hidden lg:inline" />
-        {socialLinks.map((social, index) => {
-          const isLast = index === socialLinks.length - 1;
-          const isSecondToLast = index === socialLinks.length - 2;
-
-          return (
-            <span key={social.name}>
-              <a
-                href={social.href}
-                target="_blank"
-                rel="noreferrer"
-                className="font-medium text-zinc-800 paper:text-stone-900 underline-offset-4 hover:underline dark:text-zinc-200"
-              >
-                {social.name}
-              </a>
-              {isLast ? "." : isSecondToLast ? ", and " : ", "}
-            </span>
-          );
-        })}
+      <p className="mt-5">
+        If you&apos;re building something,{" "}
+        <button
+          type="button"
+          onClick={onConnect}
+          className="font-medium text-zinc-800 paper:text-stone-900 dark:text-zinc-200 midnight:text-slate-100 underline underline-offset-4 decoration-zinc-300 dark:decoration-zinc-700 hover:decoration-zinc-900 dark:hover:decoration-zinc-100 transition-colors cursor-pointer"
+        >
+          Let&apos;s talk.
+        </button>
       </p>
     </div>
   );
