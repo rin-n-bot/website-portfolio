@@ -120,11 +120,11 @@ function StackMarkSvg({
           cx="12"
           cy="12"
           r="9"
-          className="fill-neutral-700/80 dark:fill-neutral-200"
+          className="fill-[#e4e4e7] dark:fill-neutral-200 midnight:fill-neutral-200"
         />
         <path
           d="M9.2 15.6V8.4l6.4 8.6V8.4"
-          className="stroke-neutral-100 dark:stroke-neutral-900"
+          className="stroke-[#18181b] dark:stroke-neutral-900 midnight:stroke-neutral-900"
           strokeWidth="1.9"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -142,17 +142,17 @@ function StackMarkSvg({
           width="18"
           height="18"
           rx="3"
-          className="fill-neutral-600/75 dark:fill-neutral-300"
+          className="fill-[#e4e4e7] dark:fill-neutral-300 midnight:fill-neutral-300"
         />
         <path
           d="M6.8 11.2h5.2M9.4 11.2v6.6"
-          className="stroke-neutral-100 dark:stroke-neutral-900"
+          className="stroke-[#18181b] dark:stroke-neutral-900 midnight:stroke-neutral-900"
           strokeWidth="1.9"
           strokeLinecap="round"
         />
         <path
           d="M17.4 12.1c-.4-.5-1.1-.8-1.9-.8-1.2 0-2 .6-2 1.5 0 2.1 4.1 1.1 4.1 3.7 0 1-.9 1.7-2.2 1.7-1.1 0-1.9-.4-2.4-1.1"
-          className="stroke-neutral-100 dark:stroke-neutral-900"
+          className="stroke-[#18181b] dark:stroke-neutral-900 midnight:stroke-neutral-900"
           strokeWidth="1.8"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -169,18 +169,18 @@ function StackMarkSvg({
         width="18"
         height="18"
         rx="3"
-        className="fill-neutral-600/75 dark:fill-neutral-300"
+        className="fill-[#e4e4e7] dark:fill-neutral-300 midnight:fill-neutral-300"
       />
       <path
         d="M11.6 11.2v4.8c0 1.2-.7 1.9-1.8 1.9-.8 0-1.4-.4-1.7-1"
-        className="stroke-neutral-100 dark:stroke-neutral-900"
+        className="stroke-[#18181b] dark:stroke-neutral-900 midnight:stroke-neutral-900"
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
         d="M17.4 12.1c-.4-.5-1.1-.8-1.9-.8-1.2 0-2 .6-2 1.5 0 2.1 4.1 1.1 4.1 3.7 0 1-.9 1.7-2.2 1.7-1.1 0-1.9-.4-2.4-1.1"
-        className="stroke-neutral-100 dark:stroke-neutral-900"
+        className="stroke-[#18181b] dark:stroke-neutral-900 midnight:stroke-neutral-900"
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -191,22 +191,21 @@ function StackMarkSvg({
 
 function StackLogo({ item }: { item: StackItem }) {
   const tileClass =
-    "relative flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-neutral-500/15 dark:bg-neutral-500/20";
+    "relative flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-gradient-to-b from-[#38383d] via-[#222226] to-[#141417]";
 
-  const topShine = (
+  const topLight = (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-0 h-3 bg-gradient-to-b from-white/35 to-transparent dark:from-white/18"
+      className="pointer-events-none absolute inset-x-0 top-0 h-3 bg-gradient-to-b from-white/18 to-transparent"
     />
   );
 
-  const monoImgClass =
-    "relative h-4 w-4 object-contain brightness-0 opacity-65 dark:invert dark:opacity-85";
+  const monoImgClass = "relative h-4 w-4 object-contain brightness-0 invert";
 
   if (item.customSvg) {
     return (
       <span aria-hidden="true" className={tileClass}>
-        {topShine}
+        {topLight}
         <StackMarkSvg type={item.customSvg} />
       </span>
     );
@@ -216,7 +215,7 @@ function StackLogo({ item }: { item: StackItem }) {
 
   return (
     <span aria-hidden="true" className={tileClass}>
-      {topShine}
+      {topLight}
       <Image
         src={iconSrc}
         alt=""
@@ -248,7 +247,7 @@ export default function TechStacks() {
               className="grid grid-cols-1 gap-3 sm:grid-cols-[96px_1fr] sm:items-start sm:gap-5"
             >
               <div
-                className={`text-sm font-bold transition-colors duration-200 sm:pt-1.5 ${
+                className={`text-base font-bold transition-colors duration-200 sm:pt-1.5 ${
                   groupHasHover ? "text-ink" : "text-faint"
                 }`}
               >
@@ -272,7 +271,7 @@ export default function TechStacks() {
                           prev?.name === item.name ? null : item
                         )
                       }
-                      className={`inline-flex cursor-pointer items-center gap-2 text-sm font-bold tracking-[-0.015em] transition-all duration-200 ease-out focus:outline-none ${
+                      className={`inline-flex cursor-pointer items-center gap-2 text-[15px] font-bold tracking-[-0.015em] transition-all duration-200 ease-out focus:outline-none ${
                         isFocused ? "text-ink" : "text-mute hover:text-ink"
                       } ${isDimmed ? "opacity-30" : "opacity-100"}`}
                     >
@@ -292,7 +291,7 @@ export default function TechStacks() {
         {hovered ? (
           <p key={hovered.name} className="text-[15px] text-mute">
             <span className="text-[15px] text-ink">{hovered.name}</span>
-            <span className="text-[15px]mx-1.5 text-faint"> - </span>
+            <span className="mx-1.5 text-[15px] text-faint"> - </span>
             <span className="text-[15px] text-faint">{hovered.note}</span>
           </p>
         ) : (

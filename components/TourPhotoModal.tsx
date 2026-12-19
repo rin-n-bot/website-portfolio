@@ -102,7 +102,7 @@ function TourPhotoModalSheet({
         }`}
       >
         {/* Top grabber only (no X button) */}
-        <div className="flex shrink-0 items-center justify-center bg-ink/6 px-6 pt-3.5 pb-2.5 sm:px-10">
+        <div className="flex shrink-0 items-center justify-center bg-ink/6 px-6 pt-5 pb-4 sm:px-12 sm:pt-6 sm:pb-5">
           <span
             aria-hidden="true"
             className="h-1 w-10 rounded-full bg-ink/20"
@@ -110,22 +110,8 @@ function TourPhotoModalSheet({
         </div>
 
         {/* Scrollable sheet body */}
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-ink/6 px-5 pt-2 pb-16 sm:px-12 sm:pt-4 sm:pb-20">
-          <div className="mx-auto mb-6 flex w-full max-w-6xl flex-col leading-tight tracking-[-0.015em]">
-            <div className="truncate text-sm font-bold text-ink">
-              {slide.title ?? "Visits / Tour"}
-            </div>
-            <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs font-bold text-mute">
-              <span>{slide.subtitle ?? "Jairosoft & PLDT"}</span>
-              {slide.tag && (
-                <span className="rounded bg-ink/10 px-1.5 py-0.5 text-[10px] font-bold text-ink/80">
-                  {slide.tag}
-                </span>
-              )}
-            </div>
-          </div>
-
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-ink/6 px-7 pt-3 pb-20 sm:px-16 sm:pt-5 sm:pb-24">
+          <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
             {images.map((imgSrc, idx) => (
               <div
                 key={`${imgSrc}-${idx}`}

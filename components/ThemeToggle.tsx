@@ -100,7 +100,11 @@ function resolveThemeClasses(mode: ThemeMode): {
   return { isDark: mode === "dark", isMidnight: false, isPaper: false };
 }
 
-export default function ThemeToggle() {
+export default function ThemeToggle({
+  placement = "side",
+}: {
+  placement?: "side" | "top";
+}) {
   const [mode, setMode] = useState<ThemeMode>("system");
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -193,26 +197,25 @@ export default function ThemeToggle() {
     applyTheme("system");
   };
 
-  const paletteAccentClass =
-    mode === "paper"
-      ? "text-[#ea580c]"
-      : mode === "midnight"
-        ? "text-[#38bdf8]"
-        : open
-          ? "text-[#00b2ff] paper:text-[#ea580c] midnight:text-[#38bdf8]"
-          : "text-gray-500 paper:text-stone-500 dark:text-gray-400";
-
   return (
     <div ref={containerRef} className="relative z-40 flex items-center gap-1.5 pr-3">
-      {/* Borderless Side Floating Theme Modal with Theme-Adaptive Bottom Shadow */}
+      {/* Borderless Floating Theme Modal with Theme-Adaptive Bottom Shadow */}
       <div
         role="menu"
         aria-label="Select theme"
         aria-hidden={!open}
-        className={`absolute right-full -top-1 mr-2.5 z-50 w-48 origin-top-right rounded-2xl bg-white/95 p-1.5 backdrop-blur-md transition-all duration-200 ease-out shadow-[0_14px_28px_-6px_rgba(37,99,235,0.14),0_6px_14px_-4px_rgba(15,23,42,0.08)] paper:bg-[#faf7f0]/95 paper:shadow-[0_14px_28px_-6px_rgba(234,88,12,0.16),0_6px_14px_-4px_rgba(120,53,15,0.1)] dark:bg-zinc-900/95 dark:shadow-[0_16px_32px_-6px_rgba(0,0,0,0.9),0_8px_20px_-6px_rgba(0,178,255,0.18)] midnight:bg-[#0f172a]/95 midnight:shadow-[0_16px_32px_-6px_rgba(2,6,23,0.92),0_8px_20px_-6px_rgba(56,189,248,0.22)] ${
-          open
-            ? "pointer-events-auto scale-100 translate-x-0 opacity-100"
-            : "pointer-events-none scale-95 translate-x-1.5 opacity-0"
+        className={`absolute z-50 w-48 rounded-2xl bg-white/95 p-1.5 backdrop-blur-md transition-all duration-200 ease-out shadow-[0_14px_28px_-6px_rgba(37,99,235,0.14),0_6px_14px_-4px_rgba(15,23,42,0.08)] paper:bg-[#faf7f0]/95 paper:shadow-[0_14px_28px_-6px_rgba(234,88,12,0.16),0_6px_14px_-4px_rgba(120,53,15,0.1)] dark:bg-zinc-900/95 dark:shadow-[0_16px_32px_-6px_rgba(0,0,0,0.9),0_8px_20px_-6px_rgba(0,178,255,0.18)] midnight:bg-[#0f172a]/95 midnight:shadow-[0_16px_32px_-6px_rgba(2,6,23,0.92),0_8px_20px_-6px_rgba(56,189,248,0.22)] ${
+          placement === "top"
+            ? `right-0 bottom-full mb-3 origin-bottom-right ${
+                open
+                  ? "pointer-events-auto scale-100 translate-y-0 opacity-100"
+                  : "pointer-events-none scale-95 translate-y-1.5 opacity-0"
+              }`
+            : `right-full -top-1 mr-2.5 origin-top-right ${
+                open
+                  ? "pointer-events-auto scale-100 translate-x-0 opacity-100"
+                  : "pointer-events-none scale-95 translate-x-1.5 opacity-0"
+              }`
         }`}
       >
         <div className="flex flex-col gap-0.5">
@@ -267,15 +270,17 @@ export default function ThemeToggle() {
         <Monitor className="h-4.5 w-4.5" />
       </button>
 
-      {/* Palette Button (Opens Side Floating Modal) */}
+      {/* Palette Button (Opens Floating Theme Modal) */}
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        title="Choose theme"
+        title={open ? undefined : "Choose theme"}
         aria-label="Choose theme"
         aria-expanded={open}
         aria-haspopup="menu"
-        className={`relative flex h-6 w-6 items-center justify-center rounded-lg transition-colors cursor-pointer hover:text-[#00b2ff] paper:hover:text-[#ea580c] midnight:hover:text-[#38bdf8] ${paletteAccentClass}`}
+        className={`relative flex h-6 w-6 items-center justify-center rounded-lg transition-colors cursor-pointer ${
+          open ? "text-ink" : "text-faint hover:text-ink"
+        }`}
       >
         <span
           key={`icon-${mode}`}

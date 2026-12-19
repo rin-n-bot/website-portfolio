@@ -1134,6 +1134,11 @@ function ServicesVisualShowcase() {
           <h3 className="text-base font-bold tracking-[-0.02em] text-ink">
             How I work
           </h3>
+          <p className="text-base font-bold leading-[1.65] tracking-[-0.015em] text-mute">
+            Every project moves in clear stages. I define the scope upfront, check
+            in often as screens and features come together, wrap up with a tested
+            and ready-to-use.
+          </p>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             {PROCESS_STEPS.map((item) => (
               <div key={item.step} className="space-y-1">
@@ -1211,7 +1216,7 @@ function JourneySection() {
   return (
     <section className="space-y-14">
       <Reveal delay={60} duration={850}>
-        <header className="space-y-1.5">
+        <header className="space-y-6">
           <h2 className="text-base font-bold tracking-[-0.02em] text-ink">
             Journey
           </h2>
@@ -1366,13 +1371,13 @@ function TabViewContent({
       {activeTab === "services" && (
         <section className="space-y-14">
           <Reveal delay={60} duration={850}>
-            <div className="space-y-1.5">
+            <div className="space-y-6">
               <h2 className="text-base font-bold tracking-[-0.02em] text-ink">
                 Services
               </h2>
               <p className="text-base font-bold leading-[1.65] tracking-[-0.015em] text-mute">
-                Practical web apps, mobile builds, and clean interfaces focused
-                on clarity and smooth performance.
+                Here&apos;s what I offer, practical web apps, mobile builds, and
+                clean interfaces focused on clarity and smooth performance.
               </p>
             </div>
           </Reveal>
@@ -1385,7 +1390,7 @@ function TabViewContent({
       {activeTab === "skills" && (
         <section className="space-y-14">
           <Reveal delay={60} duration={850}>
-            <div className="space-y-1.5">
+            <div className="space-y-6">
               <h2 className="text-base font-bold tracking-[-0.02em] text-ink">
                 Skills
               </h2>
@@ -1423,10 +1428,14 @@ export default function PortfolioShell() {
     setActiveSideTab(tab);
   };
 
+  const toggleOverrideClass =
+    "[&>div]:!gap-3 [&>div]:!pr-0 [&>div>button]:!h-7 [&>div>button]:!w-7 [&>div>button]:!text-faint [&>div>button:hover]:!text-ink [&>div>button[aria-pressed='true']]:!text-ink [&>div>button_svg]:!h-5 [&>div>button_svg]:!w-5 [&>div>button_svg]:!transition-colors [&>div>button_svg]:!duration-200 [&>div>button:hover_svg]:!text-ink";
+
   return (
     <>
-      <div className="fixed top-6 right-6 z-40 flex items-center gap-12">
-        <nav aria-label="Section switcher" className="hidden sm:block">
+      {/* Desktop top-right section switcher + theme toggle */}
+      <div className="fixed top-6 right-6 z-40 hidden sm:flex items-center gap-12">
+        <nav aria-label="Section switcher">
           <div className="flex items-center gap-4 tracking-[-0.015em]">
             {SIDE_TABS.map((tab) => {
               const Icon = tab.icon;
@@ -1450,12 +1459,13 @@ export default function PortfolioShell() {
           </div>
         </nav>
 
-        <div className="[&>div]:!gap-4 [&>div]:!pr-0 [&>div>button]:!h-7 [&>div>button]:!w-7 [&>div>button]:!text-faint [&>div>button:hover]:!text-ink [&>div>button[aria-pressed='true']]:!text-ink [&>div>button_svg]:!h-5 [&>div>button_svg]:!w-5 [&>div>button_svg]:!transition-colors [&>div>button_svg]:!duration-200 [&>div>button:hover_svg]:!text-ink">
+        <div className={toggleOverrideClass}>
           <ThemeToggle />
         </div>
       </div>
 
-      <div className="mx-auto flex w-full max-w-156 flex-col items-center px-6 pt-16 sm:pt-24 pb-20">
+      {/* Added pb-28 on mobile so content & footer clear the floating bottom bar */}
+      <div className="mx-auto flex w-full max-w-156 flex-col items-center px-6 pt-16 sm:pt-24 pb-28 sm:pb-20">
         <main className="w-full text-[15px] leading-[1.55] tracking-[-0.015em] font-medium text-mute text-pretty antialiased">
           {activeSideTab !== "home" ? (
             <TabViewContent
@@ -1602,34 +1612,41 @@ export default function PortfolioShell() {
             </>
           )}
         </main>
+      </div>
 
-        {/* Mobile/tablet section switcher below content */}
-        <aside
-          aria-label="Section switcher"
-          className="mt-10 flex w-full justify-start sm:hidden"
-        >
-          <div className="flex flex-row gap-4 tracking-[-0.015em]">
-            {SIDE_TABS.map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeSideTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => handleSelectTab(tab.id)}
-                  title={tab.label}
-                  aria-label={tab.label}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`flex h-7 w-7 cursor-pointer items-center justify-center transition-colors duration-200 hover:text-ink focus:outline-none ${
-                    isActive ? "text-ink" : "text-faint"
-                  }`}
-                >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </button>
-              );
-            })}
+      {/* Mobile floating bottom bar (tabs + theme toggle, safe-area aware) */}
+      <div className="fixed inset-x-0 bottom-4 z-40 flex justify-center px-4 pb-[env(safe-area-inset-bottom)] sm:hidden pointer-events-none">
+        <div className="pointer-events-auto flex items-center gap-4 rounded-full border border-ink/10 bg-page/85 px-4 py-2 shadow-[0_12px_32px_rgba(0,0,0,0.16)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.55)] backdrop-blur-md">
+          <nav aria-label="Section switcher">
+            <div className="flex items-center gap-3 tracking-[-0.015em]">
+              {SIDE_TABS.map((tab) => {
+                const Icon = tab.icon;
+                const isActive = activeSideTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => handleSelectTab(tab.id)}
+                    title={tab.label}
+                    aria-label={tab.label}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`flex h-7 w-7 cursor-pointer items-center justify-center transition-colors duration-200 hover:text-ink focus:outline-none ${
+                      isActive ? "text-ink" : "text-faint"
+                    }`}
+                  >
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                );
+              })}
+            </div>
+          </nav>
+
+          <span aria-hidden="true" className="h-4 w-px bg-ink/15" />
+
+          <div className={toggleOverrideClass}>
+            <ThemeToggle placement="top" />
           </div>
-        </aside>
+        </div>
       </div>
 
       <ContactModal
