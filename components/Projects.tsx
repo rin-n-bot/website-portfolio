@@ -198,7 +198,7 @@ export function ProjectHoverModal({ project }: { project: ProjectItem }) {
       role="tooltip"
       className="pointer-events-none invisible fixed-none absolute bottom-full left-1/2 z-50 -translate-x-1/2 pb-3 opacity-0 transition-all duration-200 ease-out group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
     >
-      <div className="relative h-48 w-76 translate-y-1.5 scale-95 overflow-hidden rounded-xl shadow-[0_16px_40px_rgba(0,0,0,0.45)] transition-transform duration-200 ease-out group-hover:translate-y-0 group-hover:scale-100 group-focus-within:translate-y-0 group-focus-within:scale-100">
+      <div className="relative h-48 w-76 translate-y-1.5 scale-95 overflow-hidden rounded-xl shadow-[0_8px_20px_rgba(0,0,0,0.12)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.45)] transition-transform duration-200 ease-out group-hover:translate-y-0 group-hover:scale-100 group-focus-within:translate-y-0 group-focus-within:scale-100">
         <Image
           src={previewImage.src}
           alt={previewImage.alt}
@@ -229,7 +229,7 @@ export const projects: ProjectItem[] = [
       "Task board organized by overdue, due today, upcoming, and completed.",
     ],
     stack: "PHP, MySQL, JavaScript, CSS",
-    images: [{ src: "/tfmu.png", alt: "TaskFlow team task manager dashboard" }],
+    images: [{ src: "/Untitled.png", alt: "TaskFlow team task manager dashboard" }],
   },
   {
     id: "crossrent",
@@ -248,7 +248,7 @@ export const projects: ProjectItem[] = [
     ],
     stack: "React Native, Expo, TypeScript, Firebase",
     images: [
-      { src: "/cross rent dash.png", alt: "CrossRent dashboard" },
+      { src: "/cr frame.jpeg", alt: "CrossRent dashboard" },
       { src: "/cross rent msg.png", alt: "CrossRent messages" },
       { src: "/cross rent transc.png", alt: "CrossRent transactions" },
     ],
@@ -269,7 +269,7 @@ export const projects: ProjectItem[] = [
       "Live standings and rating updates without heavy page loads.",
     ],
     stack: "Next.js, TypeScript, Tailwind CSS",
-    images: [{ src: "/worldchesslb.png", alt: "World Chess Leaderboard preview" }],
+    images: [{ src: "/wc.png", alt: "World Chess Leaderboard preview" }],
   },
   {
     id: "sf-credit",
@@ -287,7 +287,7 @@ export const projects: ProjectItem[] = [
       "Structured customer records built for fast daily lookup.",
     ],
     stack: "SQL",
-    images: [{ src: "/sf dashboard.png", alt: "SF Credit Management System dashboard" }],
+    images: [{ src: "/sfdash.jpeg", alt: "SF Credit Management System dashboard" }],
   },
 ];
 
@@ -371,7 +371,7 @@ export default function Projects({ items }: { items: ProjectItem[] }) {
                   setActiveId(project.id);
                 }}
                 onBlur={() => setHoveredId(null)}
-                className={`flex w-full items-center gap-3.5 px-3.5 text-left tracking-[-0.015em] focus:outline-none transition-all duration-300 ease-out ${
+                className={`flex w-full items-center gap-3.5 text-left tracking-[-0.015em] focus:outline-none transition-all duration-300 ease-out ${
                   isDimmed ? "opacity-40 blur-[2px]" : "opacity-100 blur-0"
                 }`}
               >
@@ -382,9 +382,6 @@ export default function Projects({ items }: { items: ProjectItem[] }) {
                     {isLiveSite && (
                       <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
                     )}
-                  </div>
-                  <div className="text-sm font-bold tracking-[-0.015em] text-muted">
-                    {project.subtitle}
                   </div>
                 </div>
               </a>
@@ -400,7 +397,7 @@ export default function Projects({ items }: { items: ProjectItem[] }) {
         className="pointer-events-none fixed top-0 left-0 z-50 h-48 w-76 will-change-transform"
       >
         <div
-          className={`relative h-full w-full overflow-hidden rounded-xl shadow-[0_16px_40px_rgba(0,0,0,0.45)] transition-all duration-300 ease-out ${
+          className={`relative h-full w-full overflow-hidden rounded-xl shadow-[0_8px_20px_rgba(0,0,0,0.12)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.45)] transition-all duration-300 ease-out ${
             isOpen
               ? "visible scale-100 opacity-100"
               : "invisible scale-95 opacity-0"

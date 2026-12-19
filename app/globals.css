@@ -32,7 +32,7 @@ html.dark {
   --mute: #727272;
   --muted: #5c5c5c;
   --faint: #383838;
-  --page: #000000;
+  --page: #0d0d0d;
 
   --background: var(--page);
   --foreground: var(--ink);

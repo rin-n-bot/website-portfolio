@@ -290,13 +290,13 @@ export default function TechStacks() {
       {/* Subtle status line at the bottom */}
       <div className="mt-10 flex min-h-5 items-center text-[13px] font-bold tracking-[-0.015em]">
         {hovered ? (
-          <p key={hovered.name} className="text-mute">
-            <span className="text-ink">{hovered.name}</span>
-            <span className="mx-1.5 text-faint">&mdash;</span>
-            <span className="text-faint">{hovered.note}</span>
+          <p key={hovered.name} className="text-[15px] text-mute">
+            <span className="text-[15px] text-ink">{hovered.name}</span>
+            <span className="text-[15px]mx-1.5 text-faint"> - </span>
+            <span className="text-[15px] text-faint">{hovered.note}</span>
           </p>
         ) : (
-          <p className="text-faint">Hover a tool to see how I use it.</p>
+          <p className="text-[15px] text-faint">Hover a tool to see how I use it.</p>
         )}
       </div>
     </div>

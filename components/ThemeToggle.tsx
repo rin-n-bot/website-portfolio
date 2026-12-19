@@ -260,10 +260,8 @@ export default function ThemeToggle() {
         title="Use device theme"
         aria-label="Use device theme"
         aria-pressed={mode === "system"}
-        className={`relative flex h-6 w-6 items-center justify-center rounded-lg transition-colors cursor-pointer hover:text-[#00b2ff] paper:hover:text-[#ea580c] midnight:hover:text-[#38bdf8] ${
-          mode === "system"
-            ? "text-[#00b2ff] paper:text-[#ea580c] midnight:text-[#38bdf8]"
-            : "text-gray-500 paper:text-stone-500 dark:text-gray-400"
+        className={`relative flex h-6 w-6 items-center justify-center rounded-lg transition-colors cursor-pointer ${
+          mode === "system" ? "text-ink" : "text-faint hover:text-ink"
         }`}
       >
         <Monitor className="h-4.5 w-4.5" />

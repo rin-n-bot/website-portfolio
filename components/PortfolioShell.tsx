@@ -1,7 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowLeft, Check, Mail, Send, X } from "lucide-react";
+import {
+  ArrowLeft,
+  BookOpen,
+  Briefcase,
+  Check,
+  ChevronDown,
+  Home,
+  Layers,
+  Mail,
+  X,
+  type LucideIcon,
+} from "lucide-react";
+import { Send } from "jiggicons-react";
 import Projects, {
   ProjectHoverModal,
   ProjectLogo,
@@ -15,16 +27,20 @@ import Reveal from "@/components/Reveal";
 import TechStacks from "@/components/TechStacks";
 import GlyphTumbler from "@/components/GlyphTumbler";
 
-const CONTACT_EMAIL = "your-email@gmail.com";
+const CONTACT_EMAIL = "rinnmntzk@gmail.com";
 
 type SideTabId = "home" | "services" | "journey" | "skills";
 type ServiceId = "web" | "mobile" | "ui";
 
-const SIDE_TABS: { id: SideTabId; label: string }[] = [
-  { id: "home", label: "Home" },
-  { id: "services", label: "Services" },
-  { id: "journey", label: "Journey" },
-  { id: "skills", label: "Skills" },
+const SIDE_TABS: {
+  id: SideTabId;
+  label: string;
+  icon: LucideIcon;
+}[] = [
+  { id: "home", label: "Home", icon: Home },
+  { id: "services", label: "Services", icon: Briefcase },
+  { id: "journey", label: "Journey", icon: BookOpen },
+  { id: "skills", label: "Skills", icon: Layers },
 ];
 
 interface ServiceSpec {
@@ -76,6 +92,42 @@ const PROCESS_STEPS: ProcessStep[] = [
   },
 ];
 
+interface EducationEntry {
+  school: string;
+  period: string;
+  note: string;
+}
+
+const EDUCATION_ITEMS: EducationEntry[] = [
+  {
+    school: "Holy Cross of Davao College",
+    period: "2024 - Present",
+    note: "I'm currently pursuing a Bachelor of Science in Information Technology, picking up useful skills along the way.",
+  },
+];
+
+interface JournalEntry {
+  company: string;
+  year: string;
+  role: string;
+  note: string;
+}
+
+const TOUR_JOURNAL: JournalEntry[] = [
+  {
+    company: "Jairosoft",
+    year: "2026",
+    role: "Software engineering team visit",
+    note: "They walked us through their day-to-day workflow, how tasks move, and how code gets reviewed, what stood out most was how a remote team still pulls off real teamwork and steady shipping without meeting each other in person.",
+  },
+  {
+    company: "PLDT",
+    year: "2026",
+    role: "Telecom & network operations visit",
+    note: "We got a closer look at how a data center is physically and operationally secured, how teams run daily checks behind the scenes, and the layers of redundancy that keep everyday connectivity up.",
+  },
+];
+
 interface FaqItem {
   question: string;
   tag: string;
@@ -84,28 +136,34 @@ interface FaqItem {
 
 const FAQ_ITEMS: FaqItem[] = [
   {
-    question: "How do we start?",
-    tag: "Intake",
+    question: "What am I usually up to when I'm offline?",
+    tag: "Offline",
     answer:
-      "Share a quick summary of what you want to build, who will use it, and your target date. From there we agree on simple steps before any heavy work begins.",
+      "Exploring new things, tools and modern practices, also doing chores and errands, or even watching anime and playing games like Dota 2. I like staying curious without being glued to a code editor all day.",
   },
   {
-    question: "What does a typical handoff include?",
-    tag: "Delivery",
+    question: "What matters to me when building?",
+    tag: "Style",
     answer:
-      "You get organized files, clear setup instructions, and a short walkthrough so your team can run it on their own. Nothing is left tied up in guesswork.",
+      "UX-driven decisions, making the product easy to use with minimal UI and fast performance so nothing gets in the user's way, while keeping solid security baked in from the start.",
   },
   {
-    question: "Can you step into an existing repo and finish features?",
-    tag: "Codebase",
+    question: "Solo or team?",
+    tag: "Workflow",
     answer:
-      "Yes. If a project is halfway done, I can pick up where it left off, clean up rough screens, and finish the missing everyday actions without rebuilding everything.",
+      "Either works. Solo lets me focus deeply on the details, while small teams are great when everyone has a clear role.",
   },
   {
-    question: "How are updates handled?",
-    tag: "Process",
+    question: "How do we usually stay in touch during a project?",
+    tag: "Updates",
     answer:
-      "I send short progress updates with live links or screenshots as screens take shape. That way we can adjust wording, layout, or flow early.",
+      "We can keep things simple over email or X. I'll send quick check-ins with screenshots or a preview link as things come together, no long meetings or unnecessary back and forth unless needed.",
+  },
+  {
+    question: "How does pricing work?",
+    tag: "Pricing",
+    answer:
+      "It depends on what you need and how big the project is. Tell me what you're aiming for and your budget, and we can agree on something fair upfront. I'd rather tell you plainly what fits your budget or if something isn't worth building yet, than sell you on things you don't actually need.",
   },
 ];
 
@@ -133,10 +191,10 @@ const TOUR_SLIDES: string[] = [
 
 const GREEN_LEVELS: Record<number, string> = {
   0: "bg-ink/8",
-  1: "bg-[#0e4429]",
-  2: "bg-[#006d32]",
-  3: "bg-[#26a641]",
-  4: "bg-[#39d353]",
+  1: "bg-[#bbf7d0] dark:bg-[#165b33]",
+  2: "bg-[#86efac] dark:bg-[#1b8a46]",
+  3: "bg-[#4ade80] dark:bg-[#26a641]",
+  4: "bg-[#22c55e] dark:bg-[#39d353]",
 };
 
 function FaqSection({ onAskDirectly }: { onAskDirectly: () => void }) {
@@ -209,7 +267,7 @@ function FaqSection({ onAskDirectly }: { onAskDirectly: () => void }) {
       <div
         ref={listRef}
         onMouseLeave={() => setHoveredIdx(null)}
-        className="relative flex flex-col gap-1.5"
+        className="relative -mx-3.5 flex flex-col gap-1.5"
       >
         {/* Height tracks the row directly; transform glides between rows */}
         <div
@@ -243,9 +301,17 @@ function FaqSection({ onAskDirectly }: { onAskDirectly: () => void }) {
                 onClick={() => toggleIdx(idx)}
                 onFocus={() => setHoveredIdx(idx)}
                 onBlur={() => setHoveredIdx(null)}
-                className="flex w-full cursor-pointer items-center justify-between gap-4 px-3.5 py-3 text-left text-[15px] font-bold leading-[1.55] tracking-[-0.015em] text-ink focus:outline-none"
+                className="flex w-full cursor-pointer items-center justify-start px-3.5 py-3 text-left text-[15px] font-bold leading-[1.55] tracking-[-0.015em] text-ink focus:outline-none"
               >
-                <span>{item.question}</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span>{item.question}</span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`h-3.5 w-3.5 shrink-0 text-mute transition-transform duration-200 ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </span>
               </button>
 
               <div
@@ -256,7 +322,7 @@ function FaqSection({ onAskDirectly }: { onAskDirectly: () => void }) {
                 }`}
               >
                 <div className="overflow-hidden">
-                  <p className="px-3.5 pb-3.5 text-sm font-bold leading-[1.6] text-mute">
+                  <p className="px-3.5 pb-3.5 text-sm font-bold leading-[1.65] tracking-[-0.015em] text-mute">
                     {item.answer}
                   </p>
                 </div>
@@ -266,14 +332,14 @@ function FaqSection({ onAskDirectly }: { onAskDirectly: () => void }) {
         })}
       </div>
 
-      <p className="pt-2 text-base font-bold tracking-[-0.015em] text-mute">
+      <p className="pt-2 text-base font-bold leading-[1.65] tracking-[-0.015em] text-mute">
         Something specific on your mind?{" "}
         <button
           type="button"
           onClick={onAskDirectly}
           className="cursor-pointer text-base font-bold tracking-[-0.015em] text-ink underline decoration-mute/50 underline-offset-4 transition-colors hover:decoration-ink"
         >
-          Ask me directly.
+          You can ask me.
         </button>
       </p>
     </section>
@@ -544,18 +610,18 @@ function XHoverCard() {
       role="tooltip"
       className="pointer-events-none invisible absolute bottom-full left-1/2 z-50 w-72 -translate-x-1/2 pb-3 opacity-0 transition-all duration-200 ease-out group-hover:visible group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:opacity-100"
     >
-      <div className="translate-y-1.5 overflow-hidden rounded-2xl bg-page shadow-[0_16px_40px_rgba(0,0,0,0.45)] transition-transform duration-200 ease-out group-hover:translate-y-0 group-focus-within:translate-y-0">
-        <div className="flex items-stretch bg-ink/8">
+      <div className="translate-y-1.5 overflow-hidden rounded-2xl bg-page shadow-[0_8px_20px_rgba(0,0,0,0.12)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.45)] transition-transform duration-200 ease-out group-hover:translate-y-0 group-focus-within:translate-y-0">
+        <div className="flex items-stretch bg-ink/6">
           <div className="relative w-24 shrink-0 overflow-hidden">
             <img
-              src="https://github.com/rin-n-bot.png"
+              src="ahrone.png"
               alt="Ahrone Ambasan"
               className="h-full w-full object-cover [mask-image:linear-gradient(to_right,black_55%,transparent_100%)]"
             />
             <svg
               viewBox="0 0 24 24"
               aria-hidden="true"
-              className="absolute bottom-2.5 left-2.5 h-3.5 w-3.5 text-ink"
+              className="absolute bottom-2.5 left-2.5 h-3.5 w-3.5 text-black"
               fill="currentColor"
             >
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -573,12 +639,17 @@ function XHoverCard() {
               </div>
 
               <div className="mt-2.5 space-y-0.5 text-[13px] font-bold leading-[1.4] tracking-[-0.015em]">
-                <div className="text-ink/90 tracking-[-0.015em]">
+                <div className="text-ink tracking-[-0.015em]">
                   wanna build something?
                 </div>
-                <div className="text-[#1d9bf0] tracking-[-0.015em]">
+                <a
+                  href="https://github.com/rin-n-bot"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block text-[#1d9bf0] tracking-[-0.015em] hover:underline"
+                >
                   github.com/rin-n-bot
-                </div>
+                </a>
               </div>
             </div>
 
@@ -688,8 +759,8 @@ function GitHubHoverCard() {
       role="tooltip"
       className="pointer-events-none invisible absolute bottom-full left-1/2 z-50 w-76 -translate-x-1/2 pb-3 opacity-0 transition-all duration-200 ease-out group-hover:visible group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:opacity-100"
     >
-      <div className="translate-y-1.5 overflow-hidden rounded-2xl bg-page shadow-[0_16px_40px_rgba(0,0,0,0.45)] transition-transform duration-200 ease-out group-hover:translate-y-0 group-focus-within:translate-y-0">
-        <div className="bg-ink/8 p-3.5">
+      <div className="translate-y-1.5 overflow-hidden rounded-2xl bg-page shadow-[0_8px_20px_rgba(0,0,0,0.12)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.45)] transition-transform duration-200 ease-out group-hover:translate-y-0 group-focus-within:translate-y-0">
+        <div className="bg-ink/6 p-3.5">
           <div className="grid w-full grid-flow-col auto-cols-fr gap-1 [mask-image:linear-gradient(to_right,transparent_0%,black_20%)]">
             {visibleWeeks.map((week, wIdx) => (
               <div key={wIdx} className="grid grid-rows-7 gap-1">
@@ -749,7 +820,7 @@ function InlineProjectPill({ project }: { project: ProjectItem }) {
         href={REPO_URLS[project.id]}
         target="_blank"
         rel="noreferrer"
-        className="mx-0.5 inline-flex items-center gap-1.5 rounded-full bg-ink/8 px-2 py-0.5 text-sm font-bold tracking-[-0.015em] text-ink transition-colors hover:bg-ink/14"
+        className=" inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-sm font-bold tracking-[-0.015em] text-ink transition-colors"
       >
         <ProjectLogo id={project.id} size="sm" />
         <span className="tracking-[-0.015em]">{project.label}</span>
@@ -843,21 +914,21 @@ function ContactModal({
       aria-labelledby="contact-modal-title"
       aria-hidden={!open}
       onClick={handleResetAndClose}
-      className={`fixed inset-0 z-50 flex items-center justify-center px-6 py-10 transition-opacity duration-300 ease-out ${
+      className={`fixed inset-0 z-50 flex items-center justify-center px-6 py-10 transition-all duration-300 ease-out ${
         open && visible
-          ? "bg-page/90 opacity-100"
-          : "bg-page/0 opacity-0 pointer-events-none invisible"
+          ? "bg-black/40 dark:bg-black/60 backdrop-blur-[2px] opacity-100"
+          : "bg-black/0 backdrop-blur-none opacity-0 pointer-events-none invisible"
       }`}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`w-full max-w-115 overflow-hidden rounded-2xl bg-page shadow-[0_24px_64px_rgba(0,0,0,0.45)] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`w-full max-w-115 overflow-hidden rounded-2xl bg-page shadow-[0_12px_28px_rgba(0,0,0,0.14)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.45)] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           open && visible
             ? "translate-y-0 scale-100 opacity-100"
             : "translate-y-2 scale-[0.985] opacity-0"
         }`}
       >
-        <div className="bg-ink/8 p-6 tracking-[-0.015em]">
+        <div className="bg-ink/6 p-6 tracking-[-0.015em]">
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-0.5">
               <h2
@@ -887,11 +958,11 @@ function ContactModal({
                 <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-page">
                   <Check className="h-3 w-3" />
                 </span>
-                <div className="space-y-1 text-[14px] tracking-[-0.015em]">
+                <div className="space-y-1 text-sm tracking-[-0.015em]">
                   <div className="font-bold tracking-[-0.015em] text-ink">
                     Compose window opened
                   </div>
-                  <p className="font-medium leading-normal tracking-[-0.015em] text-mute">
+                  <p className="font-bold leading-normal tracking-[-0.015em] text-mute">
                     Your message details were prefilled for{" "}
                     <span className="text-ink tracking-[-0.015em]">
                       {CONTACT_EMAIL}
@@ -905,14 +976,14 @@ function ContactModal({
                 <button
                   type="button"
                   onClick={() => setSent(false)}
-                  className="rounded-full px-3.5 py-1.5 text-[13px] font-bold tracking-[-0.015em] text-mute transition-colors hover:text-ink cursor-pointer"
+                  className="rounded-full px-3.5 py-1.5 text-sm font-bold tracking-[-0.015em] text-mute transition-colors hover:bg-ink/14 hover:text-ink cursor-pointer"
                 >
                   Edit message
                 </button>
                 <button
                   type="button"
                   onClick={handleResetAndClose}
-                  className="rounded-full bg-ink px-4 py-1.5 text-[13px] font-bold tracking-[-0.015em] text-page transition-opacity hover:opacity-90 cursor-pointer"
+                  className="rounded-full bg-ink px-4 py-1.5 text-sm font-bold tracking-[-0.015em] text-page transition-opacity hover:opacity-90 cursor-pointer"
                 >
                   Done
                 </button>
@@ -1002,16 +1073,16 @@ function ContactModal({
                   href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
                     subject.trim() || "Project Inquiry"
                   )}`}
-                  className="text-xs font-bold tracking-[-0.015em] text-muted underline underline-offset-4 transition-colors hover:text-ink"
+                  className="text-xs font-bold tracking-[-0.015em] text-muted transition-colors hover:text-ink"
                 >
-                  Open mail app
+                  Open Mail App
                 </a>
 
-                <div className="flex items-center gap-2">
+                <div className="pt-2 flex items-center justify-end gap-2">
                   <button
                     type="button"
                     onClick={handleResetAndClose}
-                    className="rounded-full px-3.5 py-1.5 text-sm font-bold tracking-[-0.015em] text-mute transition-colors hover:text-ink cursor-pointer"
+                    className="rounded-full px-3.5 py-1.5 text-sm font-bold tracking-[-0.015em] text-mute transition-colors hover:bg-ink/14 hover:text-ink cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -1019,7 +1090,7 @@ function ContactModal({
                     type="submit"
                     className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-1.5 text-sm font-bold tracking-[-0.015em] text-page transition-opacity hover:opacity-90 cursor-pointer"
                   >
-                    <Send className="h-3.5 w-3.5" />
+                    <Send className="h-4.5 w-4.5" />
                     <span className="tracking-[-0.015em]">Send</span>
                   </button>
                 </div>
@@ -1032,122 +1103,301 @@ function ContactModal({
   );
 }
 
-function ServicesVisualShowcase({
-  onContactWithSubject,
-}: {
-  onContactWithSubject: (subject: string) => void;
-}) {
+function ServicesVisualShowcase() {
   return (
     <div className="tracking-[-0.015em]">
       {/* 3 static non-clickable service cards with SVG illustrations and stack tags */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        {SERVICE_SPECS.map((service) => (
-          <div
-            key={service.id}
-            className="flex flex-col justify-between gap-3 rounded-2xl bg-ink/6 p-3.5 text-left"
-          >
-            <div className="space-y-3">
-              <ServiceIllustration id={service.id} />
+      <Reveal delay={120} duration={850}>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {SERVICE_SPECS.map((service) => (
+            <div
+              key={service.id}
+              className="flex flex-col justify-between gap-3 rounded-2xl bg-ink/6 p-3.5 text-left"
+            >
+              <div className="space-y-3">
+                <ServiceIllustration id={service.id} />
 
-              <div className="space-y-0.5 px-0.5">
-                <div className="text-sm font-bold text-ink">
-                  {service.title}
+                <div className="space-y-0.5 px-0.5">
+                  <div className="text-[15px] font-bold leading-[1.55] tracking-[-0.015em] text-ink">
+                    {service.title}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        ))}
-      </div>
-
-      {/* How I work steps without line or dots */}
-      <div className="mt-16 space-y-6">
-        <div className="text-base font-bold text-ink">How I work</div>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {PROCESS_STEPS.map((item) => (
-            <div key={item.step} className="space-y-1">
-              <div className="flex items-center gap-2 text-sm font-bold">
-                <span className="text-faint tabular-nums">{item.step}</span>
-                <span className="text-ink">{item.label}</span>
-              </div>
-              <p className="text-sm leading-relaxed font-bold text-muted">
-                {item.detail}
-              </p>
-            </div>
           ))}
         </div>
-      </div>
+      </Reveal>
 
-      <div className="mt-20 flex flex-wrap items-center justify-between gap-4 text-[13px] text-faint">
-        <div>© 2026 Ahrone Ambasan.</div>
-        <button
-          type="button"
-          onClick={() => onContactWithSubject("Project inquiry")}
-          className="cursor-pointer font-bold text-faint transition-colors hover:text-ink"
-        >
-          Start a project
-        </button>
-      </div>
+      {/* How I work steps without line or dots */}
+      <Reveal delay={200} duration={850}>
+        <div className="mt-16 space-y-6">
+          <h3 className="text-base font-bold tracking-[-0.02em] text-ink">
+            How I work
+          </h3>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            {PROCESS_STEPS.map((item) => (
+              <div key={item.step} className="space-y-1">
+                <div className="flex items-center gap-2 text-[15px] font-bold leading-[1.55] tracking-[-0.015em]">
+                  <span className="text-faint tabular-nums">{item.step}</span>
+                  <span className="text-ink">{item.label}</span>
+                </div>
+                <p className="text-sm font-bold leading-[1.65] tracking-[-0.015em] text-mute">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Reveal>
     </div>
+  );
+}
+
+function JourneySection() {
+  const [openVisit, setOpenVisit] = useState<number | null>(null);
+  const [hoveredVisit, setHoveredVisit] = useState<number | null>(null);
+  const [indicator, setIndicator] = useState({
+    top: 0,
+    height: 0,
+    visible: false,
+  });
+
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  const toggleVisit = (idx: number) => {
+    setOpenVisit((prev) => (prev === idx ? null : idx));
+  };
+
+  useEffect(() => {
+    const container = listRef.current;
+    const row = hoveredVisit !== null ? rowRefs.current[hoveredVisit] : null;
+
+    if (!container || !row) {
+      setIndicator((prev) => ({ ...prev, visible: false }));
+      return;
+    }
+
+    let rafId = 0;
+
+    const sync = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const containerRect = container.getBoundingClientRect();
+        const rowRect = row.getBoundingClientRect();
+
+        setIndicator({
+          top: rowRect.top - containerRect.top,
+          height: rowRect.height,
+          visible: true,
+        });
+      });
+    };
+
+    sync();
+
+    const observer = new ResizeObserver(sync);
+    observer.observe(row);
+    observer.observe(container);
+    window.addEventListener("resize", sync);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+      window.removeEventListener("resize", sync);
+    };
+  }, [hoveredVisit, openVisit]);
+
+  return (
+    <section className="space-y-14">
+      <Reveal delay={60} duration={850}>
+        <header className="space-y-1.5">
+          <h2 className="text-base font-bold tracking-[-0.02em] text-ink">
+            Journey
+          </h2>
+          <p className="text-base font-bold leading-[1.65] tracking-[-0.015em] text-mute">
+            Where I&apos;ve been, what I&apos;ve learned, and where it&apos;s
+            heading. Not finished learning, Not planning to be either.
+          </p>
+        </header>
+      </Reveal>
+
+      {/* Education: index-ledger row */}
+      <Reveal delay={130} duration={850}>
+        <div className="space-y-4">
+          <h3 className="text-base font-bold tracking-[-0.02em] text-ink">
+            My Education
+          </h3>
+
+          <div className="divide-y divide-ink/10">
+            {EDUCATION_ITEMS.map((item) => (
+              <div
+                key={item.school}
+                className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-[7.5rem_1fr] sm:gap-6"
+              >
+                <div className="pt-0.5 text-[15px] font-bold tracking-[-0.015em] text-faint tabular-nums">
+                  {item.period}
+                </div>
+                <div className="space-y-1">
+                  <div className="text-[15px] font-bold leading-[1.55] tracking-[-0.015em] text-ink">
+                    {item.school}
+                  </div>
+                  <p className="text-sm font-bold leading-[1.65] tracking-[-0.015em] text-mute">
+                    {item.note}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Reveal>
+
+      {/* Visits / Tour: gliding-indicator disclosure matching Good to know, keeping ledger indent */}
+      <Reveal delay={200} duration={850}>
+        <div className="space-y-5">
+          <h3 className="text-base font-bold tracking-[-0.02em] text-ink">
+            Visits / Tour
+          </h3>
+
+          <div
+            ref={listRef}
+            onMouseLeave={() => setHoveredVisit(null)}
+            className="relative -mx-3.5 flex flex-col gap-1.5"
+          >
+            <div
+              aria-hidden="true"
+              style={{
+                transform: `translate3d(0, ${indicator.top}px, 0)`,
+                height: `${indicator.height}px`,
+              }}
+              className={`pointer-events-none absolute top-0 left-0 w-full rounded-xl bg-ink/6 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                indicator.visible ? "opacity-100" : "opacity-0"
+              }`}
+            />
+
+            {TOUR_JOURNAL.map((entry, idx) => {
+              const isOpen = openVisit === idx;
+
+              return (
+                <div
+                  key={entry.company}
+                  ref={(el) => {
+                    rowRefs.current[idx] = el;
+                  }}
+                  onMouseEnter={() => setHoveredVisit(idx)}
+                  className={`relative z-10 rounded-xl transition-colors duration-200 ease-out ${
+                    isOpen && hoveredVisit !== idx
+                      ? "bg-ink/4"
+                      : "bg-transparent"
+                  }`}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => toggleVisit(idx)}
+                    onFocus={() => setHoveredVisit(idx)}
+                    onBlur={() => setHoveredVisit(null)}
+                    className="grid w-full cursor-pointer grid-cols-1 items-baseline gap-1.5 px-3.5 py-3 text-left sm:grid-cols-[7.5rem_1fr] sm:gap-6 focus:outline-none"
+                  >
+                    <span className="text-[15px] font-bold tracking-[-0.015em] text-faint tabular-nums">
+                      {entry.year}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-[15px] font-bold leading-[1.55] tracking-[-0.015em] text-ink">
+                      <span>{entry.company}</span>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className={`h-3.5 w-3.5 shrink-0 text-mute transition-transform duration-200 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </span>
+                  </button>
+
+                  <div
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                      isOpen
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="px-3.5 pb-3.5 text-sm font-bold leading-[1.65] tracking-[-0.015em] text-mute sm:pl-[9.875rem]">
+                        {entry.note}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <Reveal delay={260} duration={900}>
+            <CoverflowGallery slides={TOUR_SLIDES} />
+          </Reveal>
+        </div>
+      </Reveal>
+    </section>
   );
 }
 
 function TabViewContent({
   activeTab,
   onBack,
-  onContactWithSubject,
 }: {
   activeTab: Exclude<SideTabId, "home">;
   onBack: () => void;
   onContactWithSubject: (subject: string) => void;
 }) {
   return (
-    <div className="space-y-14 tracking-[-0.015em]">
-      <div>
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-bold text-faint transition-colors hover:text-ink"
-        >
-          <ArrowLeft className="h-4 w-4" />
-        </button>
-      </div>
+    <div key={activeTab} className="space-y-14 tracking-[-0.015em]">
+      <Reveal delay={0} duration={750}>
+        <div>
+          <button
+            type="button"
+            onClick={onBack}
+            aria-label="Back"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-mute transition-colors hover:bg-ink/14 hover:text-ink cursor-pointer"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </button>
+        </div>
+      </Reveal>
 
       {activeTab === "services" && (
         <section className="space-y-14">
-          <div className="space-y-2">
-            <h2 className="text-base font-bold tracking-[-0.02em] text-ink">
-              Services
-            </h2>
-            <p className="text-base font-bold text-mute">
-              Practical web apps, mobile builds, and clean interfaces focused on
-              clarity and smooth performance.
-            </p>
-          </div>
-          <ServicesVisualShowcase onContactWithSubject={onContactWithSubject} />
+          <Reveal delay={60} duration={850}>
+            <div className="space-y-1.5">
+              <h2 className="text-base font-bold tracking-[-0.02em] text-ink">
+                Services
+              </h2>
+              <p className="text-base font-bold leading-[1.65] tracking-[-0.015em] text-mute">
+                Practical web apps, mobile builds, and clean interfaces focused
+                on clarity and smooth performance.
+              </p>
+            </div>
+          </Reveal>
+          <ServicesVisualShowcase />
         </section>
       )}
 
-      {activeTab === "journey" && (
-        <section className="space-y-14">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-base font-bold tracking-[-0.02em] text-ink">
-              Journey
-            </h2>
-            <span className="text-xs font-bold text-faint">
-              2026 · Jairosoft &amp; PLDT
-            </span>
-          </div>
-
-          <CoverflowGallery slides={TOUR_SLIDES} />
-        </section>
-      )}
+      {activeTab === "journey" && <JourneySection />}
 
       {activeTab === "skills" && (
         <section className="space-y-14">
-          <h2 className="text-base font-bold tracking-[-0.02em] text-ink">
-            Skills
-          </h2>
-          <TechStacks />
+          <Reveal delay={60} duration={850}>
+            <div className="space-y-1.5">
+              <h2 className="text-base font-bold tracking-[-0.02em] text-ink">
+                Skills
+              </h2>
+              <p className="text-base font-bold leading-[1.65] tracking-[-0.015em] text-mute">
+                Tools and stacks used across web, mobile, database, and network
+                work.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={140} duration={900}>
+            <TechStacks />
+          </Reveal>
         </section>
       )}
     </div>
@@ -1175,8 +1425,34 @@ export default function PortfolioShell() {
 
   return (
     <>
-      <div className="fixed top-6 right-6 z-40">
-        <ThemeToggle />
+      <div className="fixed top-6 right-6 z-40 flex items-center gap-12">
+        <nav aria-label="Section switcher" className="hidden sm:block">
+          <div className="flex items-center gap-4 tracking-[-0.015em]">
+            {SIDE_TABS.map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeSideTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => handleSelectTab(tab.id)}
+                  title={tab.label}
+                  aria-label={tab.label}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`flex h-7 w-7 cursor-pointer items-center justify-center transition-colors duration-200 hover:text-ink focus:outline-none ${
+                    isActive ? "text-ink" : "text-faint"
+                  }`}
+                >
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+
+        <div className="[&>div]:!gap-4 [&>div]:!pr-0 [&>div>button]:!h-7 [&>div>button]:!w-7 [&>div>button]:!text-faint [&>div>button:hover]:!text-ink [&>div>button[aria-pressed='true']]:!text-ink [&>div>button_svg]:!h-5 [&>div>button_svg]:!w-5 [&>div>button_svg]:!transition-colors [&>div>button_svg]:!duration-200 [&>div>button:hover_svg]:!text-ink">
+          <ThemeToggle />
+        </div>
       </div>
 
       <div className="mx-auto flex w-full max-w-156 flex-col items-center px-6 pt-16 sm:pt-24 pb-20">
@@ -1190,18 +1466,20 @@ export default function PortfolioShell() {
           ) : (
             <>
               {/* 1. HERO / IDENTITY */}
-              <Reveal delay={60} duration={900}>
-                <header className="w-full">
+              <header className="w-full">
+                <Reveal delay={0} duration={850}>
                   <div className="space-y-0.5">
                     <h1 className="inline-flex items-center gap-1.5 text-base font-bold tracking-[-0.02em] text-ink">
                       <span className="tracking-[-0.02em]">Ahrone Ambasan</span>
                     </h1>
-                    <p className="text-base font-bold tracking-[-0.015em] text-mute">
+                    <p className="text-base font-bold leading-[1.65] tracking-[-0.015em] text-mute">
                       Full-Stack Developer
                     </p>
                   </div>
+                </Reveal>
 
-                  {/* 2. ACTION BAR (Status Pill + Icons with Hover Cards) */}
+                {/* 2. ACTION BAR (Status Pill + Icons with Hover Cards) */}
+                <Reveal delay={70} duration={850}>
                   <div className="mt-14 flex flex-wrap items-center gap-4">
                     <button
                       type="button"
@@ -1260,8 +1538,10 @@ export default function PortfolioShell() {
                       <Mail className="h-4.25 w-4.25" />
                     </button>
                   </div>
+                </Reveal>
 
-                  {/* 3. BIO WITH INLINE PROJECT PILLS */}
+                {/* 3. BIO WITH INLINE PROJECT PILLS */}
+                <Reveal delay={140} duration={900}>
                   <div className="mt-14 space-y-6 text-base font-bold leading-[1.65] tracking-[-0.015em] text-mute">
                     <p className="tracking-[-0.015em]">
                       I build simple and lightweight web and mobile apps focused
@@ -1275,11 +1555,11 @@ export default function PortfolioShell() {
                       rental app and more.
                     </div>
                   </div>
-                </header>
-              </Reveal>
+                </Reveal>
+              </header>
 
               {/* 4. PROJECTS SECTION */}
-              <Reveal delay={140} duration={900}>
+              <Reveal delay={200} duration={900}>
                 <section className="mt-16 space-y-7">
                   <h2 className="text-base font-bold tracking-[-0.02em] text-ink">
                     Things I&apos;ve Built
@@ -1289,12 +1569,12 @@ export default function PortfolioShell() {
               </Reveal>
 
               {/* 5. FAQ SECTION */}
-              <Reveal delay={180} duration={900}>
+              <Reveal delay={260} duration={900}>
                 <FaqSection onAskDirectly={() => handleOpenContact("Question")} />
               </Reveal>
 
               {/* 6. QUOTE SECTION */}
-              <Reveal delay={190} duration={900}>
+              <Reveal delay={320} duration={900}>
                 <section className="mt-16">
                   <p className="text-base font-bold leading-[1.65] tracking-[-0.015em] text-mute">
                     &ldquo;Perfection is achieved, not when there is nothing more
@@ -1306,7 +1586,7 @@ export default function PortfolioShell() {
               </Reveal>
 
               {/* 7. FOOTER */}
-              <Reveal delay={200} duration={900}>
+              <Reveal delay={380} duration={900}>
                 <footer className="mt-20 flex flex-wrap items-center justify-between gap-4 text-[13px] font-bold tracking-[-0.015em] text-faint">
                   <GlyphTumbler
                     size={32}
@@ -1315,15 +1595,7 @@ export default function PortfolioShell() {
                   />
 
                   <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1">
-                    <span>Ahrone Ambasan · Davao City</span>
-                    <a
-                      href="https://github.com/rin-n-bot"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="transition-colors hover:text-ink"
-                    >
-                      @rin-n-bot · 2026
-                    </a>
+                    <span>© 2026 Ahrone Ambasan</span>
                   </div>
                 </footer>
               </Reveal>
@@ -1331,32 +1603,28 @@ export default function PortfolioShell() {
           )}
         </main>
 
-        {/* Right-edge vertically centered dot tabs on desktop */}
+        {/* Mobile/tablet section switcher below content */}
         <aside
           aria-label="Section switcher"
-          className="mt-10 flex w-full justify-start lg:fixed lg:top-1/2 lg:right-6 lg:z-40 lg:mt-0 lg:w-auto lg:-translate-y-1/2"
+          className="mt-10 flex w-full justify-start sm:hidden"
         >
-          <div className="flex flex-row gap-5 lg:flex-col lg:items-end lg:gap-2.5 tracking-[-0.015em]">
+          <div className="flex flex-row gap-4 tracking-[-0.015em]">
             {SIDE_TABS.map((tab) => {
+              const Icon = tab.icon;
               const isActive = activeSideTab === tab.id;
               return (
                 <button
                   key={tab.id}
                   type="button"
                   onClick={() => handleSelectTab(tab.id)}
-                  className={`group inline-flex cursor-pointer items-center gap-2 text-left text-sm font-bold transition-colors duration-200 focus:outline-none lg:text-right ${
-                    isActive ? "text-ink" : "text-faint hover:text-mute"
+                  title={tab.label}
+                  aria-label={tab.label}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`flex h-7 w-7 cursor-pointer items-center justify-center transition-colors duration-200 hover:text-ink focus:outline-none ${
+                    isActive ? "text-ink" : "text-faint"
                   }`}
                 >
-                  <span
-                    aria-hidden="true"
-                    className={`h-1.5 w-1.5 rounded-full bg-ink transition-all duration-200 ${
-                      isActive
-                        ? "scale-100 opacity-100"
-                        : "scale-50 opacity-0 group-hover:opacity-40"
-                    }`}
-                  />
-                  <span>{tab.label}</span>
+                  <Icon className="h-5 w-5" aria-hidden="true" />
                 </button>
               );
             })}
